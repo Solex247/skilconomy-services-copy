@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
@@ -49,7 +50,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body className="flex min-h-full flex-col font-sans antialiased bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--brand-primary)] selection:text-white">
-        <Navbar />
+        <Suspense fallback={<div className="h-16 w-full border-b border-[var(--border)] bg-[var(--background)]" />}>
+          <Navbar />
+        </Suspense>
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
       </body>
