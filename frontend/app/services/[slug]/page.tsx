@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
   const { slug } = await params;
   const formattedTitle = slug
     .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .map((word) => word.charAt(0).toLowerCase() + word.slice(1))
     .join(" ");
 
   return {
@@ -30,7 +30,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
   const { slug } = await params;
   const formattedTitle = slug
     .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .map((word) => word.charAt(0).toLowerCase() + word.slice(1))
     .join(" ");
 
   return (

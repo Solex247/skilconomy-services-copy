@@ -174,8 +174,22 @@ export function getRewritePath(scope: DomainScope, pathname: string): string | n
     return null;
   }
 
-  // Shared routes remain unwritten
-  if (pathname === "/dashboard" || pathname.startsWith("/dashboard")) {
+  // Shared routes remain unwritten (same pages work on skilconomy.com, services. and training.)
+  const isSharedAuthRoute =
+    pathname === "/login" ||
+    pathname.startsWith("/login") ||
+    pathname === "/forgot-password" ||
+    pathname.startsWith("/forgot-password") ||
+    pathname === "/reset-password" ||
+    pathname.startsWith("/reset-password") ||
+    pathname === "/set-password" ||
+    pathname.startsWith("/set-password");
+
+  if (
+    isSharedAuthRoute ||
+    pathname === "/dashboard" ||
+    pathname.startsWith("/dashboard")
+  ) {
     return null;
   }
 

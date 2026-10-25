@@ -3,19 +3,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils/cn";
 
 const alertVariants = cva(
-  "relative w-full rounded-lg border px-4 py-3 text-sm [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-[var(--foreground)] [&>svg~*]:pl-7",
+  "relative w-full rounded-[var(--sk-radius-4)] border px-4 py-3 text-sm [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-[var(--color-text-primary)] [&>svg~*]:pl-7",
   {
     variants: {
       variant: {
-        default: "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]",
+        default: "bg-[var(--color-bg-card)] text-[var(--color-text-primary)] border-[var(--color-border)]",
         destructive:
-          "border-[var(--destructive)]/50 text-[var(--destructive)] dark:border-[var(--destructive)] [&>svg]:text-[var(--destructive)] bg-red-500/10",
+          "border-[var(--color-error)]/40 text-[var(--color-error)] [&>svg]:text-[var(--color-error)] bg-[var(--color-error-bg)]",
         success:
-          "border-emerald-500/50 text-emerald-800 dark:text-emerald-300 [&>svg]:text-emerald-600 bg-emerald-500/10",
+          "border-[var(--color-success)]/40 text-[var(--color-success)] [&>svg]:text-[var(--color-success)] bg-[var(--color-success-bg)]",
         warning:
-          "border-amber-500/50 text-amber-800 dark:text-amber-300 [&>svg]:text-amber-600 bg-amber-500/10",
+          "border-[var(--color-warning)]/40 text-[var(--color-warning)] [&>svg]:text-[var(--color-warning)] bg-[var(--color-warning-bg)]",
         info:
-          "border-[var(--brand-primary)]/50 text-[var(--brand-primary)] [&>svg]:text-[var(--brand-primary)] bg-[var(--brand-primary-muted)]",
+          "border-[var(--color-info)]/40 text-[var(--color-info)] [&>svg]:text-[var(--color-info)] bg-[var(--color-info-bg)]",
       },
     },
     defaultVariants: {
@@ -43,7 +43,7 @@ const AlertTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <h5
     ref={ref}
-    className={cn("mb-1 font-medium leading-none tracking-tight", className)}
+    className={cn("mb-1 font-semibold leading-none tracking-tight text-[var(--color-text-primary)]", className)}
     {...props}
   />
 ));
@@ -55,7 +55,7 @@ const AlertDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("text-sm [&_p]:leading-relaxed opacity-90", className)}
+    className={cn("text-sm [&_p]:leading-relaxed text-[var(--color-text-secondary)]", className)}
     {...props}
   />
 ));

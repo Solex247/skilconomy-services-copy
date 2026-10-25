@@ -1,12 +1,8 @@
 /**
- * Authentication Foundation Module
+ * Authentication Module Index
  *
- * NOTE: Full authentication is intentionally deferred to subsequent feature branches.
- * Skilconomy operates on an acceptance/invitation flow where student accounts are
- * created upon programme acceptance and activated via secure email setup links.
- *
- * This module provides clean abstractions and contracts for session state and
- * token resolution without assuming the final backend session mechanism.
+ * Central export hub for all authentication utilities, services, validation schemas,
+ * and user-facing message constants.
  */
 
 import type { AuthSession, UserProfile } from "@/types";
@@ -60,3 +56,10 @@ export function isAccountActivated(user: UserProfile | null): boolean {
   if (!user) return false;
   return user.isEmailVerified;
 }
+
+// Re-export Phase 1 auth primitives
+export * from "./types";
+export * from "./messages";
+export * from "./validation";
+export * from "./redirects";
+export * from "./service";

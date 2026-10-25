@@ -1,8 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["200", "300", "400", "500", "600", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-plus-jakarta-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -39,7 +48,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#007AFF",
+  themeColor: "#1A237E",
 };
 
 export default function RootLayout({
@@ -48,9 +57,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
-      <body className="flex min-h-full flex-col font-sans antialiased bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--brand-primary)] selection:text-white">
-        <Suspense fallback={<div className="h-16 w-full border-b border-[var(--border)] bg-[var(--background)]" />}>
+    <html lang="en" className={`h-full ${plusJakartaSans.variable}`}>
+      <body className="flex min-h-full flex-col antialiased bg-white text-[var(--color-text-primary)]">
+        <Suspense fallback={<div className="h-20 w-full border-b border-slate-100 bg-white" />}>
           <Navbar />
         </Suspense>
         <main className="flex-1 flex flex-col">{children}</main>

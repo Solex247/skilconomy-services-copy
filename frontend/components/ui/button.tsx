@@ -4,28 +4,42 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils/cn";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ring)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer select-none",
   {
     variants: {
       variant: {
+        /* Primary — indigo fill */
         default:
-          "bg-[var(--brand-primary)] text-[var(--brand-primary-foreground)] shadow hover:bg-[var(--brand-primary-hover)] active:bg-[var(--brand-primary-active)]",
-        destructive:
-          "bg-[var(--destructive)] text-[var(--destructive-foreground)] shadow-sm hover:opacity-90",
-        outline:
-          "border border-[var(--border)] bg-transparent text-[var(--foreground)] shadow-sm hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]",
+          "bg-[var(--color-brand-primary)] text-white shadow-sm hover:bg-[var(--color-brand-primary-hover)] active:bg-[var(--color-brand-primary-active)] rounded-[var(--sk-radius-4)]",
+        /* Secondary — teal fill */
         secondary:
-          "bg-[var(--secondary)] text-[var(--secondary-foreground)] shadow-sm hover:opacity-90",
+          "bg-[var(--color-brand-secondary)] text-white shadow-sm hover:bg-[var(--color-brand-secondary-hover)] active:opacity-90 rounded-[var(--sk-radius-4)]",
+        /* Outlined — indigo border */
+        outline:
+          "border border-[var(--color-brand-primary)] bg-transparent text-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-muted)] active:opacity-90 rounded-[var(--sk-radius-4)]",
+        /* Outlined teal */
+        "outline-teal":
+          "border border-[var(--color-brand-secondary)] bg-transparent text-[var(--color-brand-secondary)] hover:bg-[var(--color-brand-secondary-muted)] active:opacity-90 rounded-[var(--sk-radius-4)]",
+        /* Ghost — no border, subtle bg on hover */
         ghost:
-          "hover:bg-[var(--surface-hover)] text-[var(--foreground)]",
+          "bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)] rounded-[var(--sk-radius-4)]",
+        /* Ghost brand — ghost with brand colour text */
+        "ghost-brand":
+          "bg-transparent text-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-muted)] rounded-[var(--sk-radius-4)]",
+        /* Destructive */
+        destructive:
+          "bg-[var(--color-error)] text-white shadow-sm hover:opacity-90 active:opacity-80 rounded-[var(--sk-radius-4)]",
+        /* Text link */
         link:
-          "text-[var(--brand-primary)] underline-offset-4 hover:underline",
+          "text-[var(--color-brand-primary)] underline-offset-4 hover:underline p-0 h-auto rounded-none",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8 text-base",
-        icon: "h-9 w-9",
+        default: "h-9 px-4 py-2 text-sm",
+        sm:      "h-8 px-3 text-xs rounded-[var(--sk-radius-4)]",
+        lg:      "h-11 px-6 text-base rounded-[var(--sk-radius-8)]",
+        xl:      "h-12 px-8 text-base rounded-[var(--sk-radius-8)]",
+        icon:    "h-9 w-9 rounded-[var(--sk-radius-4)]",
+        "icon-sm":"h-8 w-8 rounded-[var(--sk-radius-4)]",
       },
     },
     defaultVariants: {

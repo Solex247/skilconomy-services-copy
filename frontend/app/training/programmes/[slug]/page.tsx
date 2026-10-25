@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: ProgrammeDetailPageProps) {
   const { slug } = await params;
   const formattedTitle = slug
     .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .map((word) => word.charAt(0).toLowerCase() + word.slice(1))
     .join(" ");
 
   return {
@@ -30,7 +30,7 @@ export default async function ProgrammeDetailPage({ params }: ProgrammeDetailPag
   const { slug } = await params;
   const formattedTitle = slug
     .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .map((word) => word.charAt(0).toLowerCase() + word.slice(1))
     .join(" ");
 
   return (
@@ -107,7 +107,7 @@ export default async function ProgrammeDetailPage({ params }: ProgrammeDetailPag
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm text-[var(--muted-foreground)] leading-relaxed">
                   <p>
-                    To maintain high instructional quality and meaningful peer collaboration, admission is selective. 
+                    To maintain high instructional quality and meaningful peer collaboration, admission is selective.
                   </p>
                   <ol className="list-decimal pl-5 space-y-1.5 text-xs text-[var(--muted-foreground)]">
                     <li>Submit your initial candidate application for screening review.</li>

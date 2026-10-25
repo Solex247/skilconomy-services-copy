@@ -5,7 +5,7 @@ import { Home, Compass } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-1 items-center justify-center py-20">
+    <div className="flex flex-1 items-center justify-center pt-32 pb-20">
       <Container size="sm">
         <div className="flex flex-col items-center text-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--brand-primary-muted)] text-[var(--brand-primary)] font-extrabold text-2xl">

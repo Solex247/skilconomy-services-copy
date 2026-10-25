@@ -22,7 +22,7 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "border-b border-[var(--border)] bg-[var(--surface)] py-12 md:py-16",
+        "border-b border-[var(--border)] bg-[var(--surface)] pt-28 pb-12 sm:pt-32 sm:pb-16 md:pt-36 md:pb-16",
         className
       )}
     >

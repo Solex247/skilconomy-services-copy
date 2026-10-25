@@ -11,8 +11,8 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <textarea
         className={cn(
-          "flex min-h-[80px] w-full rounded-md border border-[var(--input)] bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-[var(--muted-foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50",
-          error && "border-[var(--destructive)] focus-visible:ring-[var(--destructive)]",
+          "flex min-h-[80px] w-full rounded-[var(--sk-radius-4)] border border-[var(--color-input-border)] bg-[var(--color-input-bg)] px-3 py-2 text-sm text-[var(--color-text-primary)] shadow-none transition-all duration-150 placeholder:text-[var(--color-placeholder)] focus-visible:outline-none focus-visible:border-[var(--color-input-focus)] focus-visible:ring-2 focus-visible:ring-[var(--color-input-focus)]/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-[var(--color-surface)] read-only:bg-[var(--color-surface)] read-only:cursor-default",
+          error && "border-[var(--color-error)] focus-visible:border-[var(--color-error)] focus-visible:ring-[var(--color-error)]/20",
           className
         )}
         ref={ref}
