@@ -13,9 +13,50 @@ import SelectedProjects from "@/components/sections/SelectedProjects";
 import InsightsSection from "@/components/sections/InsightsSection";
 import ReadyToBuildCta from "@/components/sections/ReadyToBuildCta";
 
-export default function CorporateHomePage() {
+import type { Metadata } from "next";
+import { getCorporateContent } from "@/lib/api/content";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getCorporateContent();
+  return {
+    title: "Skilconomy — Building Digital Value Through Technology, Practical Skills & Innovation",
+    description: content.hero.subheadline,
+    openGraph: {
+      title: "Skilconomy — Digital Platform",
+      description: content.hero.subheadline,
+      type: "website",
+      locale: "en_NG",
+      siteName: "Skilconomy Ltd",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Skilconomy — Digital Platform",
+      description: content.hero.subheadline,
+    },
+  };
+}
+
+export default async function CorporateHomePage() {
+  const content = await getCorporateContent();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Skilconomy Ltd",
+    url: "https://skilconomy.com",
+    logo: "https://skilconomy.com/logo.png",
+    description: content.hero.subheadline,
+    sameAs: [
+      "https://github.com/Skilconomy-Labs",
+      "https://twitter.com/skilconomy",
+    ],
+  };
   return (
     <div className="flex-1 flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* ============================================================
           HOMEPAGE HERO SECTION
           Featuring 3D contour wave background, high-impact headline,

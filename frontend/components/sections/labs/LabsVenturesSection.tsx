@@ -104,7 +104,16 @@ const VENTURES = [
   },
 ];
 
-export default function LabsVenturesSection() {
+import { getLabsStatusConfig } from "@/lib/api/content";
+import type { LabsProject, LabsStatus } from "@/types/content";
+
+interface LabsVenturesSectionProps {
+  ventures?: LabsProject[];
+}
+
+export default function LabsVenturesSection({ ventures: propVentures }: LabsVenturesSectionProps) {
+  // Merge prop ventures or fallback
+  const items = (propVentures && propVentures.length > 0) ? propVentures : VENTURES;
   return (
     <section id="ventures" className="relative w-full bg-[#fafafa] py-16 sm:py-24 border-t border-slate-100">
       <Container className="relative z-10 max-w-7xl">
@@ -139,8 +148,13 @@ export default function LabsVenturesSection() {
           viewport={defaultViewport}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {VENTURES.map((v) => {
-            const Icon = v.icon;
+          {items.map((v) => {
+            const Icon = ("icon" in v && (v as any).icon) ? (v as any).icon : Sparkles;
+            const statusConfig = getLabsStatusConfig(v.status as LabsStatus);
+            const statusColor = v.statusColor || statusConfig.colorClass;
+            const statusDot = v.statusDot || statusConfig.dotClass;
+            const bannerBg = ("bannerBg" in v && (v as any).bannerBg) ? (v as any).bannerBg : "from-blue-50 to-indigo-100/60";
+            const iconColor = ("iconColor" in v && (v as any).iconColor) ? (v as any).iconColor : "text-blue-600";
             return (
               <motion.div
                 key={v.id}
@@ -151,10 +165,10 @@ export default function LabsVenturesSection() {
                 <div>
                   {/* Top Illustrated Banner */}
                   <div
-                    className={`h-32 w-full bg-gradient-to-br ${v.bannerBg} flex items-center justify-center relative p-4`}
+                    className={`h-32 w-full bg-gradient-to-br ${bannerBg} flex items-center justify-center relative p-4`}
                   >
                     <div className="h-12 w-12 rounded-2xl bg-white shadow-md flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                      <Icon className={`h-6 w-6 ${v.iconColor}`} />
+                      <Icon className={`h-6 w-6 ${iconColor}`} />
                     </div>
                     <span className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider bg-white/80 backdrop-blur-xs px-2.5 py-0.5 rounded-full text-slate-600">
                       {v.category}
@@ -166,10 +180,10 @@ export default function LabsVenturesSection() {
                     {/* Status Pill */}
                     <div className="mb-3">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${v.statusColor}`}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${statusColor}`}
                       >
-                        <span className={`h-1.5 w-1.5 rounded-full ${v.statusDot}`} />
-                        <span>{v.status}</span>
+                        <span className={`h-1.5 w-1.5 rounded-full ${statusDot}`} />
+                        <span>{statusConfig.label}</span>
                       </span>
                     </div>
 
