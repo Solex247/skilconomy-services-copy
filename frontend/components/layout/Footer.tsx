@@ -170,7 +170,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/services#pricing"
+                    href="/services/pricing"
                     className="text-slate-600 hover:text-[#0066FF] transition-colors"
                   >
                     Pricing
@@ -178,7 +178,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/contact"
+                    href="/services/consultation"
                     className="text-slate-600 hover:text-[#0066FF] transition-colors"
                   >
                     Request a consultation

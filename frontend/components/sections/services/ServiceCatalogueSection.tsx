@@ -15,6 +15,7 @@ import {
 
 interface ServiceItem {
   id: string;
+  slug: string;
   category: string;
   tag: string;
   title: string;
@@ -40,6 +41,7 @@ const FILTER_TAGS = [
 const CATALOGUE_ITEMS: ServiceItem[] = [
   {
     id: "corp-web",
+    slug: "corporate-website-starter",
     category: "Technology",
     tag: "Full-Stack Web Dev",
     title: "Corporate Web Architecture (Example)",
@@ -51,6 +53,7 @@ const CATALOGUE_ITEMS: ServiceItem[] = [
   },
   {
     id: "ui-product",
+    slug: "mobile-app-product-design",
     category: "Design & UX",
     tag: "UI/UX Design",
     title: "Modern UI/Product Design (Sample)",
@@ -62,6 +65,7 @@ const CATALOGUE_ITEMS: ServiceItem[] = [
   },
   {
     id: "brand-identity",
+    slug: "executive-brand-identity",
     category: "Design & UX",
     tag: "Branding",
     title: "Executive Brand & Digital Identity (Sample)",
@@ -74,6 +78,7 @@ const CATALOGUE_ITEMS: ServiceItem[] = [
   },
   {
     id: "devops-cloud",
+    slug: "custom-workflow-ai-pipelines",
     category: "DevOps & Cloud",
     tag: "Cloud Systems",
     title: "Custom DevOps & Cloud Architecture (Sample)",
@@ -85,6 +90,7 @@ const CATALOGUE_ITEMS: ServiceItem[] = [
   },
   {
     id: "ai-integration",
+    slug: "custom-workflow-ai-pipelines",
     category: "Technology",
     tag: "AI Automation",
     title: "Applied Corporate AI Integration (Sample)",
@@ -96,6 +102,7 @@ const CATALOGUE_ITEMS: ServiceItem[] = [
   },
   {
     id: "media-campaign",
+    slug: "performance-ads-acceleration",
     category: "Digital Media",
     tag: "Media & Creative",
     title: "Narrative Video & Commercial Campaign (Sample)",
@@ -107,6 +114,7 @@ const CATALOGUE_ITEMS: ServiceItem[] = [
   },
   {
     id: "mobile-suite",
+    slug: "mobile-app-product-design",
     category: "Technology",
     tag: "Mobile Apps",
     title: "Cross-Platform Mobile App Suite (Sample)",
@@ -118,6 +126,7 @@ const CATALOGUE_ITEMS: ServiceItem[] = [
   },
   {
     id: "growth-ops",
+    slug: "performance-ads-acceleration",
     category: "Digital Media",
     tag: "Growth Marketing",
     title: "Social Media & Growth Ops (Sample)",
@@ -129,6 +138,7 @@ const CATALOGUE_ITEMS: ServiceItem[] = [
   },
   {
     id: "audit-compliance",
+    slug: "corporate-website-starter",
     category: "Technology",
     tag: "Cybersecurity",
     title: "Performance, Audit & Compliance (Sample)",
@@ -183,7 +193,7 @@ export default function ServiceCatalogueSection() {
 
           <div className="shrink-0">
             <Link
-              href="#consultation"
+              href="/services/pricing"
               className="inline-flex items-center gap-2 rounded-full border border-blue-200/90 bg-blue-50/70 hover:bg-blue-100/70 text-[#0066FF] px-5 py-2.5 text-xs font-bold transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>View All Pricing</span>
@@ -287,7 +297,7 @@ export default function ServiceCatalogueSection() {
                 </div>
 
                 <Link
-                  href="#consultation"
+                  href={`/services/${item.slug}`}
                   className={`w-full inline-flex items-center justify-center rounded-xl py-2.5 text-xs font-bold transition-all ${item.isPopular
                       ? "bg-[#0066FF] hover:bg-[#0052CC] text-white shadow-md shadow-blue-500/20"
                       : "bg-blue-50/70 hover:bg-blue-100/70 text-[#0066FF] border border-blue-200/60"
@@ -326,7 +336,7 @@ export default function ServiceCatalogueSection() {
 
           <div className="shrink-0 w-full sm:w-auto">
             <Link
-              href="#consultation"
+              href="/services/consultation"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-6 py-3 text-xs sm:text-sm font-semibold shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Request a Consultation</span>
