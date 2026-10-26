@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Container } from "@/components/layout/Container";
-import { fadeUpVariants, defaultViewport } from "@/lib/motion";
+import { fadeUpVariants } from "@/lib/motion";
 import type { ServiceDetail } from "@/types/services";
 import { isCampaignActive } from "@/types/services";
 
@@ -206,7 +206,7 @@ export default function ServiceRequestForm({ service }: ServiceRequestFormProps)
             >
               <AlertCircle className="h-10 w-10 text-amber-400 mx-auto mb-4" />
               <h2 className="text-xl font-extrabold text-slate-950 mb-2">This service is currently unavailable</h2>
-              <p className="text-slate-500 text-sm mb-6">We're not accepting new requests for this service at this time. Please check back soon or explore alternatives.</p>
+              <p className="text-slate-500 text-sm mb-6">We&apos;re not accepting new requests for this service at this time. Please check back soon or explore alternatives.</p>
               <Link href="/services" className="inline-flex items-center gap-2 rounded-full bg-[#0066FF] text-white font-bold px-6 py-3 text-sm">
                 <ArrowLeft className="h-4 w-4" /> Browse other services
               </Link>

@@ -11,23 +11,12 @@ import {
   ArrowRight,
   ArrowLeft,
   Sparkles,
-  CheckCircle2,
-  Clock,
-  Layers,
   FlaskConical,
-  Rocket,
-  ShieldAlert,
   Search,
 } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
-import {
-  fadeUpVariants,
-  staggerContainerVariants,
-  staggerItemVariants,
-  cardHoverMotion,
-  defaultViewport,
-} from "@/lib/motion";
+import { cardHoverMotion } from "@/lib/motion";
 import type { LabsContent, LabsProject, LabsStatus } from "@/types/content";
 import { getLabsStatusConfig } from "@/lib/api/content";
 

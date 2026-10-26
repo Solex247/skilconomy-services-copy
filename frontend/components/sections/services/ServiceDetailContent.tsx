@@ -3,19 +3,17 @@
 import * as React from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
   CheckCircle2,
   Clock,
   Tag,
   ArrowRight,
-  ExternalLink,
   AlertCircle,
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Container } from "@/components/layout/Container";
-import { fadeUpVariants, staggerContainerVariants, staggerItemVariants, defaultViewport } from "@/lib/motion";
+import { fadeUpVariants, defaultViewport } from "@/lib/motion";
 import type { ServiceDetail } from "@/types/services";
 import { isCampaignActive } from "@/types/services";
 

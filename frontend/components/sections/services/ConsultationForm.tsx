@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Container } from "@/components/layout/Container";
-import { fadeUpVariants, defaultViewport } from "@/lib/motion";
+import { fadeUpVariants } from "@/lib/motion";
 import type { ServiceDetail } from "@/types/services";
 
 interface ConsultationFormProps {

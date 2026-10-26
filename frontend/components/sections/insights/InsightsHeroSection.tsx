@@ -1,15 +1,9 @@
 "use client";
 
-import * as React from "react";
-import Link from "next/link";
-import { ArrowRight, Lightbulb } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import HeroWaveBackground from "@/components/layout/HeroWaveBackground";
-import {
-  fadeUpVariants,
-  buttonHoverMotion,
-} from "@/lib/motion";
+import { fadeUpVariants } from "@/lib/motion";
 
 export default function InsightsHeroSection() {
   return (

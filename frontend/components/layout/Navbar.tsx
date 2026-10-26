@@ -32,7 +32,6 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [activeScope, setActiveScope] = React.useState<DomainScope>("corporate");
   const [visible, setVisible] = React.useState(true);
-  const [atTop, setAtTop] = React.useState(true);
   const lastScrollY = React.useRef(0);
 
   const pathname = usePathname();
@@ -43,8 +42,6 @@ export function Navbar() {
     const handleScroll = () => {
       const currentY = window.scrollY;
       const delta = currentY - lastScrollY.current;
-
-      setAtTop(currentY < 16);
 
       if (currentY < 80) {
         // Always show near the very top
