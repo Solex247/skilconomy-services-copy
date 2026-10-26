@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Search, Sparkles, HelpCircle, Check, Clock } from "lucide-react";
+import { ArrowRight, Search, Sparkles, HelpCircle, Clock } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import {

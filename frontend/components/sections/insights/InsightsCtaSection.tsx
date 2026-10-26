@@ -9,7 +9,6 @@ import {
   fadeUpVariants,
   staggerContainerVariants,
   staggerItemVariants,
-  cardHoverMotion,
   buttonHoverMotion,
   defaultViewport,
 } from "@/lib/motion";

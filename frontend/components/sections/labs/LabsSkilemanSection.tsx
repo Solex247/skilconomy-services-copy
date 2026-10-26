@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Cpu, Activity, ShieldCheck, Zap } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
-import { fadeUpVariants, cardHoverMotion, defaultViewport } from "@/lib/motion";
+import { fadeUpVariants, defaultViewport } from "@/lib/motion";
 
 export default function LabsSkilemanSection() {
   return (

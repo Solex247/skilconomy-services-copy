@@ -15,8 +15,6 @@ import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import {
   fadeUpVariants,
-  staggerContainerVariants,
-  staggerItemVariants,
   defaultViewport,
 } from "@/lib/motion";
 import type { ServiceDetail } from "@/types/services";
@@ -26,17 +24,6 @@ import { getCatalogueCategories } from "@/lib/api/services";
 interface PricingIndexPageProps {
   services: ServiceDetail[];
 }
-
-const CATEGORY_GROUPS = [
-  "WEBSITE DEVELOPMENT",
-  "UX/UI DESIGN",
-  "BRANDING",
-  "AI & AUTOMATION",
-  "BUSINESS SETUP PACKAGES",
-  "CAC REGISTRATION & CORPORATE COMPLIANCE",
-  "PITCH DECKS",
-  "SOCIAL MEDIA & MARKETING",
-];
 
 /* ── Price badge render ─────────────────────────────────────── */
 function PriceBadge({ service }: { service: ServiceDetail }) {
@@ -318,9 +305,7 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
                           </tr>
 
                           {/* Service rows */}
-                          {items.map((service) => {
-                            const campaignActive = isCampaignActive(service);
-                            return (
+                          {items.map((service) => (
                               <tr
                                 key={service.id}
                                 className="border-t border-slate-100 hover:bg-blue-50/30 transition-colors"
@@ -378,8 +363,7 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
                                   )}
                                 </td>
                               </tr>
-                            );
-                          })}
+                            ))}
                         </React.Fragment>
                       ))}
                     </>

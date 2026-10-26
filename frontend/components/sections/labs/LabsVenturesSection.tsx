@@ -111,6 +111,34 @@ interface LabsVenturesSectionProps {
   ventures?: LabsProject[];
 }
 
+const VENTURE_VISUALS: Record<string, { icon: React.ElementType; bannerBg: string; iconColor: string }> = {
+  "sci-run": {
+    icon: Activity,
+    bannerBg: "from-emerald-50 to-teal-100/60",
+    iconColor: "text-emerald-600",
+  },
+  "game-hub": {
+    icon: Gamepad2,
+    bannerBg: "from-amber-50 to-orange-100/60",
+    iconColor: "text-amber-600",
+  },
+  "ai-automation": {
+    icon: Bot,
+    bannerBg: "from-purple-50 to-indigo-100/60",
+    iconColor: "text-purple-600",
+  },
+  "human-productivity": {
+    icon: Brain,
+    bannerBg: "from-indigo-50 to-blue-100/60",
+    iconColor: "text-indigo-600",
+  },
+  "workflow-engine": {
+    icon: GitBranch,
+    bannerBg: "from-orange-50 to-amber-100/60",
+    iconColor: "text-orange-600",
+  },
+};
+
 export default function LabsVenturesSection({ ventures: propVentures }: LabsVenturesSectionProps) {
   // Merge prop ventures or fallback
   const items = (propVentures && propVentures.length > 0) ? propVentures : VENTURES;
@@ -161,12 +189,17 @@ export default function LabsVenturesSection({ ventures: propVentures }: LabsVent
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {items.map((v) => {
-            const Icon = ("icon" in v && (v as any).icon) ? (v as any).icon : Sparkles;
+            const visuals = VENTURE_VISUALS[v.id] || {
+              icon: Sparkles,
+              bannerBg: "from-blue-50 to-indigo-100/60",
+              iconColor: "text-blue-600",
+            };
+            const Icon = visuals.icon;
             const statusConfig = getLabsStatusConfig(v.status as LabsStatus);
             const statusColor = v.statusColor || statusConfig.colorClass;
             const statusDot = v.statusDot || statusConfig.dotClass;
-            const bannerBg = ("bannerBg" in v && (v as any).bannerBg) ? (v as any).bannerBg : "from-blue-50 to-indigo-100/60";
-            const iconColor = ("iconColor" in v && (v as any).iconColor) ? (v as any).iconColor : "text-blue-600";
+            const bannerBg = visuals.bannerBg;
+            const iconColor = visuals.iconColor;
             return (
               <motion.div
                 key={v.id}

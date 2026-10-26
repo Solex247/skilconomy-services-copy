@@ -1,7 +1,5 @@
 "use client";
 
-import * as React from "react";
-import Image from "next/image";
 import { Quote } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Send, CheckCircle2, Calendar, Video, Mail, Phone, Clock } from "lucide-react";
+import { Send, CheckCircle2 } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import { fadeUpVariants, defaultViewport } from "@/lib/motion";
@@ -17,19 +17,12 @@ const MEETING_PLATFORMS = [
 ];
 
 export default function ServicesConsultationSection() {
-  const [activeFormTab, setActiveFormTab] = React.useState("build");
   // Default to empty string so no platform is selected by default
   const [preferredMeeting, setPreferredMeeting] = React.useState<string>("");
   const [consultationDate, setConsultationDate] = React.useState<string>("");
   const [consultationTime, setConsultationTime] = React.useState<string>("");
   const [agreedToTerms, setAgreedToTerms] = React.useState(false);
   const [isSubmitted, setIsSubmitted] = React.useState(false);
-
-  const handleTabChange = (tabKey: string) => {
-    setActiveFormTab(tabKey);
-    // Clear selection when moving between tabs so previous selections don't get stuck
-    setPreferredMeeting("");
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

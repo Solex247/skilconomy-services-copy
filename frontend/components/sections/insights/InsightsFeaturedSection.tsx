@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Star, ArrowRight, Clock, User } from "lucide-react";
+import { Star, ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
-import { fadeUpVariants, cardHoverMotion, defaultViewport } from "@/lib/motion";
+import { fadeUpVariants, defaultViewport } from "@/lib/motion";
 
 // Placeholder featured article thumbnail built in SVG (no external images needed)
 function FeaturedThumbnail() {

@@ -1,7 +1,6 @@
 "use client";
 
-import * as React from "react";
-import { Compass, PenTool, Code2, Rocket, ArrowRight } from "lucide-react";
+import { Compass, PenTool, Code2, Rocket } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import {
