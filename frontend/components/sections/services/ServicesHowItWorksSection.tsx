@@ -62,7 +62,7 @@ const STEPS = [
 
 export default function ServicesHowItWorksSection() {
   return (
-    <section className="relative w-full bg-white py-16 sm:py-24 border-b border-slate-100 overflow-hidden">
+    <section className="relative w-full bg-[#fcfcf7] py-16 sm:py-24 border-b border-slate-100 overflow-hidden">
       <Container className="relative z-10 max-w-7xl">
         {/* ============================================================
             HEADER BLOCK

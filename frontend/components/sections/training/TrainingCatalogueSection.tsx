@@ -80,7 +80,7 @@ export default function TrainingCatalogueSection({
   onSelectProgramme,
 }: TrainingCatalogueSectionProps) {
   return (
-    <section id="programmes" className="relative w-full bg-[#fafafa] py-16 sm:py-24 border-t border-slate-100">
+    <section id="programmes" className="relative w-full bg-[#f2f8fc] py-16 sm:py-24 border-t border-slate-100">
       <Container className="relative z-10 max-w-7xl">
         {/* Section Header */}
         <motion.div

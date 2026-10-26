@@ -26,8 +26,8 @@ export default function ThreePillars() {
           viewport={defaultViewport}
           className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end"
         >
-          <div className="max-w-xl">
-            <span className="mb-3 block text-xs font-bold uppercase tracking-[0.14em] text-[#0066FF] sm:text-[13px]">
+          <div className="max-w-xl ">
+            <span className="mb-3 block text-xs font-bold uppercase tracking-[0.14em] text-[#0066FF] sm:text-[13px] ">
               THREE FOUNDATION PILLARS
             </span>
             <h2 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-950 sm:text-4xl lg:text-[44px]">

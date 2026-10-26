@@ -118,27 +118,39 @@ export default function LabsVenturesSection({ ventures: propVentures }: LabsVent
     <section id="ventures" className="relative w-full bg-[#fafafa] py-16 sm:py-24 border-t border-slate-100">
       <Container className="relative z-10 max-w-7xl">
         {/* Section Header */}
-        <motion.div
-          variants={fadeUpVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="max-w-2xl mb-12 sm:mb-16 text-left"
-        >
-          {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200/70 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-4">
-            <Sparkles className="h-3 w-3" />
-            <span>APPLIED RESEARCH &amp; VENTURES</span>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <motion.div
+            variants={fadeUpVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={defaultViewport}
+            className="max-w-2xl text-left"
+          >
+            {/* Eyebrow badge */}
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200/70 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-4">
+              <Sparkles className="h-3 w-3" />
+              <span>APPLIED RESEARCH &amp; VENTURES</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-slate-950 leading-tight">
+              Our ventures
+            </h2>
+
+            <p className="mt-3 text-sm sm:text-base text-slate-600 font-normal">
+              Internal products, prototypes, and applied research coming from our working laboratories.
+            </p>
+          </motion.div>
+
+          <div className="shrink-0">
+            <Link
+              href="/labs/status"
+              className="inline-flex items-center gap-2 rounded-full border border-blue-200/90 bg-blue-50/70 hover:bg-blue-100/70 text-[#0066FF] px-5 py-2.5 text-xs font-bold transition-all hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <span>View Status Monitor</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-slate-950 leading-tight">
-            Our ventures
-          </h2>
-
-          <p className="mt-3 text-sm sm:text-base text-slate-600 font-normal">
-            Internal products, prototypes, and applied research coming from our working laboratories.
-          </p>
-        </motion.div>
+        </div>
 
         {/* 5 Ventures Grid (3 on top row, 2 on second row centered/spanning) */}
         <motion.div

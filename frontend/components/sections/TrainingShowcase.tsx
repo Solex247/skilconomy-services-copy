@@ -45,7 +45,7 @@ const TRAINING_TRACKS = [
 
 export default function TrainingShowcase() {
   return (
-    <section className="relative w-full overflow-hidden bg-white py-16 sm:py-24 border-b border-slate-100">
+    <section className="relative w-full overflow-hidden bg-cyan-50 py-16 sm:py-24 border-b border-slate-100">
       <Container className="relative z-10 max-w-7xl">
         {/* ============================================================
             SECTION HEADER
@@ -59,7 +59,7 @@ export default function TrainingShowcase() {
         >
           <div className="max-w-2xl">
             {/* Cyan Eyebrow Badge */}
-            <div className="inline-flex items-center rounded-full bg-[#00E5FF] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-950 mb-4">
+            <div className="inline-flex items-center rounded-full bg-cyan-200 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-950 mb-4">
               TRAINING / JANUARY 2027
             </div>
 

@@ -236,6 +236,14 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
+                    href="/labs/status"
+                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
+                  >
+                    Status Monitor
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/labs#portfolio"
                     className="text-slate-600 hover:text-[#0066FF] transition-colors"
                   >

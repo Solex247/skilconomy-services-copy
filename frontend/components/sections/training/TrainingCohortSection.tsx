@@ -60,7 +60,7 @@ const COHORT_DETAILS = [
 
 export default function TrainingCohortSection() {
   return (
-    <section id="cohort-details" className="relative w-full bg-[#f8f8f8] py-16 sm:py-24 border-t border-slate-100">
+    <section id="cohort-details" className="relative w-full bg-[#f1fffa] py-16 sm:py-24 border-t border-slate-100 ">
       <Container className="relative z-10 max-w-7xl">
         {/* Section Header */}
         <motion.div

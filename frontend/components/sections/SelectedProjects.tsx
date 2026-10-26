@@ -62,7 +62,7 @@ const PROJECTS: ProjectItem[] = [
 
 export default function SelectedProjects() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#fafafa] py-16 sm:py-24 border-b border-slate-100">
+    <section className="relative w-full overflow-hidden bg-[#f2f8fc] py-16 sm:py-24 border-b border-slate-100">
       <Container className="relative z-10 max-w-7xl">
         {/* ============================================================
             SECTION HEADER
@@ -75,7 +75,7 @@ export default function SelectedProjects() {
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16"
         >
           <div>
-            <span className="inline-block rounded-full bg-slate-100 border border-slate-200/60 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-4">
+            <span className="inline-block rounded-full bg-slate-200 border border-slate-200/60 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-4">
               SELECTED PROJECTS
             </span>
 

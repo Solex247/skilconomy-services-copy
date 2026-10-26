@@ -41,7 +41,7 @@ const VALUES = [
 
 export default function AboutValuesSection() {
   return (
-    <section className="relative w-full bg-[#fafafa] py-16 sm:py-24 border-t border-slate-100">
+    <section className="relative w-full bg-[#fcfcf7] py-16 sm:py-24 border-t border-slate-100">
       <Container className="relative z-10 max-w-6xl">
         {/* Section Header */}
         <motion.div

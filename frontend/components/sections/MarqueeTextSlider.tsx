@@ -15,7 +15,7 @@ export default function MarqueeTextSlider() {
   return (
     <section
       aria-label="Skilconomy ecosystem capabilities"
-      className="relative w-full overflow-hidden border-y border-slate-200 bg-white"
+      className="relative w-full overflow-hidden border-y border-slate-200 bg-[#fdfdfd]"
     >
       <motion.div
         variants={fadeInVariants}
