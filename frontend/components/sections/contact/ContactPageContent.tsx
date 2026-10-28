@@ -16,8 +16,6 @@ import {
   AlertCircle,
   Copy,
   Check,
-  ExternalLink,
-  Calendar,
   Sparkles,
   ArrowRight,
   ShieldCheck,

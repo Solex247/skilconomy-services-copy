@@ -13,10 +13,8 @@ import {
   PORTFOLIO_CATEGORY_FILTERS,
   FEATURED_CASE_STUDY,
   SAMPLE_CASE_STUDIES,
-  getAllCaseStudies,
   getCaseStudyBySlug,
   getMoreCaseStudies,
-  PORTFOLIO_CONFIG,
 } from "../lib/data/portfolio-data.ts";
 
 test("Skileman Governance: Default status is non-live (Variant A)", () => {

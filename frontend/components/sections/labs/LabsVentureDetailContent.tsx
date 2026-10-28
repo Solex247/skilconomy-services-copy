@@ -13,10 +13,8 @@ import {
   Layers,
   Cpu,
   Shield,
-  ArrowRight,
   AlertCircle,
   Bell,
-  Sparkles,
   Server,
   RefreshCw,
 } from "lucide-react";
@@ -29,7 +27,6 @@ interface LabsVentureDetailContentProps {
 }
 
 export default function LabsVentureDetailContent({
-  slug = "skillrun",
   initialScenario = "public",
 }: LabsVentureDetailContentProps) {
   const [scenario, setScenario] = React.useState<VentureScenario>(initialScenario);

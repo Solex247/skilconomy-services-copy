@@ -12,9 +12,7 @@ import {
   Check,
   Clock,
   Calendar,
-  Layers,
   ArrowRight,
-  ShieldCheck,
   Cpu,
   Workflow,
   Sparkles,
@@ -27,6 +25,7 @@ interface InsightArticleDetailContentProps {
 export default function InsightArticleDetailContent({
   slug = "deconstructing-systemic-bottlenecks",
 }: InsightArticleDetailContentProps) {
+  void slug;
   const [copiedLink, setCopiedLink] = React.useState(false);
 
   const handleCopyLink = () => {

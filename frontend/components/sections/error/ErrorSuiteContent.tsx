@@ -12,9 +12,7 @@ import {
   WifiOff,
   Lock,
   Clock,
-  ArrowRight,
   Mail,
-  AlertTriangle,
 } from "lucide-react";
 
 export type ErrorScenario = "404" | "500" | "offline" | "auth_gate" | "expired";

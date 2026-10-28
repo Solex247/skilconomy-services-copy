@@ -7,7 +7,7 @@ import { ArrowDown, ArrowUpRight, Sparkles, Compass } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import HeroWaveBackground from "@/components/layout/HeroWaveBackground";
-import { fadeUpVariants, defaultViewport } from "@/lib/motion";
+import { fadeUpVariants } from "@/lib/motion";
 import { SKILEMAN_CONFIG } from "@/lib/config/skileman-config";
 
 /**
