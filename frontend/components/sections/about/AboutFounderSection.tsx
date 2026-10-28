@@ -16,7 +16,7 @@ export default function AboutFounderSection() {
           viewport={defaultViewport}
           className="text-center mb-10 sm:mb-12"
         >
-          <span className="inline-block rounded-full bg-blue-50 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-4">
+          <span className="inline-block rounded-full bg-blue-50 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-4">
             LEADERSHIP PERSPECTIVE
           </span>
 
@@ -60,7 +60,7 @@ export default function AboutFounderSection() {
                 &ldquo;We started Skilconomy with a simple conviction: technology shouldn&apos;t just be consumed—it should be built, understood, and leveraged to create lasting economic value. Everything we do is anchored in practical execution, verified capabilities, and real-world mastery.&rdquo;
               </p>
 
-              <div className="pt-2 text-xs text-slate-400 font-semibold uppercase tracking-wider">
+              <div className="pt-2 text-xs text-slate-400 font-semibold capitalize tracking-wider">
                 London &amp; Lagos • Global Operations
               </div>
             </div>

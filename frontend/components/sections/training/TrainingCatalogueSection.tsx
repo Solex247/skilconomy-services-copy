@@ -92,7 +92,7 @@ export default function TrainingCatalogueSection({
         >
           <div className="max-w-2xl">
             {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200/70 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200/70 px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-4">
               <Sparkles className="h-3 w-3" />
               <span>FEATURED PROGRAMMES</span>
             </div>
@@ -145,7 +145,7 @@ export default function TrainingCatalogueSection({
                       <Icon className="h-5 w-5" />
                     </span>
 
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 border border-slate-100 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-extrabold capitalize tracking-wider text-slate-400 bg-slate-50 border border-slate-100 px-2.5 py-0.5 rounded-full">
                       {prog.badge}
                     </span>
                   </div>

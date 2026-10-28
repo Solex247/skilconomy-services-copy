@@ -12,7 +12,7 @@ import {
 
 export default function ThreePillars() {
   return (
-    <section className="relative w-full overflow-hidden border-b border-slate-200/80 bg-[#F8FAFC] py-16 sm:py-24">
+    <section className="relative w-full overflow-hidden border-b border-slate-200/80 bg-[#F5F5F5] py-16 sm:py-24">
       <Container className="relative z-10 max-w-7xl">
         {/* ============================================================
             SECTION HEADER
@@ -26,8 +26,8 @@ export default function ThreePillars() {
           viewport={defaultViewport}
           className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end"
         >
-          <div className="max-w-xl ">
-            <span className="mb-3 block text-xs font-bold uppercase tracking-[0.14em] text-[#0066FF] sm:text-[13px] ">
+          <div className="max-w-xl">
+            <span className="mb-3 block text-xs font-bold capitalize tracking-[0.14em] text-[#0066FF] sm:text-[13px]">
               THREE FOUNDATION PILLARS
             </span>
             <h2 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-950 sm:text-4xl lg:text-[44px]">
@@ -69,7 +69,7 @@ export default function ThreePillars() {
               </div>
 
               {/* Overline & Heading */}
-              <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
+              <span className="mb-2 block text-[11px] font-bold capitalize tracking-[0.14em] text-slate-400">
                 PILLAR ONE
               </span>
               <h3 className="mb-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-[28px]">
@@ -132,7 +132,7 @@ export default function ThreePillars() {
             <div>
               {/* Cohort Pill Badge */}
               <div className="mb-6">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-900 shadow-sm">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-slate-900 shadow-sm">
                   <span className="text-[10px]">★</span> JANUARY 2027 COHORT
                 </span>
               </div>
@@ -143,7 +143,7 @@ export default function ThreePillars() {
               </div>
 
               {/* Overline & Heading */}
-              <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-blue-100/90">
+              <span className="mb-2 block text-[11px] font-bold capitalize tracking-[0.14em] text-blue-100/90">
                 PILLAR TWO · APPLICATIONS OPEN
               </span>
               <h3 className="mb-3 text-2xl font-bold tracking-tight text-white sm:text-[28px]">
@@ -197,7 +197,7 @@ export default function ThreePillars() {
               </div>
 
               {/* Overline & Heading */}
-              <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
+              <span className="mb-2 block text-[11px] font-bold capitalize tracking-[0.14em] text-slate-400">
                 PILLAR THREE
               </span>
               <h3 className="mb-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-[28px]">
@@ -217,7 +217,7 @@ export default function ThreePillars() {
                 <span className="font-mono text-[11px] text-purple-300/80">
                   labs.experimental.v2
                 </span>
-                <span className="rounded border border-purple-500/30 bg-[#2E1065] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-300">
+                <span className="rounded border border-purple-500/30 bg-[#2E1065] px-2 py-0.5 text-[10px] font-bold capitalize tracking-wider text-purple-300">
                   RUNNING
                 </span>
               </div>

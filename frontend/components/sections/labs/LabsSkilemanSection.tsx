@@ -23,14 +23,14 @@ export default function LabsSkilemanSection() {
             <div className="lg:col-span-6 space-y-5 text-left">
               {/* Badges Row */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#0066FF] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-xs">
+                <span className="rounded-full bg-[#0066FF] px-3 py-1 text-[10px] font-extrabold capitalize tracking-wider text-white shadow-xs">
                   FLAGSHIP
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200/80 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200/80 px-3 py-1 text-[10px] font-bold capitalize tracking-wider text-amber-800">
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
                   ACTIVE DEVELOPMENT
                 </span>
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold capitalize tracking-wider text-slate-600">
                   DATA &amp; AI PLATFORM
                 </span>
               </div>
@@ -40,7 +40,7 @@ export default function LabsSkilemanSection() {
                 <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950">
                   Skileman
                 </h2>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-1">
+                <p className="text-xs font-semibold capitalize tracking-wider text-slate-400 mt-1">
                   Workforce competency mapping and developer productivity intelligence
                 </p>
               </div>
@@ -71,8 +71,8 @@ export default function LabsSkilemanSection() {
               {/* CTA Button */}
               <div className="pt-3">
                 <Link
-                  href="/contact?subject=Skileman%20Inquiry"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  href="/skileman"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-7 py-3 text-xs sm:text-sm font-bold capitalize tracking-wider shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <span>Explore Skileman</span>
                   <ArrowRight className="h-4 w-4" />
@@ -108,7 +108,7 @@ export default function LabsSkilemanSection() {
                     <div className="flex justify-center mb-1">
                       <Cpu className="h-3.5 w-3.5 text-cyan-400" />
                     </div>
-                    <span className="block text-[9px] uppercase tracking-wider text-slate-400">
+                    <span className="block text-[9px] capitalize tracking-wider text-slate-400">
                       Competency Graph
                     </span>
                     <span className="font-bold text-xs text-white">99.4% Match</span>
@@ -117,7 +117,7 @@ export default function LabsSkilemanSection() {
                     <div className="flex justify-center mb-1">
                       <Zap className="h-3.5 w-3.5 text-[#00E5FF]" />
                     </div>
-                    <span className="block text-[9px] uppercase tracking-wider text-slate-400">
+                    <span className="block text-[9px] capitalize tracking-wider text-slate-400">
                       Throughput
                     </span>
                     <span className="font-bold text-xs text-emerald-400">3.8x Faster</span>
@@ -126,7 +126,7 @@ export default function LabsSkilemanSection() {
                     <div className="flex justify-center mb-1">
                       <ShieldCheck className="h-3.5 w-3.5 text-purple-400" />
                     </div>
-                    <span className="block text-[9px] uppercase tracking-wider text-slate-400">
+                    <span className="block text-[9px] capitalize tracking-wider text-slate-400">
                       Verified Repos
                     </span>
                     <span className="font-bold text-xs text-white">100% Proven</span>

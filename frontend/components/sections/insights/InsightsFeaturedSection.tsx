@@ -83,10 +83,10 @@ export default function InsightsFeaturedSection() {
               <div className="md:col-span-7 space-y-4 text-left">
                 {/* Meta row */}
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="rounded-full bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0066FF]">
+                  <span className="rounded-full bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 text-[10px] font-bold capitalize tracking-wider text-[#0066FF]">
                     First Page
                   </span>
-                  <span className="rounded-full bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                  <span className="rounded-full bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 text-[10px] font-bold capitalize tracking-wider text-emerald-700">
                     Latest Release
                   </span>
                 </div>

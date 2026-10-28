@@ -38,7 +38,7 @@ export default function TrainingHeroSection({ onOpenApplyModal }: TrainingHeroSe
           animate="visible"
           className="flex justify-center mb-4"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md shadow-xs">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold capitalize tracking-wider text-white backdrop-blur-md shadow-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 animate-pulse" />
             <span>SKILCONOMY ACADEMY</span>
           </span>
@@ -113,7 +113,7 @@ export default function TrainingHeroSection({ onOpenApplyModal }: TrainingHeroSe
             {/* Top Container Header Strip */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <span className="rounded-full bg-blue-50 border border-blue-200/60 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF]">
+                <span className="rounded-full bg-blue-50 border border-blue-200/60 px-3 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF]">
                   COHORT
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-slate-800">
@@ -146,7 +146,7 @@ export default function TrainingHeroSection({ onOpenApplyModal }: TrainingHeroSe
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-black tracking-wider uppercase opacity-80">
+                    <span className="text-xs font-black tracking-wider capitalize opacity-80">
                       01
                     </span>
                     <BookOpen className="h-4 w-4 opacity-75" />
@@ -168,7 +168,7 @@ export default function TrainingHeroSection({ onOpenApplyModal }: TrainingHeroSe
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-black tracking-wider uppercase opacity-80">
+                    <span className="text-xs font-black tracking-wider capitalize opacity-80">
                       02
                     </span>
                     <Layers className="h-4 w-4 opacity-75" />
@@ -190,7 +190,7 @@ export default function TrainingHeroSection({ onOpenApplyModal }: TrainingHeroSe
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-black tracking-wider uppercase opacity-80">
+                    <span className="text-xs font-black tracking-wider capitalize opacity-80">
                       03
                     </span>
                     <CheckCircle2 className="h-4 w-4 opacity-75" />

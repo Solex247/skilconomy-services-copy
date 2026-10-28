@@ -28,7 +28,7 @@ export default function LabsShowcase() {
         >
           <div className="max-w-2xl">
             {/* Emerald Eyebrow Badge */}
-            <div className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-950/40 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 mb-4">
+            <div className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-950/40 px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-emerald-400 mb-4">
               SKILCONOMY LABS
             </div>
 
@@ -67,10 +67,10 @@ export default function LabsShowcase() {
             <div>
               {/* Header row */}
               <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="font-mono text-[11px] font-bold capitalize tracking-wider text-slate-400">
                   PROJECT / 01
                 </span>
-                <span className="inline-flex items-center rounded-full bg-[#1E293B] border border-blue-500/30 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#60A5FA]">
+                <span className="inline-flex items-center rounded-full bg-[#1E293B] border border-blue-500/30 px-3 py-0.5 text-[10px] font-bold capitalize tracking-wider text-[#60A5FA]">
                   Active Alpha
                 </span>
               </div>
@@ -79,7 +79,7 @@ export default function LabsShowcase() {
               <h3 className="text-2xl font-extrabold text-white mb-1.5 tracking-tight">
                 NexusCore OS
               </h3>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#00E5FF] mb-4">
+              <p className="text-[11px] font-bold capitalize tracking-wider text-[#00E5FF] mb-4">
                 DECENTRALIZED COMPUTE ENGINE
               </p>
 
@@ -125,10 +125,10 @@ export default function LabsShowcase() {
             <div>
               {/* Header row */}
               <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-900/80">
+                <span className="font-mono text-[11px] font-bold capitalize tracking-wider text-slate-900/80">
                   PROJECT / 02
                 </span>
-                <span className="inline-flex items-center rounded-full bg-slate-950 text-white px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center rounded-full bg-slate-950 text-white px-3 py-0.5 text-[10px] font-bold capitalize tracking-wider">
                   Prototyping
                 </span>
               </div>
@@ -137,7 +137,7 @@ export default function LabsShowcase() {
               <h3 className="text-2xl sm:text-[26px] font-extrabold text-slate-950 mb-1.5 tracking-tight">
                 Synapse Engine
               </h3>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-900/90 mb-4">
+              <p className="text-[11px] font-bold capitalize tracking-wider text-slate-900/90 mb-4">
                 ADAPTIVE AI LEARNING MODEL
               </p>
 
@@ -187,10 +187,10 @@ export default function LabsShowcase() {
             <div>
               {/* Header row */}
               <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="font-mono text-[11px] font-bold capitalize tracking-wider text-slate-400">
                   PROJECT / 03
                 </span>
-                <span className="inline-flex items-center rounded-full bg-[#064E3B]/60 border border-emerald-500/30 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#34D399]">
+                <span className="inline-flex items-center rounded-full bg-[#064E3B]/60 border border-emerald-500/30 px-3 py-0.5 text-[10px] font-bold capitalize tracking-wider text-[#34D399]">
                   Production Ready
                 </span>
               </div>
@@ -199,7 +199,7 @@ export default function LabsShowcase() {
               <h3 className="text-2xl font-extrabold text-white mb-1.5 tracking-tight">
                 Aura UI Kit
               </h3>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#00E5FF] mb-4">
+              <p className="text-[11px] font-bold capitalize tracking-wider text-[#00E5FF] mb-4">
                 DESIGN SYSTEMS FRAMEWORK
               </p>
 
@@ -251,9 +251,9 @@ export default function LabsShowcase() {
         >
           <Link
             href="/labs"
-            className="inline-flex items-center justify-center rounded-full bg-[#1E293B] hover:bg-slate-700 text-white border border-slate-700 px-6 py-3 text-xs font-bold uppercase tracking-wider transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="inline-flex items-center justify-center rounded-full bg-[#1E293B] hover:bg-slate-700 text-white border border-slate-700 px-6 py-3 text-xs font-bold capitalize transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
-            EXPLORE ALL LABS INITIATIVES →
+           Explore All Labs Initiatives →
           </Link>
         </motion.div>
       </Container>

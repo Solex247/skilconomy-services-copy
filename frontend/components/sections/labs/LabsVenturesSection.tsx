@@ -155,7 +155,7 @@ export default function LabsVenturesSection({ ventures: propVentures }: LabsVent
             className="max-w-2xl text-left"
           >
             {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200/70 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200/70 px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-4">
               <Sparkles className="h-3 w-3" />
               <span>APPLIED RESEARCH &amp; VENTURES</span>
             </div>
@@ -215,7 +215,7 @@ export default function LabsVenturesSection({ ventures: propVentures }: LabsVent
                     <div className="h-12 w-12 rounded-2xl bg-white shadow-md flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                       <Icon className={`h-6 w-6 ${iconColor}`} />
                     </div>
-                    <span className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider bg-white/80 backdrop-blur-xs px-2.5 py-0.5 rounded-full text-slate-600">
+                    <span className="absolute top-3 right-3 text-[10px] font-bold capitalize tracking-wider bg-white/80 backdrop-blur-xs px-2.5 py-0.5 rounded-full text-slate-600">
                       {v.category}
                     </span>
                   </div>
@@ -225,7 +225,7 @@ export default function LabsVenturesSection({ ventures: propVentures }: LabsVent
                     {/* Status Pill */}
                     <div className="mb-3">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${statusColor}`}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold capitalize tracking-wider ${statusColor}`}
                       >
                         <span className={`h-1.5 w-1.5 rounded-full ${statusDot}`} />
                         <span>{statusConfig.label}</span>
@@ -235,7 +235,7 @@ export default function LabsVenturesSection({ ventures: propVentures }: LabsVent
                     <h3 className="text-xl font-bold tracking-tight text-slate-900 group-hover:text-[#0066FF] transition-colors mb-1">
                       {v.title}
                     </h3>
-                    <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+                    <p className="text-xs font-semibold text-slate-400 capitalize tracking-wider mb-3">
                       {v.tagline}
                     </p>
 

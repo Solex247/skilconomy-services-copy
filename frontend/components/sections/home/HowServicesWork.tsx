@@ -41,7 +41,7 @@ export default function HowServicesWork() {
           {/* Left Column: Heading & Description */}
           <div className="max-w-xl">
             {/* Eyebrow badge with dash */}
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF4FF] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0066FF] mb-4">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF4FF] px-3.5 py-1 text-[11px] font-bold capitalize tracking-wider text-[#0066FF] mb-4">
               <span className="font-semibold text-blue-500">—</span>
               <span>HOW OUR SERVICES WORK</span>
             </div>
@@ -277,7 +277,7 @@ export default function HowServicesWork() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             {/* Left Content */}
             <div className="max-w-xl">
-              <span className="inline-flex items-center rounded-full bg-white/90 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-3 shadow-xs">
+              <span className="inline-flex items-center rounded-full bg-white/90 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-3 shadow-xs">
                 NEED SOMETHING SPECIFIC?
               </span>
 
@@ -299,13 +299,13 @@ export default function HowServicesWork() {
                 className="group inline-flex items-center gap-2 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-6 py-3.5 text-sm font-semibold shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Send className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                <span>Request a Service</span>
+                <span>Browse Services</span>
                 <ArrowRight className="h-4 w-4 ml-0.5 transition-transform group-hover:translate-x-1" />
               </Link>
 
               {/* Outlined White/Blue Button */}
               <Link
-                href="/contact"
+                href="/services#consultation"
                 className="inline-flex items-center gap-2 rounded-full border border-blue-300/80 bg-white/80 hover:bg-white text-[#0066FF] px-6 py-3.5 text-sm font-semibold shadow-xs transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Calendar className="h-4 w-4 text-[#0066FF]" />

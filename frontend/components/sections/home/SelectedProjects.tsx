@@ -75,7 +75,7 @@ export default function SelectedProjects() {
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16"
         >
           <div>
-            <span className="inline-block rounded-full bg-slate-200 border border-slate-200/60 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-4">
+            <span className="inline-block rounded-full bg-slate-100 border border-slate-200/60 px-3.5 py-1 text-[11px] font-bold capitalize tracking-wider text-slate-600 mb-4">
               SELECTED PROJECTS
             </span>
 
@@ -86,7 +86,7 @@ export default function SelectedProjects() {
 
           <div>
             <Link
-              href="/services"
+              href="/services/portfolio"
               className="group inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#0066FF] hover:underline"
             >
               <span>View All Projects</span>
@@ -118,7 +118,7 @@ export default function SelectedProjects() {
               >
                 <div>
                   <span
-                    className={`inline-block rounded-md border px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${project.pillBg}`}
+                    className={`inline-block rounded-md border px-2.5 py-0.5 text-[10px] font-extrabold capitalize tracking-wider ${project.pillBg}`}
                   >
                     {project.tag}
                   </span>

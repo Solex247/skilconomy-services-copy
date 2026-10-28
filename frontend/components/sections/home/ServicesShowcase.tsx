@@ -26,7 +26,7 @@ export default function ServicesShowcase() {
           className="max-w-3xl"
         >
           {/* Eyebrow badge */}
-          <div className="inline-flex items-center rounded-full bg-[#EBF3FF] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-4">
+          <div className="inline-flex items-center rounded-full bg-[#EBF3FF] px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-4">
             SERVICES
           </div>
 
@@ -77,7 +77,7 @@ export default function ServicesShowcase() {
               </span>
 
               {/* Status Badge */}
-              <span className="inline-flex items-center rounded-md bg-[#10B981]/15 border border-[#10B981]/30 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#10B981] uppercase">
+              <span className="inline-flex items-center rounded-md bg-[#10B981]/15 border border-[#10B981]/30 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#10B981] capitalize">
                 HEALTHY
               </span>
             </div>
@@ -212,7 +212,7 @@ export default function ServicesShowcase() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               {/* Primary Dark Button */}
               <Link
-                href="/services"
+                href="/services#catalogue"
                 className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0F172A] hover:bg-slate-800 text-white px-6 py-3.5 text-sm font-semibold shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>View all Services</span>
@@ -221,7 +221,7 @@ export default function ServicesShowcase() {
 
               {/* Outlined White Button */}
               <Link
-                href="/contact"
+                href="/services#consultation"
                 className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 text-slate-800 px-6 py-3.5 text-sm font-semibold shadow-xs transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>Request Consultation</span>

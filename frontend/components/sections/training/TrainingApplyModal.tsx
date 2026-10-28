@@ -119,7 +119,7 @@ export default function TrainingApplyModal({
             ) : (
               <div>
                 <div className="mb-6">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200/60 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-2">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200/60 px-3 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-2">
                     <Sparkles className="h-3 w-3" />
                     <span>JANUARY 2027 COHORT</span>
                   </div>
@@ -134,7 +134,7 @@ export default function TrainingApplyModal({
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {/* Track selection */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                       Select Programme Track *
                     </label>
                     <select
@@ -153,7 +153,7 @@ export default function TrainingApplyModal({
 
                   {/* Full Name */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                       Full Name *
                     </label>
                     <input
@@ -169,7 +169,7 @@ export default function TrainingApplyModal({
                   {/* Email & Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                         Email Address *
                       </label>
                       <input
@@ -182,7 +182,7 @@ export default function TrainingApplyModal({
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                         Phone / WhatsApp *
                       </label>
                       <input
@@ -198,7 +198,7 @@ export default function TrainingApplyModal({
 
                   {/* Experience Level */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                       Current Experience Level
                     </label>
                     <div className="grid grid-cols-3 gap-2">
@@ -208,8 +208,8 @@ export default function TrainingApplyModal({
                           type="button"
                           onClick={() => setExperienceLevel(level)}
                           className={`rounded-xl border py-2 text-xs font-bold transition-all ${experienceLevel === level
-                              ? "border-[#0066FF] bg-blue-50 text-[#0066FF]"
-                              : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                            ? "border-[#0066FF] bg-blue-50 text-[#0066FF]"
+                            : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
                             }`}
                         >
                           {level}
@@ -220,7 +220,7 @@ export default function TrainingApplyModal({
 
                   {/* Optional Note */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                       Goals &amp; Motivation (Optional)
                     </label>
                     <textarea

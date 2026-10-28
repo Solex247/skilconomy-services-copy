@@ -74,7 +74,7 @@ export default function ServicesHowItWorksSection() {
           viewport={defaultViewport}
           className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
         >
-          <span className="inline-block rounded-full bg-blue-50 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-4">
+          <span className="inline-block rounded-full bg-blue-50 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-4">
             OUR SIMPLE PROCESS
           </span>
 
@@ -160,8 +160,8 @@ export default function ServicesHowItWorksSection() {
               variants={staggerItemVariants}
               whileHover={cardHoverMotion}
               className={`relative flex flex-col justify-between rounded-[26px] p-7 transition-all duration-300 ${step.isHighlighted
-                  ? "bg-white border-2 border-blue-200 shadow-xl shadow-blue-500/10 ring-4 ring-blue-50/60"
-                  : "bg-white border border-slate-200/80 shadow-xs hover:shadow-md"
+                ? "bg-white border-2 border-blue-200 shadow-xl shadow-blue-500/10 ring-4 ring-blue-50/60"
+                : "bg-white border border-slate-200/80 shadow-xs hover:shadow-md"
                 }`}
             >
               <div>

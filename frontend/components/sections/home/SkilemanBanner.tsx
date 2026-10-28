@@ -29,7 +29,7 @@ export default function SkilemanBanner() {
 
           <div className="relative z-10 max-w-3xl">
             {/* Cyan Eyebrow Badge */}
-            <div className="inline-block rounded-full bg-[#00E5FF] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-950 mb-5">
+            <div className="inline-block rounded-full bg-[#00E5FF] px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-slate-950 mb-5">
               SKILEMAN
             </div>
 
@@ -51,10 +51,10 @@ export default function SkilemanBanner() {
             {/* Action Button & Slogan */}
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
-                href="/labs"
-                className="inline-flex items-center justify-center rounded-full bg-[#00E5FF] hover:bg-[#00D0E8] text-slate-950 px-6 py-3.5 text-xs sm:text-[13px] font-extrabold uppercase tracking-wider shadow-lg shadow-cyan-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                href="/skileman"
+                className="inline-flex items-center justify-center rounded-full bg-[#00E5FF] hover:bg-[#00D0E8] text-slate-950 px-6 py-3.5 text-xs sm:text-[13px] font-extrabold capitalize shadow-lg shadow-cyan-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
-                DISCOVER SKILEMAN →
+                Discover Skileman →
               </Link>
 
               <span className="text-xs sm:text-[13px] text-slate-400 font-medium">

@@ -54,7 +54,7 @@ export default function InsightsSection() {
           viewport={defaultViewport}
           className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
         >
-          <span className="inline-block rounded-full bg-slate-100 border border-slate-200/60 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-4">
+          <span className="inline-block rounded-full bg-slate-100 border border-slate-200/60 px-3.5 py-1 text-[11px] font-bold capitalize tracking-wider text-slate-600 mb-4">
             INSIGHTS &amp; UPDATES
           </span>
 
@@ -84,14 +84,14 @@ export default function InsightsSection() {
               variants={staggerItemVariants}
               whileHover={cardHoverMotion}
               className={`flex flex-col justify-between rounded-[28px] bg-white p-7 sm:p-8 transition-shadow duration-300 ${item.highlighted
-                  ? "border border-blue-200/80 shadow-xl shadow-blue-500/10 hover:shadow-2xl"
-                  : "border border-slate-200/80 shadow-xs hover:shadow-lg"
+                ? "border border-blue-200/80 shadow-xl shadow-blue-500/10 hover:shadow-2xl"
+                : "border border-slate-200/80 shadow-xs hover:shadow-lg"
                 }`}
             >
               <div>
                 {/* Category & Read Time */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
+                  <span className="text-[11px] font-bold capitalize tracking-wider text-[#0066FF]">
                     {item.category}
                   </span>
                   <span className="text-xs text-slate-400 font-normal">
