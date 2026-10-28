@@ -45,7 +45,7 @@ const TRAINING_TRACKS = [
 
 export default function TrainingShowcase() {
   return (
-    <section className="relative w-full overflow-hidden bg-white py-16 sm:py-24 border-b border-slate-100">
+    <section className="relative w-full overflow-hidden bg-[#f0f8ff] py-16 sm:py-24 border-b border-slate-100">
       <Container className="relative z-10 max-w-7xl">
         {/* ============================================================
             SECTION HEADER
@@ -59,15 +59,13 @@ export default function TrainingShowcase() {
         >
           <div className="max-w-2xl">
             {/* Cyan Eyebrow Badge */}
-            <div className="inline-flex items-center rounded-full bg-[#00E5FF] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-950 mb-4">
+            <div className="inline-flex items-center rounded-full bg-[#00E5FF] px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-slate-950 mb-4">
               TRAINING / JANUARY 2027
             </div>
 
             {/* Headline */}
             <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-950 leading-[1.08]">
-              Build skills that keep you moving
-              <br />
-              forward.
+              Build skills that keep you moving forward.
             </h2>
           </div>
 
@@ -97,7 +95,7 @@ export default function TrainingShowcase() {
               className="flex flex-col justify-between rounded-[24px] border border-slate-200/80 bg-white p-7 shadow-xs transition-shadow duration-300 hover:shadow-lg min-h-[260px]"
             >
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF] block mb-2.5">
+                <span className="text-[11px] font-bold capitalize tracking-wider text-[#0066FF] block mb-2.5">
                   {track.badge}
                 </span>
 
@@ -149,7 +147,7 @@ export default function TrainingShowcase() {
           <div className="shrink-0">
             <Link
               href="/training"
-              className="inline-flex items-center justify-center rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center justify-center rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-7 py-3.5 text-xs sm:text-sm font-bold capitalize tracking-wider shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               APPLY FOR JANUARY 2027 →
             </Link>

@@ -26,7 +26,7 @@ export default function ServicesShowcase() {
           className="max-w-3xl"
         >
           {/* Eyebrow badge */}
-          <div className="inline-flex items-center rounded-full bg-[#EBF3FF] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-4">
+          <div className="inline-flex items-center rounded-full bg-[#EBF3FF] px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-4">
             SERVICES
           </div>
 
@@ -77,7 +77,7 @@ export default function ServicesShowcase() {
               </span>
 
               {/* Status Badge */}
-              <span className="inline-flex items-center rounded-md bg-[#10B981]/15 border border-[#10B981]/30 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#10B981] uppercase">
+              <span className="inline-flex items-center rounded-md bg-[#10B981]/15 border border-[#10B981]/30 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#10B981] capitalize">
                 HEALTHY
               </span>
             </div>

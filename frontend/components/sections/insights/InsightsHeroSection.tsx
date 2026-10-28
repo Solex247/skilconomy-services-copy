@@ -31,7 +31,7 @@ export default function InsightsHeroSection() {
           animate="visible"
           className="flex justify-center mb-4"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md shadow-xs">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold capitalize tracking-wider text-white backdrop-blur-md shadow-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 animate-pulse" />
             <span>SKILCONOMY INSIGHTS</span>
           </span>

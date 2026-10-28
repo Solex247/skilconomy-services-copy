@@ -8,6 +8,7 @@ import { motion } from "motion/react";
 import { Container } from "./Container";
 import { SkilconomyLogo } from "./SkilconomyLogo";
 import { fadeUpVariants, defaultViewport } from "@/lib/motion";
+import { cn } from "@/lib/utils/cn";
 
 function LinkedinIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -45,8 +46,111 @@ function YoutubeIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
+interface FooterLinkItem {
+  label: string;
+  href: string;
+}
+
+const SERVICES_LINKS: FooterLinkItem[] = [
+  { label: "All Services", href: "/services" },
+  { label: "Client Portfolio", href: "/services/portfolio" },
+  { label: "Pricing", href: "/services#pricing" },
+  { label: "Request a consultation", href: "/contact" },
+];
+
+const TRAINING_LINKS: FooterLinkItem[] = [
+  { label: "Training overview", href: "/training" },
+  { label: "Programmes", href: "/training/programmes" },
+];
+
+const LABS_LINKS: FooterLinkItem[] = [
+  { label: "Labs projects", href: "/labs" },
+  { label: "Skileman (flagship)", href: "/skileman" },
+];
+
+const COMPANY_LINKS: FooterLinkItem[] = [
+  { label: "About Us", href: "/about" },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+const LEGAL_LINKS: FooterLinkItem[] = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+  { label: "Refund Policy", href: "/refund-policy" },
+];
+
 export function Footer() {
   const pathname = usePathname();
+  const [currentHash, setCurrentHash] = React.useState("");
+
+  React.useEffect(() => {
+    const updateHash = () => {
+      if (typeof window !== "undefined") {
+        setCurrentHash(window.location.hash);
+      }
+    };
+
+    updateHash();
+    window.addEventListener("hashchange", updateHash);
+    window.addEventListener("popstate", updateHash);
+
+    return () => {
+      window.removeEventListener("hashchange", updateHash);
+      window.removeEventListener("popstate", updateHash);
+    };
+  }, [pathname]);
+
+  const isLinkActive = (href: string) => {
+    if (!pathname) return false;
+
+    const [targetPath, targetHash] = href.split("#");
+
+    // 1. Anchor link with hash (e.g., /services#pricing, /labs#portfolio)
+    if (targetHash) {
+      return pathname === targetPath && currentHash === `#${targetHash}`;
+    }
+
+    // 2. If we are on the base page but hash specifically matches an anchor sibling, do not highlight base link
+    if (targetPath === "/services" && currentHash === "#pricing") {
+      return false;
+    }
+    if (targetPath === "/labs" && currentHash === "#portfolio") {
+      return false;
+    }
+
+    // 3. /training should only match /training directly, not /training/programmes
+    if (targetPath === "/training") {
+      return pathname === "/training";
+    }
+
+    // 4. /labs should only match /labs directly, not /labs/skileman
+    if (targetPath === "/labs") {
+      return pathname === "/labs";
+    }
+
+    // 5. Exact match
+    if (pathname === targetPath) {
+      return true;
+    }
+
+    // 6. Subroute match (e.g., /training/programmes/[slug] or /insights/[slug])
+    if (targetPath !== "/" && pathname.startsWith(`${targetPath}/`)) {
+      return true;
+    }
+
+    return false;
+  };
+
+  const handleLinkClick = (href: string) => {
+    if (href.includes("#")) {
+      const hash = href.substring(href.indexOf("#"));
+      setCurrentHash(hash);
+    } else {
+      setCurrentHash("");
+    }
+  };
+
   const isAuthRoute =
     pathname === "/login" ||
     pathname.startsWith("/login") ||
@@ -75,6 +179,7 @@ export function Footer() {
           <div className="lg:col-span-5 space-y-6">
             <Link
               href="/"
+              onClick={() => handleLinkClick("/")}
               className="inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
               aria-label="Skilconomy Ltd Homepage"
             >
@@ -90,7 +195,7 @@ export function Footer() {
 
             {/* Corporate Headquarters */}
             <div className="pt-2 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-800">
+              <div className="flex items-center gap-2 text-xs font-bold capitalize tracking-wider text-slate-800">
                 <span className="text-[#0066FF] text-base leading-none">•</span>
                 <span>CORPORATE HEADQUARTERS</span>
               </div>
@@ -108,7 +213,7 @@ export function Footer() {
 
             {/* Social Connect Icons */}
             <div className="pt-2 flex items-center gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-semibold capitalize tracking-wider text-slate-400">
                 CONNECT:
               </span>
               <div className="flex items-center gap-2">
@@ -159,31 +264,27 @@ export function Footer() {
               <h4 className="text-sm font-semibold text-[#0066FF] mb-4">
                 Services
               </h4>
-              <ul className="space-y-3 text-sm">
-                <li>
-                  <Link
-                    href="/services"
-                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
-                  >
-                    All Services
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/services#pricing"
-                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
-                  >
-                    Pricing
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/contact"
-                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
-                  >
-                    Request a consultation
-                  </Link>
-                </li>
+              <ul className="space-y-2 text-sm">
+                {SERVICES_LINKS.map((item) => {
+                  const active = isLinkActive(item.href);
+                  return (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        onClick={() => handleLinkClick(item.href)}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "inline-flex items-center text-sm transition-all duration-200 rounded-r-md py-1",
+                          active
+                            ? "text-[#0066FF] font-semibold bg-blue-50/90 border-l-2 border-[#0066FF] pl-2.5 pr-3 -ml-2.5 shadow-xs"
+                            : "text-slate-600 hover:text-[#0066FF] hover:translate-x-0.5"
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -192,23 +293,27 @@ export function Footer() {
               <h4 className="text-sm font-semibold text-[#0066FF] mb-4">
                 Training
               </h4>
-              <ul className="space-y-3 text-sm">
-                <li>
-                  <Link
-                    href="/training"
-                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
-                  >
-                    Training overview
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/training/programmes"
-                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
-                  >
-                    Programmes
-                  </Link>
-                </li>
+              <ul className="space-y-2 text-sm">
+                {TRAINING_LINKS.map((item) => {
+                  const active = isLinkActive(item.href);
+                  return (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        onClick={() => handleLinkClick(item.href)}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "inline-flex items-center text-sm transition-all duration-200 rounded-r-md py-1",
+                          active
+                            ? "text-[#0066FF] font-semibold bg-blue-50/90 border-l-2 border-[#0066FF] pl-2.5 pr-3 -ml-2.5 shadow-xs"
+                            : "text-slate-600 hover:text-[#0066FF] hover:translate-x-0.5"
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -217,31 +322,27 @@ export function Footer() {
               <h4 className="text-sm font-semibold text-[#0066FF] mb-4">
                 Labs &amp; Ventures
               </h4>
-              <ul className="space-y-3 text-sm">
-                <li>
-                  <Link
-                    href="/labs"
-                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
-                  >
-                    Labs projects
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/labs/skileman"
-                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
-                  >
-                    Skileman (flagship)
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/labs#portfolio"
-                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
-                  >
-                    Portfolio
-                  </Link>
-                </li>
+              <ul className="space-y-2 text-sm">
+                {LABS_LINKS.map((item) => {
+                  const active = isLinkActive(item.href);
+                  return (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        onClick={() => handleLinkClick(item.href)}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "inline-flex items-center text-sm transition-all duration-200 rounded-r-md py-1",
+                          active
+                            ? "text-[#0066FF] font-semibold bg-blue-50/90 border-l-2 border-[#0066FF] pl-2.5 pr-3 -ml-2.5 shadow-xs"
+                            : "text-slate-600 hover:text-[#0066FF] hover:translate-x-0.5"
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -250,31 +351,27 @@ export function Footer() {
               <h4 className="text-sm font-semibold text-[#0066FF] mb-4">
                 Company
               </h4>
-              <ul className="space-y-3 text-sm">
-                <li>
-                  <Link
-                    href="/about"
-                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
-                  >
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/insights"
-                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
-                  >
-                    Insights
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/contact"
-                    className="text-slate-600 hover:text-[#0066FF] transition-colors"
-                  >
-                    Contact Us
-                  </Link>
-                </li>
+              <ul className="space-y-2 text-sm">
+                {COMPANY_LINKS.map((item) => {
+                  const active = isLinkActive(item.href);
+                  return (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        onClick={() => handleLinkClick(item.href)}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "inline-flex items-center text-sm transition-all duration-200 rounded-r-md py-1",
+                          active
+                            ? "text-[#0066FF] font-semibold bg-blue-50/90 border-l-2 border-[#0066FF] pl-2.5 pr-3 -ml-2.5 shadow-xs"
+                            : "text-slate-600 hover:text-[#0066FF] hover:translate-x-0.5"
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
@@ -284,27 +381,29 @@ export function Footer() {
         <div className="mt-14 pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© 2026 Skilconomy Ltd. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link
-              href="/privacy"
-              className="hover:text-[#0066FF] transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="hover:text-[#0066FF] transition-colors"
-            >
-              Terms of Service
-            </Link>
-            <Link
-              href="/refund-policy"
-              className="hover:text-[#0066FF] transition-colors"
-            >
-              Refund Policy
-            </Link>
+            {LEGAL_LINKS.map((item) => {
+              const active = isLinkActive(item.href);
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => handleLinkClick(item.href)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "transition-all duration-200 py-0.5 px-2 rounded-md",
+                    active
+                      ? "text-[#0066FF] font-semibold bg-blue-50 border border-blue-200/50"
+                      : "text-slate-500 hover:text-[#0066FF]"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </Container>
     </footer>
   );
 }
+

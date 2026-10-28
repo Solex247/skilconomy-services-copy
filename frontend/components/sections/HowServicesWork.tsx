@@ -41,7 +41,7 @@ export default function HowServicesWork() {
           {/* Left Column: Heading & Description */}
           <div className="max-w-xl">
             {/* Eyebrow badge with dash */}
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF4FF] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0066FF] mb-4">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF4FF] px-3.5 py-1 text-[11px] font-bold capitalize tracking-wider text-[#0066FF] mb-4">
               <span className="font-semibold text-blue-500">—</span>
               <span>HOW OUR SERVICES WORK</span>
             </div>
@@ -277,7 +277,7 @@ export default function HowServicesWork() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             {/* Left Content */}
             <div className="max-w-xl">
-              <span className="inline-flex items-center rounded-full bg-white/90 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-3 shadow-xs">
+              <span className="inline-flex items-center rounded-full bg-white/90 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-3 shadow-xs">
                 NEED SOMETHING SPECIFIC?
               </span>
 

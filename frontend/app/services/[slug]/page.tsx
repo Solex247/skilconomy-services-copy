@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
   const { slug } = await params;
   const formattedTitle = slug
     .split("-")
-    .map((word) => word.charAt(0).toLowerCase() + word.slice(1))
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
   return {
@@ -30,7 +30,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
   const { slug } = await params;
   const formattedTitle = slug
     .split("-")
-    .map((word) => word.charAt(0).toLowerCase() + word.slice(1))
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
   return (
@@ -59,7 +59,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                 </CardHeader>
                 <CardContent className="space-y-4 text-sm text-[var(--muted-foreground)] leading-relaxed">
                   <p>
-                    Skilconomy delivers {formattedTitle.toLowerCase()} through agile milestones with transparent tracking in the client portal. Our senior engineering teams work closely with your technical leaders to define measurable outcomes, architectural baselines, and rigorous QA criteria.
+                    Skilconomy delivers {formattedTitle} through agile milestones with transparent tracking in the client portal. Our senior engineering teams work closely with your technical leaders to define measurable outcomes, architectural baselines, and rigorous QA criteria.
                   </p>
                   <div className="pt-2">
                     <h4 className="font-semibold text-[var(--foreground)] mb-3">Key Deliverables Included:</h4>

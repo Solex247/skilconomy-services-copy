@@ -59,6 +59,7 @@ export const SCOPE_CONFIGS: Record<DomainScope, ScopeConfig> = {
     description: "B2B client portal, quotations, digital project delivery, and services marketplace",
     navItems: [
       { label: "Services Hub", href: "/services" },
+      { label: "Portfolio", href: "/services/portfolio" },
       { label: "Software Engineering", href: "/services/software-engineering" },
       { label: "Cloud & DevOps", href: "/services/cloud-solutions" },
       { label: "Client Portal", href: "/dashboard" },

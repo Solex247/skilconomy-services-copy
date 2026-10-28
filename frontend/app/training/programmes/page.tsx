@@ -97,7 +97,7 @@ export default function ProgrammesPage() {
 
                 <CardContent>
                   <div className="space-y-2">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                    <p className="text-xs font-semibold capitalize tracking-wider text-[var(--muted-foreground)]">
                       Curriculum Highlights
                     </p>
                     <ul className="space-y-1.5 text-xs text-[var(--muted-foreground)]">

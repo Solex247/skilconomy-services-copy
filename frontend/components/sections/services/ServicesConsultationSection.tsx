@@ -64,7 +64,7 @@ export default function ServicesConsultationSection() {
             className="lg:col-span-5"
           >
             {/* Cyan Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white mb-6 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold capitalize tracking-wider text-white mb-6 backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
               <span>PROJECT CONSULTATION</span>
             </div>
@@ -132,7 +132,7 @@ export default function ServicesConsultationSection() {
                   <button
                     type="button"
                     onClick={() => setIsSubmitted(false)}
-                    className="mt-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 text-[#0066FF] px-6 py-2.5 text-xs font-bold uppercase tracking-wider hover:bg-blue-100 transition-colors"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 text-[#0066FF] px-6 py-2.5 text-xs font-bold capitalize tracking-wider hover:bg-blue-100 transition-colors"
                   >
                     Submit Another Request
                   </button>
@@ -244,8 +244,8 @@ export default function ServicesConsultationSection() {
                               )
                             }
                             className={`rounded-xl px-3.5 py-1.5 text-xs font-medium transition-all outline-none focus:outline-none focus:ring-0 active:outline-none ${isSelected
-                                ? "bg-blue-50 border-2 border-[#0066FF] text-[#0066FF] font-bold shadow-xs"
-                                : "bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                              ? "bg-blue-50 border-2 border-[#0066FF] text-[#0066FF] font-bold shadow-xs"
+                              : "bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                               }`}
                           >
                             {platform.label}

@@ -57,7 +57,7 @@ export default function LabsMethodologySection() {
             viewport={defaultViewport}
             className="max-w-2xl mb-12 sm:mb-16 text-left"
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200/70 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200/70 px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-4">
               <span>EXPLORATION METHODOLOGY</span>
             </div>
 

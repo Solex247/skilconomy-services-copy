@@ -34,7 +34,7 @@ export default function ServicesHeroSection() {
           animate="visible"
           className="flex justify-center mb-3"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md shadow-xs">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold capitalize tracking-wider text-white backdrop-blur-md shadow-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 animate-pulse" />
             <span>OUR SERVICES</span>
           </span>
@@ -124,15 +124,15 @@ export default function ServicesHeroSection() {
               {/* Metric boxes row */}
               <div className="grid grid-cols-3 gap-2 mb-5">
                 <div className="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-slate-400">Scope</span>
+                  <span className="block text-[10px] capitalize font-bold text-slate-400">Scope</span>
                   <span className="font-bold text-xs text-slate-900">Custom</span>
                 </div>
                 <div className="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-slate-400">Speed</span>
+                  <span className="block text-[10px] capitalize font-bold text-slate-400">Speed</span>
                   <span className="font-bold text-xs text-slate-900">Agile</span>
                 </div>
                 <div className="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-slate-400">SLA</span>
+                  <span className="block text-[10px] capitalize font-bold text-slate-400">SLA</span>
                   <span className="font-bold text-xs text-[#0066FF]">99.9%</span>
                 </div>
               </div>
@@ -164,15 +164,15 @@ export default function ServicesHeroSection() {
               {/* Metric boxes row */}
               <div className="grid grid-cols-3 gap-2 mb-5">
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">Design</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">Design</span>
                   <span className="font-bold text-xs text-white">Tokens</span>
                 </div>
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">UX/UI</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">UX/UI</span>
                   <span className="font-bold text-xs text-cyan-200">Tier-1</span>
                 </div>
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">Assets</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">Assets</span>
                   <span className="font-bold text-xs text-white">Full</span>
                 </div>
               </div>
@@ -204,15 +204,15 @@ export default function ServicesHeroSection() {
               {/* Metric boxes row */}
               <div className="grid grid-cols-3 gap-2 mb-5">
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">Growth</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">Growth</span>
                   <span className="font-bold text-xs text-white">Targeted</span>
                 </div>
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">Media</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">Media</span>
                   <span className="font-bold text-xs text-white">Video</span>
                 </div>
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">ROI</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">ROI</span>
                   <span className="font-bold text-xs text-cyan-200">Tracked</span>
                 </div>
               </div>

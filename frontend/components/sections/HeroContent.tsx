@@ -91,7 +91,7 @@ export default function HeroContent() {
         className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 backdrop-blur-md shadow-sm"
       >
         <span className="h-2 w-2 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]" />
-        <span className="text-[11px] font-bold tracking-wider text-white uppercase">
+        <span className="text-[11px] font-bold tracking-wider text-white capitalize">
           BUILD. LEARN. INNOVATE.
         </span>
       </motion.div>
@@ -169,7 +169,7 @@ export default function HeroContent() {
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="text-[11px] font-bold capitalize tracking-wider text-slate-400">
                   DIGITAL SERVICES
                 </span>
                 <span className="inline-flex items-center rounded-full bg-[#E0F7F4] px-2.5 py-0.5 text-[11px] font-bold text-[#00897B]">
@@ -204,7 +204,7 @@ export default function HeroContent() {
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-white/80">
+                <span className="text-[11px] font-bold capitalize tracking-wider text-white/80">
                   TRAINING
                 </span>
                 <span className="h-2 w-2 rounded-full bg-white shadow-sm" aria-hidden="true" />
@@ -237,7 +237,7 @@ export default function HeroContent() {
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-white/80">
+                <span className="text-[11px] font-bold capitalize tracking-wider text-white/80">
                   INNOVATION LABS
                 </span>
                 <span className="inline-flex items-center rounded-full bg-white/15 border border-white/20 px-2.5 py-0.5 text-[11px] font-medium text-white">

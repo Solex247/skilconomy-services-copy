@@ -51,7 +51,7 @@ export default function AboutCtaSection() {
           className="flex flex-col items-center"
         >
           {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white mb-6 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold capitalize tracking-wider text-white mb-6 backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5 text-cyan-200" />
             <span>CONTINUE WITH US</span>
           </div>

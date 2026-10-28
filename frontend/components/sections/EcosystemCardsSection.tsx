@@ -91,7 +91,7 @@ export default function EcosystemCardsSection() {
                 <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
               </div>
 
-              <h4 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-[34px]">
+              <h4 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-[34px] text-white">
                 Digital Services
               </h4>
 
@@ -153,19 +153,19 @@ export default function EcosystemCardsSection() {
           <motion.article
             variants={staggerItemVariants}
             whileHover={{ y: -4, transition: { duration: 0.2, ease: "easeOut" } }}
-            className="group relative isolate flex min-h-[380px] flex-col overflow-visible rounded-[26px] p-[1px] transition-shadow duration-300 lg:col-span-5"
+            className="group relative isolate flex min-h-[300px] flex-col overflow-visible rounded-[26px] p-[1px] transition-shadow duration-300 lg:col-span-5"
           >
             {/* Bright cyan outer glow */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-2 -z-10 rounded-[30px] opacity-70 blur-xl transition-opacity duration-300 group-hover:opacity-100"
+              className="pointer-events-none absolute -inset-2 -z-10 rounded-[30px] opacity-50 blur-xl transition-opacity duration-300 group-hover:opacity-90"
               style={{
                 background:
-                  "linear-gradient(135deg, #8BFF38 0%, #D7FF36 35%, #00DFFF 100%)",
+                  "linear-gradient(120deg, #4ef3fcff 0%, #6bd3fcff 35%, #00DFFF 100%)",
               }}
             />
 
-            <div className="relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-[25px] bg-[#08A9F5] p-7 text-white sm:p-8">
+            <div className="relative flex min-h-[200px] flex-col overflow-hidden rounded-[25px] bg-[#08A9F5] p-7 text-white sm:p-8">
               {/* Blue tonal variation */}
               <div
                 aria-hidden="true"
@@ -191,7 +191,7 @@ export default function EcosystemCardsSection() {
                   <FlaskConical className="h-7 w-7 shrink-0 text-white/90" />
                 </div>
 
-                <h3 className="max-w-md text-4xl font-extrabold leading-[0.99] tracking-[-0.045em] sm:text-[46px]">
+                <h3 className="max-w-md text-4xl font-extrabold leading-[0.99] tracking-[-0.045em] sm:text-[46px] text-white">
                   Research-
                   <br />
                   Driven Labs
@@ -203,7 +203,7 @@ export default function EcosystemCardsSection() {
                 </p>
               </div>
 
-              <div className="relative z-10 mt-auto pt-10">
+              <div className="relative z-10 pt-10">
                 <div className="mb-6 h-px w-full bg-sky-700/30" />
               </div>
             </div>

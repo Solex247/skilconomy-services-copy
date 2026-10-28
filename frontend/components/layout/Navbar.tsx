@@ -110,7 +110,7 @@ export function Navbar() {
     resolveScopedPath(item.scope || "corporate", item.href, activeScope);
 
   // ── Style constants — always frosted white ───────────────────────────────
-  const pillClass = "bg-white backdrop-blur-2xl border border-white/70 shadow-xl shadow-blue-950/10";
+  const pillClass = "bg-white backdrop-blur-2xl border border-blue-100 shadow-xl shadow-blue-950/10";
   const logoTextClass = "text-[#0066FF]";
   const linkClass = "text-[#0066FF]/80 hover:text-[#0066FF]";
   const activeLinkClass = "text-[#0066FF] font-semibold after:bg-[#0066FF]";

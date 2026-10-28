@@ -71,7 +71,7 @@ export default function TrainingCohortSection() {
           className="mb-10 sm:mb-14"
         >
           {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200/70 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200/70 px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-emerald-700 mb-4">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>NEXT COHORT</span>
           </div>
@@ -107,7 +107,7 @@ export default function TrainingCohortSection() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-extrabold tracking-wider text-slate-400 uppercase">
+                    <span className="text-[11px] font-extrabold tracking-wider text-slate-400 capitalize">
                       {item.label}
                     </span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-400">
