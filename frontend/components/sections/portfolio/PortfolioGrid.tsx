@@ -4,7 +4,12 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, Lock, Building, RefreshCw, AlertCircle, Inbox, Layers } from "lucide-react";
 import { motion } from "motion/react";
-import { cardHoverMotion } from "@/lib/motion";
+import {
+  cardHoverMotion,
+  staggerContainerVariants,
+  staggerItemVariants,
+  defaultViewport,
+} from "@/lib/motion";
 import type { CaseStudyItem } from "@/lib/data/portfolio-data";
 
 interface PortfolioGridProps {
@@ -93,9 +98,9 @@ export default function PortfolioGrid({
     return (
       <div
         role="status"
-        className="rounded-3xl border border-slate-200 bg-white p-12 sm:p-16 text-center max-w-xl mx-auto my-8 shadow-sm"
+        className="rounded-3xl border border-slate-200 bg-white p-12 sm:p-16 text-center max-w-xl mx-auto my-8 shadow-xs"
       >
-        <div className="h-14 w-14 rounded-2xl bg-blue-50 text-[#0066FF] flex items-center justify-center mx-auto mb-5 border border-blue-100">
+        <div className="h-14 w-14 rounded-2xl bg-blue-50 text-[#007AFF] flex items-center justify-center mx-auto mb-5 border border-blue-100">
           <Layers className="h-7 w-7" />
         </div>
         <h3 className="text-2xl font-bold text-slate-900 mb-3 tracking-tight">
@@ -106,7 +111,7 @@ export default function PortfolioGrid({
         </p>
         <Link
           href="/services"
-          className="inline-flex items-center gap-2 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-8 py-3.5 text-xs sm:text-sm font-bold capitalize tracking-wider shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#007AFF] hover:bg-blue-600 text-white px-8 py-3.5 text-xs sm:text-sm font-bold capitalize tracking-wider shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
         >
           <span>Explore services</span>
           <ArrowRight className="h-4 w-4" />
@@ -135,7 +140,7 @@ export default function PortfolioGrid({
           <button
             type="button"
             onClick={onResetFilter}
-            className="inline-flex items-center gap-2 rounded-full bg-slate-900 hover:bg-[#0066FF] text-white px-6 py-2.5 text-xs font-bold capitalize tracking-wider transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-slate-900 hover:bg-[#007AFF] text-white px-6 py-2.5 text-xs font-bold capitalize tracking-wider transition-colors cursor-pointer"
           >
             <span>View all work</span>
           </button>
@@ -144,16 +149,21 @@ export default function PortfolioGrid({
     );
   }
 
-  // ── 5. RESPONSIVE GRID (DESKTOP: 3, TABLET: 2, MOBILE: 1) ─────────────────
+  // ── 5. RESPONSIVE GRID (DESKTOP: 3, TABLET: 2, MOBILE: 1) WITH STAGGER MOTION ──
   return (
-    <div
+    <motion.div
       id="portfolio-grid-panel"
       role="tabpanel"
+      variants={staggerContainerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={defaultViewport}
       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch"
     >
       {caseStudies.map((study) => (
         <motion.article
           key={study.slug}
+          variants={staggerItemVariants}
           whileHover={cardHoverMotion.whileHover}
           whileTap={cardHoverMotion.whileTap}
           className="group flex flex-col rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300"
@@ -213,7 +223,7 @@ export default function PortfolioGrid({
               </div>
 
               {/* Title */}
-              <h3 className="text-lg sm:text-xl font-bold text-slate-950 leading-snug tracking-tight group-hover:text-[#0066FF] transition-colors">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-950 leading-snug tracking-tight group-hover:text-[#007AFF] transition-colors">
                 {study.title}
               </h3>
 
@@ -227,7 +237,7 @@ export default function PortfolioGrid({
             <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
               <Link
                 href={`/services/portfolio/${study.slug}`}
-                className="group/link inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0066FF] hover:underline"
+                className="group/link inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#007AFF] hover:underline"
               >
                 <span>Read case study</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" />
@@ -240,6 +250,6 @@ export default function PortfolioGrid({
           </div>
         </motion.article>
       ))}
-    </div>
+    </motion.div>
   );
 }

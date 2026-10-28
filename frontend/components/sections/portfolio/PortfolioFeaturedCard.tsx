@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, Sparkles, Building, Lock } from "lucide-react";
 import { motion } from "motion/react";
-import { cardHoverMotion } from "@/lib/motion";
+import { cardHoverMotion, fadeUpVariants, defaultViewport } from "@/lib/motion";
 import type { CaseStudyItem } from "@/lib/data/portfolio-data";
 
 interface PortfolioFeaturedCardProps {
@@ -14,6 +14,10 @@ interface PortfolioFeaturedCardProps {
 export default function PortfolioFeaturedCard({ caseStudy }: PortfolioFeaturedCardProps) {
   return (
     <motion.article
+      variants={fadeUpVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={defaultViewport}
       whileHover={cardHoverMotion.whileHover}
       whileTap={cardHoverMotion.whileTap}
       className="group relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-slate-900/5 transition-all mb-12"
@@ -37,7 +41,7 @@ export default function PortfolioFeaturedCard({ caseStudy }: PortfolioFeaturedCa
           {/* Top badges */}
           <div className="relative z-10 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md px-3 py-1 text-[11px] font-extrabold capitalize tracking-widest text-white border border-white/30">
-              <Sparkles className="h-3 w-3" />
+              <Sparkles className="h-3 w-3 text-cyan-200" />
               FEATURED CASE STUDY
             </span>
 
@@ -73,7 +77,7 @@ export default function PortfolioFeaturedCard({ caseStudy }: PortfolioFeaturedCa
           <div className="space-y-4">
             {/* Category & Client row */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-              <span className="text-xs font-extrabold capitalize tracking-wider text-[#0066FF]">
+              <span className="text-xs font-extrabold capitalize tracking-wider text-[#007AFF]">
                 {caseStudy.category}
               </span>
 
@@ -114,7 +118,7 @@ export default function PortfolioFeaturedCard({ caseStudy }: PortfolioFeaturedCa
           <div className="pt-8">
             <Link
               href={`/services/portfolio/${caseStudy.slug}`}
-              className="inline-flex items-center justify-between w-full rounded-2xl bg-slate-900 hover:bg-[#0066FF] text-white px-6 py-4 text-xs sm:text-sm font-bold capitalize tracking-wider transition-colors shadow-md group/btn"
+              className="inline-flex items-center justify-between w-full rounded-2xl bg-slate-900 hover:bg-[#007AFF] text-white px-6 py-4 text-xs sm:text-sm font-bold capitalize tracking-wider transition-colors shadow-md group/btn"
             >
               <span>Read case study</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
