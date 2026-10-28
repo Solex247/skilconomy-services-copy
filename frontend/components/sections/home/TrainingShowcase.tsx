@@ -147,9 +147,9 @@ export default function TrainingShowcase() {
           <div className="shrink-0">
             <Link
               href="/training"
-              className="inline-flex items-center justify-center rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-7 py-3.5 text-xs sm:text-sm font-bold capitalize tracking-wider shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center justify-center rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-7 py-3.5 text-xs sm:text-sm font-bold capitalize shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
-              APPLY FOR JANUARY 2027 →
+              Apply For January 2027 Cohort →
             </Link>
           </div>
         </motion.div>

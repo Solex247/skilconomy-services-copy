@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Code2, GraduationCap, FlaskConical, Sparkles } from "lucide-react";
+import { ArrowRight, Code2, GraduationCap, FlaskConical, Sparkles, ArrowDown } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import HeroWaveBackground from "@/components/layout/HeroWaveBackground";
@@ -79,7 +79,7 @@ export default function LabsHeroSection() {
               className="inline-flex items-center gap-2 rounded-full bg-white text-[#0066FF] hover:bg-slate-50 px-7 py-3.5 text-sm font-semibold shadow-lg shadow-blue-950/20 transition-colors"
             >
               <span>Explore ventures</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowDown className="h-4 w-4" />
             </Link>
           </motion.div>
 

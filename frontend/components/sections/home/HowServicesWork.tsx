@@ -299,13 +299,13 @@ export default function HowServicesWork() {
                 className="group inline-flex items-center gap-2 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-6 py-3.5 text-sm font-semibold shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Send className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                <span>Request a Service</span>
+                <span>Browse Services</span>
                 <ArrowRight className="h-4 w-4 ml-0.5 transition-transform group-hover:translate-x-1" />
               </Link>
 
               {/* Outlined White/Blue Button */}
               <Link
-                href="/contact"
+                href="/services#consultation"
                 className="inline-flex items-center gap-2 rounded-full border border-blue-300/80 bg-white/80 hover:bg-white text-[#0066FF] px-6 py-3.5 text-sm font-semibold shadow-xs transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Calendar className="h-4 w-4 text-[#0066FF]" />

@@ -251,9 +251,9 @@ export default function LabsShowcase() {
         >
           <Link
             href="/labs"
-            className="inline-flex items-center justify-center rounded-full bg-[#1E293B] hover:bg-slate-700 text-white border border-slate-700 px-6 py-3 text-xs font-bold capitalize tracking-wider transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="inline-flex items-center justify-center rounded-full bg-[#1E293B] hover:bg-slate-700 text-white border border-slate-700 px-6 py-3 text-xs font-bold capitalize transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
-            EXPLORE ALL LABS INITIATIVES →
+           Explore All Labs Initiatives →
           </Link>
         </motion.div>
       </Container>

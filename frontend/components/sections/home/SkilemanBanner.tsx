@@ -52,9 +52,9 @@ export default function SkilemanBanner() {
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
                 href="/skileman"
-                className="inline-flex items-center justify-center rounded-full bg-[#00E5FF] hover:bg-[#00D0E8] text-slate-950 px-6 py-3.5 text-xs sm:text-[13px] font-extrabold capitalize tracking-wider shadow-lg shadow-cyan-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                className="inline-flex items-center justify-center rounded-full bg-[#00E5FF] hover:bg-[#00D0E8] text-slate-950 px-6 py-3.5 text-xs sm:text-[13px] font-extrabold capitalize shadow-lg shadow-cyan-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
-                DISCOVER SKILEMAN →
+                Discover Skileman →
               </Link>
 
               <span className="text-xs sm:text-[13px] text-slate-400 font-medium">

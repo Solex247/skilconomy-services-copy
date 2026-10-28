@@ -137,7 +137,7 @@ export function Navbar() {
       {/* ── Floating Glass Pill ─────────────────────────────────────────── */}
       <div
         className={cn(
-          "max-w-[1240px] mx-auto w-full rounded-full px-3 lg:px-5 sm:px-5 py-1 md:py-1.5 lg:py-2",
+          "max-w-310 mx-auto w-full rounded-full px-3 lg:px-5 sm:px-5 py-1 md:py-1.5 lg:py-2",
           "flex items-center justify-between gap-4",
           "transition-all duration-300 ease-in-out",
           pillClass
@@ -174,7 +174,7 @@ export function Navbar() {
                 className={cn(
                   "text-[14px] font-medium transition-all duration-200 relative py-1",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-sm",
-                  "after:absolute after:bottom-[-5px] after:left-0 after:right-0 after:h-[2px] after:rounded-full after:transition-all after:duration-200",
+                  "after:absolute after:bottom-[-1.25px] after:left-0 after:right-0 after:h-0.5 after:rounded-full after:transition-all after:duration-200",
                   active
                     ? cn(activeLinkClass, "after:opacity-100 after:scale-x-100")
                     : cn(linkClass, "after:opacity-0 after:scale-x-0")
@@ -209,7 +209,7 @@ export function Navbar() {
                 ctaClass
               )}
             >
-              <span>Request Consultation </span>
+              <span>Contact Us </span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </motion.div>
@@ -248,7 +248,7 @@ export function Navbar() {
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
-              "md:hidden max-w-[1240px] mx-auto mt-2 rounded-3xl p-5 space-y-4",
+              "md:hidden max-w-310 mx-auto mt-2 rounded-3xl p-5 space-y-4",
               mobileMenuBg
             )}
             id="mobile-menu"
@@ -289,7 +289,7 @@ export function Navbar() {
                   ctaClass
                 )}
               >
-                <span>Request a Consultation</span>
+                <span>Contact Us</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>

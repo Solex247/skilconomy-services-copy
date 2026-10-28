@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Code2, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowDown, ArrowRight, Code2, Sparkles, TrendingUp } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import HeroWaveBackground from "@/components/layout/HeroWaveBackground";
@@ -79,7 +79,7 @@ export default function ServicesHeroSection() {
               className="inline-flex items-center gap-2 rounded-full bg-white text-[#0066FF] hover:bg-slate-50 px-7 py-3.5 text-sm font-semibold shadow-lg shadow-blue-950/20 transition-colors"
             >
               <span>Request a Service</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowDown className="h-4 w-4" />
             </Link>
           </motion.div>
 
@@ -89,7 +89,7 @@ export default function ServicesHeroSection() {
               className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 hover:bg-white/20 text-white px-7 py-3.5 text-sm font-semibold backdrop-blur-md transition-colors"
             >
               <span>Book a Consultation</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowDown className="h-4 w-4" />
             </Link>
           </motion.div>
         </motion.div>

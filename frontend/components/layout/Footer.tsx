@@ -183,7 +183,7 @@ export function Footer() {
               className="inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
               aria-label="Skilconomy Ltd Homepage"
             >
-              <SkilconomyLogo className="h-8 w-8 text-[#0066FF] shrink-0" />
+              <SkilconomyLogo className=" h-9 w-9 md:h-12 md:w-12 shrink-0" size={32} />
               <span className="text-xl font-bold tracking-tight text-[#0066FF]">
                 Skilconomy Ltd
               </span>

@@ -212,7 +212,7 @@ export default function ServicesShowcase() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               {/* Primary Dark Button */}
               <Link
-                href="/services"
+                href="/services#catalogue"
                 className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0F172A] hover:bg-slate-800 text-white px-6 py-3.5 text-sm font-semibold shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>View all Services</span>
@@ -221,7 +221,7 @@ export default function ServicesShowcase() {
 
               {/* Outlined White Button */}
               <Link
-                href="/contact"
+                href="/services#consultation"
                 className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 text-slate-800 px-6 py-3.5 text-sm font-semibold shadow-xs transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>Request Consultation</span>

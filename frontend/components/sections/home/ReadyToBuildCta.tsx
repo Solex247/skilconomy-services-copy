@@ -21,7 +21,7 @@ const pathways = [
     description:
       "Commission enterprise web software, design systems, and cloud infrastructure.",
     link: "/services",
-    linkText: "EXPLORE SERVICES",
+    linkText: "Explore Services",
   },
   {
     number: "02",
@@ -30,7 +30,7 @@ const pathways = [
     description:
       "Join the January 2027 cohort. Practical, project-driven software development tracks.",
     link: "/training",
-    linkText: "EXPLORE TRAINING",
+    linkText: "Explore Training",
   },
   {
     number: "03",
@@ -39,13 +39,13 @@ const pathways = [
     description:
       "Collaborate on emerging tech research, autonomous AI tools, and open source.",
     link: "/labs",
-    linkText: "EXPLORE LABS",
+    linkText: "Explore Labs",
   },
 ];
 
 export default function ReadyToBuildCta() {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-gradient-to-br from-[#031124] via-[#0A4384] to-[#0D87E9] py-20 text-white sm:py-28 lg:py-32">
+    <section className="relative isolate w-full overflow-hidden bg-linear-to-br from-[#031124] via-[#0A4384] to-[#0D87E9] py-20 text-white sm:py-28 lg:py-32">
       {/* Deep blue ambient background */}
       <div
         aria-hidden="true"
@@ -96,13 +96,13 @@ export default function ReadyToBuildCta() {
           viewport={defaultViewport}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 shadow-lg shadow-blue-950/10 backdrop-blur-xl">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-4 py-2 shadow-lg shadow-blue-950/10 backdrop-blur-xl">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-300" />
             </span>
 
-            <span className="text-[10px] font-bold capitalize tracking-[0.2em] text-blue-100 sm:text-xs">
+            <span className="text-[10px] font-bold capitalize text-blue-100 sm:text-xs">
               START YOUR JOURNEY
             </span>
           </div>
@@ -110,7 +110,7 @@ export default function ReadyToBuildCta() {
           <h2 className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl text-white">
             Ready to build, learn
             <br className="hidden sm:block" /> or{" "}
-            <span className="bg-gradient-to-r from-cyan-200 via-blue-100 to-white bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-cyan-200 via-blue-100 to-white bg-clip-text text-transparent">
               explore?
             </span>
           </h2>
@@ -135,15 +135,15 @@ export default function ReadyToBuildCta() {
               key={pathway.number}
               variants={staggerItemVariants}
               whileHover={cardHoverMotion}
-              className={`group relative flex min-h-[290px] flex-col justify-between overflow-hidden rounded-3xl border p-7 text-left backdrop-blur-2xl transition-colors duration-500 sm:p-8 ${index === 1
-                ? "border-cyan-200/30 bg-gradient-to-br from-blue-400/20 via-white/[0.12] to-cyan-300/[0.08] shadow-xl shadow-blue-950/20"
-                : "border-white/[0.16] bg-white/[0.06] shadow-lg shadow-blue-950/10 hover:border-blue-200/40 hover:bg-white/[0.11]"
+              className={`group relative flex min-h-72.5 flex-col justify-between overflow-hidden rounded-3xl border p-7 text-left backdrop-blur-2xl transition-colors duration-500 sm:p-8 ${index === 1
+                ? "border-cyan-200/30 bg-linear-to-br from-blue-400/20 via-white/12 to-cyan-300/8 shadow-xl shadow-blue-950/20"
+                : "border-white/16 bg-white/16 shadow-lg shadow-blue-950/10 hover:border-blue-200/40 hover:bg-white/11"
                 }`}
             >
               {/* Top glass highlight */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/60 to-transparent"
               />
 
               {/* Hover glow */}
@@ -158,7 +158,7 @@ export default function ReadyToBuildCta() {
                     PATH {pathway.number} / {pathway.category}
                   </span>
 
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.08] text-xs font-semibold text-cyan-100 backdrop-blur-lg transition-all duration-300 group-hover:border-cyan-200/40 group-hover:bg-cyan-300/10 group-hover:text-white">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-xs font-semibold text-cyan-100 backdrop-blur-lg transition-all duration-300 group-hover:border-cyan-200/40 group-hover:bg-cyan-300/10 group-hover:text-white">
                     {pathway.number}
                   </span>
                 </div>
