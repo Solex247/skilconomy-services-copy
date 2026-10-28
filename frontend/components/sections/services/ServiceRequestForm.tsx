@@ -10,9 +10,14 @@ import {
   Loader2,
   Tag,
   Shield,
+  Layers,
+  Check,
+  Lock,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Container } from "@/components/layout/Container";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { fadeUpVariants } from "@/lib/motion";
 import type { ServiceDetail } from "@/types/services";
 import { isCampaignActive } from "@/types/services";
@@ -36,20 +41,25 @@ type SimState = (typeof STATES)[number]["key"];
 
 function StateSimulatorBar({ active, onSelect }: { active: SimState; onSelect: (s: SimState) => void }) {
   return (
-    <div className="w-full bg-slate-950/90 backdrop-blur-sm border-b border-slate-800 sticky top-0 z-30 py-2 px-4">
-      <div className="flex items-center gap-3 max-w-7xl mx-auto overflow-x-auto">
-        <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-slate-500 pr-2 border-r border-slate-700">
-          State Simulator
+    <aside
+      aria-label="Interactive State Simulator"
+      className="w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-30 py-2.5 px-4 shadow-xs"
+    >
+      <div className="flex items-center gap-3 max-w-7xl mx-auto overflow-x-auto text-xs">
+        <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-700 pr-3 border-r border-slate-200 flex items-center gap-1.5 font-mono">
+          <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
+          STATE SIMULATOR
         </span>
         <div className="flex items-center gap-1.5 flex-nowrap">
           {STATES.map((s) => (
             <button
               key={s.key}
+              type="button"
               onClick={() => onSelect(s.key)}
-              className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold transition-all ${
+              className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-bold transition-all ${
                 active === s.key
-                  ? "bg-[#0066FF] text-white shadow-sm"
-                  : "text-slate-400 hover:text-white hover:bg-slate-800"
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200"
               }`}
             >
               {s.label}
@@ -57,7 +67,7 @@ function StateSimulatorBar({ active, onSelect }: { active: SimState; onSelect: (
           ))}
         </div>
       </div>
-    </div>
+    </aside>
   );
 }
 
@@ -70,35 +80,34 @@ function SuccessReceipt({ service, name }: { service: ServiceDetail; name: strin
       animate="visible"
       className="flex flex-col items-center text-center py-16 px-6"
     >
-      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-emerald-50 border-2 border-emerald-200 mb-6">
-        <CheckCircle2 className="h-10 w-10 text-emerald-500" />
+      <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-200 mb-6 text-emerald-600 shadow-xs">
+        <CheckCircle2 className="h-10 w-10" />
       </div>
-      <h2 className="text-2xl font-extrabold text-slate-950 mb-2">Request Received!</h2>
-      <p className="text-slate-600 max-w-sm mb-2">
-        Thank you{name ? `, ${name}` : ""}. Your request for <span className="font-semibold">{service.title}</span> has been submitted successfully.
+      <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-xs mb-3 font-mono">
+        Request Reference: SKL-SRV-9Y2K7X
+      </Badge>
+      <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 mb-2">
+        Service Request Received!
+      </h2>
+      <p className="text-slate-600 max-w-md mb-2 text-sm leading-relaxed">
+        Thank you{name ? `, ${name}` : ""}. Your request for{" "}
+        <strong className="text-slate-900">{service.title}</strong> has been logged.
       </p>
-      <p className="text-sm text-slate-500 max-w-sm mb-8">
-        Our team will review your requirements and contact you within 1–2 business days to schedule the scoping call.
+      <p className="text-xs text-slate-500 max-w-md mb-8 font-mono">
+        Our solutions team will evaluate your scope and reply with next steps within 1–2 business days.
       </p>
       <div className="flex flex-col sm:flex-row gap-3">
-        <Link
-          href="/services"
-          className="inline-flex items-center gap-2 rounded-full bg-[#0066FF] text-white font-bold px-6 py-3 text-sm hover:bg-[#0052CC] transition-colors"
-        >
-          Browse more services
-        </Link>
-        <Link
-          href={`/services/${service.slug}`}
-          className="inline-flex items-center gap-2 rounded-full border border-slate-200 text-slate-700 font-semibold px-6 py-3 text-sm hover:bg-slate-50 transition-colors"
-        >
-          Back to service
-        </Link>
+        <Button asChild className="rounded-full bg-blue-600 text-white font-bold px-6 py-2.5 text-xs shadow-sm">
+          <Link href="/services">Browse more services</Link>
+        </Button>
+        <Button variant="outline" asChild className="rounded-full border-slate-200 text-slate-700 font-semibold px-6 py-2.5 text-xs">
+          <Link href="/">Go to homepage</Link>
+        </Button>
       </div>
     </motion.div>
   );
 }
 
-/* ── Main form ───────────────────────────────── */
 export default function ServiceRequestForm({ service }: ServiceRequestFormProps) {
   const [simState, setSimState] = React.useState<SimState>("default");
   const [form, setForm] = React.useState({
@@ -108,6 +117,7 @@ export default function ServiceRequestForm({ service }: ServiceRequestFormProps)
     businessName: "",
     details: "",
     agreed: false,
+    turnstileVerified: true,
   });
   const [errors, setErrors] = React.useState<Record<string, string>>({});
   const [submitting, setSubmitting] = React.useState(false);
@@ -126,17 +136,18 @@ export default function ServiceRequestForm({ service }: ServiceRequestFormProps)
     if (simState === "field_errors") {
       setErrors({
         fullName: "Full name is required.",
-        email: "Please enter a valid email address.",
+        email: "Please enter a valid business email address.",
         phone: "Phone number is required.",
+        agreed: "You must agree to the Privacy Policy and Terms.",
       });
     } else if (simState === "submitting") {
       setSubmitting(true);
     } else if (simState === "server_error_banner") {
-      setServerError("Something went wrong on our end. Please try again or contact support.");
+      setServerError("Something went wrong on our server. Please try again or reach out directly to support.");
     } else if (simState === "too_many_attempts") {
-      setServerError("Too many requests. Please wait a few minutes before trying again.");
+      setServerError("Too many requests from this network. Please wait a few minutes before trying again.");
     } else if (simState === "antibot_failure") {
-      setErrors({ captcha: "Security check failed. Please complete the verification." });
+      setErrors({ captcha: "Security check failed. Please verify that you are human." });
     } else if (simState === "success_receipt") {
       setSubmitted(true);
     }
@@ -145,7 +156,7 @@ export default function ServiceRequestForm({ service }: ServiceRequestFormProps)
   function validate() {
     const newErrors: Record<string, string> = {};
     if (!form.fullName.trim()) newErrors.fullName = "Full name is required.";
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
+    if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email))
       newErrors.email = "Please enter a valid email address.";
     if (!form.phone.trim()) newErrors.phone = "Phone number is required.";
     if (!form.agreed) newErrors.agreed = "You must agree to the Privacy Policy and Terms.";
@@ -154,6 +165,8 @@ export default function ServiceRequestForm({ service }: ServiceRequestFormProps)
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (simState === "field_errors" || simState === "antibot_failure") return;
+
     const v = validate();
     if (Object.keys(v).length) {
       setErrors(v);
@@ -183,16 +196,18 @@ export default function ServiceRequestForm({ service }: ServiceRequestFormProps)
   const isUnavailable = simState === "service_unavailable" || !service.isAvailable;
 
   return (
-    <div className="flex-1 flex flex-col">
+    <div className="flex-1 flex flex-col min-h-screen bg-[#F8FAFC]">
       <StateSimulatorBar active={simState} onSelect={setSimState} />
 
-      <div className="bg-[#f9fafb] flex-1">
+      <div className="flex-1 pb-20">
         <Container className="max-w-7xl py-10 sm:py-14">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-xs text-slate-500 mb-6">
-            <Link href="/services" className="hover:text-[#0066FF] transition-colors">Services</Link>
+          {/* Breadcrumbs */}
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-6">
+            <Link href="/services" className="hover:text-blue-600 transition-colors">Services</Link>
             <span>›</span>
-            <Link href={`/services/${service.slug}`} className="hover:text-[#0066FF] transition-colors">
+            <span className="text-slate-500">{service.category}</span>
+            <span>›</span>
+            <Link href={`/services/${service.slug}`} className="hover:text-blue-600 transition-colors font-medium">
               {service.title}
             </Link>
             <span>›</span>
@@ -201,31 +216,45 @@ export default function ServiceRequestForm({ service }: ServiceRequestFormProps)
 
           {/* Service unavailable state */}
           {isUnavailable && simState !== "default" ? (
-            <motion.div variants={fadeUpVariants} initial="hidden" animate="visible"
-              className="bg-white rounded-2xl border border-amber-200 p-10 text-center"
+            <motion.div
+              variants={fadeUpVariants}
+              initial="hidden"
+              animate="visible"
+              className="bg-white rounded-3xl border border-amber-200 p-10 sm:p-14 text-center max-w-xl mx-auto shadow-sm"
             >
-              <AlertCircle className="h-10 w-10 text-amber-400 mx-auto mb-4" />
-              <h2 className="text-xl font-extrabold text-slate-950 mb-2">This service is currently unavailable</h2>
-              <p className="text-slate-500 text-sm mb-6">We&apos;re not accepting new requests for this service at this time. Please check back soon or explore alternatives.</p>
-              <Link href="/services" className="inline-flex items-center gap-2 rounded-full bg-[#0066FF] text-white font-bold px-6 py-3 text-sm">
-                <ArrowLeft className="h-4 w-4" /> Browse other services
-              </Link>
+              <AlertCircle className="h-10 w-10 text-amber-500 mx-auto mb-4" />
+              <h2 className="text-2xl font-extrabold text-slate-950 mb-2">
+                This service is currently unavailable
+              </h2>
+              <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                We&apos;re not accepting new requests for this service at this time. Please check back soon or explore alternatives.
+              </p>
+              <Button asChild className="rounded-full bg-blue-600 text-white font-bold px-6 py-2.5 text-xs">
+                <Link href="/services">
+                  <ArrowLeft className="h-4 w-4 mr-1.5" /> Browse other services
+                </Link>
+              </Button>
             </motion.div>
           ) : submitted ? (
-            <div className="bg-white rounded-2xl border border-slate-200">
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-xs max-w-2xl mx-auto">
               <SuccessReceipt service={service} name={form.fullName} />
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {/* ── Form column ── */}
-              <div className="lg:col-span-2">
-                <motion.div variants={fadeUpVariants} initial="hidden" animate="visible"
-                  className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8"
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              {/* ────────────────────────────────────────────────────────
+                  LEFT COLUMN: THE SERVICE REQUEST FORM
+                 ──────────────────────────────────────────────────────── */}
+              <div className="lg:col-span-8">
+                <motion.div
+                  variants={fadeUpVariants}
+                  initial="hidden"
+                  animate="visible"
+                  className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-9"
                 >
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight mb-1">
+                  <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mb-2">
                     Request a service
                   </h1>
-                  <p className="text-sm text-slate-500 mb-8">
+                  <p className="text-sm text-slate-600 mb-8 max-w-xl">
                     Complete the details below to initiate this engagement. Our team will review specifications before any contract or kickoff.
                   </p>
 
@@ -233,234 +262,314 @@ export default function ServiceRequestForm({ service }: ServiceRequestFormProps)
                   <AnimatePresence>
                     {serverError && (
                       <motion.div
-                        initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-                        className="flex items-start gap-3 rounded-xl bg-red-50 border border-red-200 p-4 mb-6"
+                        initial={{ opacity: 0, y: -8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        className="flex items-start gap-3 rounded-2xl bg-rose-50 border border-rose-200 p-4 mb-6"
                       >
-                        <AlertCircle className="h-5 w-5 text-red-500 shrink-0 mt-0.5" />
-                        <p className="text-sm text-red-700">{serverError}</p>
+                        <AlertCircle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+                        <div className="text-xs text-rose-800 space-y-1">
+                          <strong className="block font-bold">Submission Notice:</strong>
+                          <p>{serverError}</p>
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
 
                   <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                    {/* Service locked */}
+                    {/* 1. Service locked card */}
                     <div>
-                      <label className="block text-xs font-bold text-[#0066FF] mb-1.5">Service <span className="text-red-500">(required)</span></label>
-                      <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-                        <span className="text-sm font-semibold text-slate-700 flex-1">{service.title} — {service.category}</span>
-                        <Link href={`/services/${service.slug}`} className="text-xs font-bold text-[#0066FF] hover:underline">Change</Link>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Service <span className="text-rose-500 font-normal">(required)</span>
+                      </label>
+                      <div className="flex items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-blue-50/50 p-4">
+                        <div className="flex items-center gap-2.5">
+                          <Layers className="h-4 w-4 text-blue-600 shrink-0" />
+                          <span className="text-xs sm:text-sm font-bold text-slate-900">
+                            {service.title} — {service.category}
+                          </span>
+                        </div>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          asChild
+                          className="h-7 text-xs border-blue-200 text-blue-700 bg-white hover:bg-blue-50"
+                        >
+                          <Link href="/services">Change</Link>
+                        </Button>
                       </div>
                     </div>
 
-                    {/* Full name */}
+                    {/* 2. Full name */}
                     <div>
-                      <label htmlFor="sr-fullName" className="block text-xs font-bold text-slate-700 mb-1.5">
-                        Full name <span className="text-red-500">(required)</span>
+                      <label htmlFor="sr-name" className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Full name <span className="text-rose-500 font-normal">(required)</span>
                       </label>
                       <input
-                        id="sr-fullName"
+                        id="sr-name"
                         type="text"
                         value={form.fullName}
                         onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                        disabled={submitting}
                         placeholder="e.g. Adebayo Ogunlesi"
-                        className={`w-full rounded-xl border px-4 py-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 ${
-                          errors.fullName ? "border-red-300 bg-red-50" : "border-slate-200 bg-white focus:border-[#0066FF]"
+                        className={`w-full rounded-xl border px-4 py-2.5 text-xs sm:text-sm text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600/20 ${
+                          errors.fullName
+                            ? "border-rose-300 bg-rose-50/50 focus:border-rose-600"
+                            : "border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600"
                         }`}
                       />
-                      {errors.fullName && <p className="text-xs text-red-600 mt-1">{errors.fullName}</p>}
+                      {errors.fullName && <p className="text-[11px] text-rose-600 font-semibold mt-1">{errors.fullName}</p>}
                     </div>
 
-                    {/* Email + Phone */}
+                    {/* 3. Email + Phone */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="sr-email" className="block text-xs font-bold text-slate-700 mb-1.5">
-                          Email <span className="text-red-500">(required)</span>
+                          Email <span className="text-rose-500 font-normal">(required)</span>
                         </label>
                         <input
                           id="sr-email"
                           type="email"
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          disabled={submitting}
                           placeholder="e.g. name@enterprise.com"
-                          className={`w-full rounded-xl border px-4 py-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 ${
-                            errors.email ? "border-red-300 bg-red-50" : "border-slate-200 bg-white focus:border-[#0066FF]"
+                          className={`w-full rounded-xl border px-4 py-2.5 text-xs sm:text-sm text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600/20 ${
+                            errors.email
+                              ? "border-rose-300 bg-rose-50/50 focus:border-rose-600"
+                              : "border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600"
                           }`}
                         />
-                        {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email}</p>}
+                        {errors.email && <p className="text-[11px] text-rose-600 font-semibold mt-1">{errors.email}</p>}
                       </div>
+
                       <div>
                         <label htmlFor="sr-phone" className="block text-xs font-bold text-slate-700 mb-1.5">
-                          Phone <span className="text-red-500">(required)</span>
+                          Phone <span className="text-rose-500 font-normal">(required)</span>
                         </label>
                         <input
                           id="sr-phone"
                           type="tel"
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          disabled={submitting}
                           placeholder="0803 123 4567"
-                          className={`w-full rounded-xl border px-4 py-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 ${
-                            errors.phone ? "border-red-300 bg-red-50" : "border-slate-200 bg-white focus:border-[#0066FF]"
+                          className={`w-full rounded-xl border px-4 py-2.5 text-xs sm:text-sm text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600/20 ${
+                            errors.phone
+                              ? "border-rose-300 bg-rose-50/50 focus:border-rose-600"
+                              : "border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600"
                           }`}
                         />
-                        <p className="text-[10px] text-slate-400 mt-1">For example: 0803 123 4567</p>
-                        {errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone}</p>}
+                        <p className="text-[10px] text-slate-400 font-mono mt-1">For example 0803 123 4567</p>
+                        {errors.phone && <p className="text-[11px] text-rose-600 font-semibold mt-1">{errors.phone}</p>}
                       </div>
                     </div>
 
-                    {/* Business name */}
+                    {/* 4. Business name */}
                     <div>
                       <label htmlFor="sr-business" className="block text-xs font-bold text-slate-700 mb-1.5">
-                        Business name <span className="text-slate-400">(optional)</span>
+                        Business name <span className="text-slate-400 font-normal">(optional)</span>
                       </label>
                       <input
                         id="sr-business"
                         type="text"
                         value={form.businessName}
                         onChange={(e) => setForm({ ...form, businessName: e.target.value })}
+                        disabled={submitting}
                         placeholder="e.g. Acorn Ventures Ltd"
-                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm focus:border-[#0066FF] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 transition-all"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-2.5 text-xs sm:text-sm text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition-all"
                       />
                     </div>
 
-                    {/* Details */}
+                    {/* 5. Tell us what you need */}
                     <div>
                       <label htmlFor="sr-details" className="block text-xs font-bold text-slate-700 mb-1.5">
-                        Tell us what you need <span className="text-slate-400">(optional)</span>
+                        Tell us what you need <span className="text-slate-400 font-normal">(optional)</span>
                       </label>
                       <textarea
                         id="sr-details"
                         rows={4}
                         value={form.details}
                         onChange={(e) => setForm({ ...form, details: e.target.value })}
+                        disabled={submitting}
                         placeholder="Tell us about your project requirements, scope, target goals, or specific timeline preferences..."
-                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm focus:border-[#0066FF] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 transition-all resize-none"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-2.5 text-xs sm:text-sm text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition-all resize-none"
                       />
                     </div>
 
-                    {/* Captcha placeholder */}
-                    <div className={`flex items-center gap-3 rounded-xl border px-4 py-3 ${
-                      errors.captcha ? "border-red-300 bg-red-50" : "border-slate-200 bg-slate-50"
-                    }`}>
-                      <Shield className="h-5 w-5 text-slate-400 shrink-0" />
-                      <div className="flex-1">
-                        <p className="text-xs font-semibold text-slate-700">Cloudflare Turnstile</p>
-                        <p className="text-[10px] text-slate-400">Protected by Cloudflare, privacy & security verified</p>
-                      </div>
-                      {!errors.captcha && (
-                        <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5">
-                          PASS · DONE
-                        </span>
-                      )}
+                    {/* 6. Cloudflare Turnstile card */}
+                    <div
+                      className={`flex items-center justify-between rounded-2xl border p-4 transition-all ${
+                        errors.captcha ? "border-rose-300 bg-rose-50" : "border-slate-200 bg-slate-50/70"
+                      }`}
+                    >
+                      <label className="flex items-center gap-3 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={form.turnstileVerified}
+                          onChange={(e) => setForm({ ...form, turnstileVerified: e.target.checked })}
+                          disabled={submitting}
+                          className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                        />
+                        <div>
+                          <p className="text-xs font-bold text-slate-800">Cloudflare Turnstile</p>
+                          <p className="text-[11px] text-slate-500 font-mono">Protected by Cloudflare, privacy &amp; security verified</p>
+                        </div>
+                      </label>
+                      <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5">
+                        PASS : 0X0BC
+                      </span>
                     </div>
-                    {errors.captcha && <p className="text-xs text-red-600 -mt-3">{errors.captcha}</p>}
+                    {errors.captcha && <p className="text-[11px] text-rose-600 font-semibold -mt-3">{errors.captcha}</p>}
 
-                    {/* Agree */}
-                    <div>
-                      <label className="flex items-start gap-3 cursor-pointer group">
+                    {/* 7. Agreement */}
+                    <div className="pt-1">
+                      <label className="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={form.agreed}
                           onChange={(e) => setForm({ ...form, agreed: e.target.checked })}
-                          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0066FF] focus:ring-[#0066FF]"
+                          disabled={submitting}
+                          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                         />
-                        <span className="text-xs text-slate-600">
+                        <span>
                           I agree to the{" "}
-                          <Link href="/privacy" className="text-[#0066FF] hover:underline font-semibold">Privacy Policy</Link>
-                          {" "}and{" "}
-                          <Link href="/terms" className="text-[#0066FF] hover:underline font-semibold">Terms</Link>
+                          <Link href="/privacy" className="text-blue-600 hover:underline font-semibold">
+                            Privacy Policy
+                          </Link>{" "}
+                          and{" "}
+                          <Link href="/terms" className="text-blue-600 hover:underline font-semibold">
+                            Terms
+                          </Link>
+                          .
                         </span>
                       </label>
-                      {errors.agreed && <p className="text-xs text-red-600 mt-1 ml-7">{errors.agreed}</p>}
+                      {errors.agreed && <p className="text-[11px] text-rose-600 font-semibold mt-1 ml-6">{errors.agreed}</p>}
                     </div>
 
                     {/* Actions */}
-                    <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                      <button
+                    <div className="flex flex-col sm:flex-row items-center gap-4 pt-3">
+                      <Button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0066FF] hover:bg-[#0052CC] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold px-7 py-3 text-sm transition-colors shadow-md shadow-blue-500/20"
+                        className="w-full sm:w-auto min-w-[200px] h-11 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm"
                       >
                         {submitting ? (
-                          <><Loader2 className="h-4 w-4 animate-spin" /> Submitting…</>
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                            Submitting...
+                          </>
                         ) : (
                           "Submit Request"
                         )}
-                      </button>
+                      </Button>
                       <Link
                         href={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition-colors font-semibold"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors"
                       >
-                        <ArrowLeft className="h-4 w-4" /> Back to service
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                        Back to service
                       </Link>
                     </div>
                   </form>
                 </motion.div>
               </div>
 
-              {/* ── Sidebar: service summary ── */}
-              <div>
-                <motion.div variants={fadeUpVariants} initial="hidden" animate="visible"
-                  className="bg-white rounded-2xl border border-[#0066FF]/20 shadow-xs p-5 sticky top-6"
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-sm font-bold text-slate-900">Selected Service Summary</h3>
-                    {service.isAvailable && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5">
-                        <CheckCircle2 className="h-3 w-3" /> Active Spec
-                      </span>
-                    )}
+              {/* ────────────────────────────────────────────────────────
+                  RIGHT COLUMN: SELECTED SERVICE SUMMARY CARD
+                 ──────────────────────────────────────────────────────── */}
+              <div className="lg:col-span-4 space-y-6 sticky top-24">
+                <div className="rounded-3xl border border-blue-200/90 bg-white p-6 shadow-sm space-y-5">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                      <CheckCircle2 className="h-4 w-4 text-blue-600" />
+                      Selected Service Summary
+                    </span>
+                    <Badge variant="outline" className="border-blue-200 bg-blue-50 text-blue-800 text-[10px] font-bold">
+                      Active Spec
+                    </Badge>
                   </div>
 
-                  <span className="inline-block rounded-md bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#0066FF] uppercase tracking-wide mb-2">
-                    {service.category}
-                  </span>
-                  <h2 className="text-base font-extrabold text-slate-950 leading-snug mb-4">{service.title}</h2>
+                  <div>
+                    <span className="inline-block rounded-md bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700 uppercase tracking-wide mb-2">
+                      {service.category}
+                    </span>
+                    <h2 className="text-base font-extrabold text-slate-950 leading-snug">
+                      {service.title}
+                    </h2>
+                  </div>
 
-                  <div className="grid grid-cols-2 gap-3 mb-4 pb-4 border-b border-slate-100">
+                  {/* Fee and Delivery Window */}
+                  <div className="grid grid-cols-2 gap-3 py-3 border-y border-slate-100 font-mono">
                     <div>
-                      <p className="text-[10px] font-semibold text-slate-500 mb-0.5">Estimated Fee</p>
-                      {service.priceMode === "campaign" && service.campaign && campaignActive ? (
-                        <>
-                          <p className="text-sm font-extrabold text-slate-900">{service.campaign.promoPrice}</p>
-                          <p className="text-[10px] text-slate-400 line-through">{service.campaign.regularPrice}</p>
-                          <span className="inline-flex items-center gap-1 text-[9px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 mt-1">
-                            <Tag className="h-2 w-2" /> {service.campaign.offerEndsText}
-                          </span>
-                        </>
-                      ) : (
-                        <p className="text-sm font-extrabold text-slate-900">
-                          {service.priceMode === "custom_quote" ? "Custom quote" : service.priceDisplay}
-                        </p>
-                      )}
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">ESTIMATED FEE</p>
+                      <p className="text-xs font-bold text-slate-900">₦ [price pending]</p>
                     </div>
                     <div>
-                      <p className="text-[10px] font-semibold text-slate-500 mb-0.5">Delivery Window</p>
-                      <p className="text-sm font-bold text-[#0066FF] flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5" /> {service.deliveryPillText}
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">DELIVERY WINDOW</p>
+                      <p className="text-xs font-bold text-blue-600 flex items-center gap-1">
+                        <Clock className="h-3 w-3" /> 3 to 5 working days
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Scope Specifications</p>
-                  <ul className="space-y-2 mb-4">
-                    {service.summaryDeliverables.map((d, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-slate-600">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#0066FF] shrink-0 mt-0.5" /> {d}
+                  {/* Scope Specifications */}
+                  <div>
+                    <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                      SCOPE SPECIFICATIONS
+                    </p>
+                    <ul className="space-y-2 text-xs text-slate-600">
+                      <li className="flex items-start gap-2">
+                        <Check className="h-3.5 w-3.5 text-blue-600 shrink-0 mt-0.5" />
+                        <span>Turnkey web presence built for enterprise credibility.</span>
                       </li>
-                    ))}
-                  </ul>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-3.5 w-3.5 text-blue-600 shrink-0 mt-0.5" />
+                        <span>Responsive layout architecture (Mobile &amp; Desktop).</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-3.5 w-3.5 text-blue-600 shrink-0 mt-0.5" />
+                        <span>WCAG 2.1 AA accessibility &amp; semantic structure audit.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-3.5 w-3.5 text-blue-600 shrink-0 mt-0.5" />
+                        <span>Handover documentation &amp; source code repositories.</span>
+                      </li>
+                    </ul>
+                  </div>
 
-                  <div className="rounded-xl bg-blue-50/60 border border-blue-100 p-3">
-                    <p className="text-[11px] text-blue-800/80 leading-relaxed">
-                      <span className="font-bold">You are not charged by submitting this request.</span>{" "}
-                      All work orders undergo scoping verification prior to commitment.
+                  {/* Charge Notice Box */}
+                  <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-3.5 text-xs text-blue-900 flex items-start gap-2">
+                    <span className="font-bold text-blue-600 text-sm">ⓘ</span>
+                    <p className="text-[11px] leading-relaxed">
+                      You are not charged by submitting this request. All work orders undergo scoping verification prior to commitment.
                     </p>
                   </div>
 
-                  <p className="mt-4 text-[10px] text-slate-400 text-center leading-relaxed">
-                    <span className="font-semibold">Skilconomy Service Assurance:</span> Requests are processed under strict client NDA and non-disclosure standards.
-                  </p>
-                </motion.div>
+                  {/* Trust Footer Tags */}
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                    <span>Guest request</span>
+                    <span>•</span>
+                    <span>No account required</span>
+                    <span>•</span>
+                    <span>Milestone audit</span>
+                  </div>
+                </div>
+
+                {/* Assurance Card */}
+                <div className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs">
+                  <div className="flex items-start gap-3">
+                    <Shield className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold text-slate-900 mb-0.5">
+                        Skilconomy Service Assurance
+                      </p>
+                      <p className="text-[11px] text-slate-500 leading-relaxed">
+                        Requests are processed under strict client NDA and non-disclosure standards.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           )}

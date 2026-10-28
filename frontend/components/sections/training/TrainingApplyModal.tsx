@@ -8,12 +8,13 @@ interface TrainingApplyModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialTrack?: string;
+  defaultProgramme?: string;
 }
 
 const PROGRAMMES_OPTIONS = [
-  "Full-Stack Web / App Development",
   "Digital Marketing",
   "Branding and Social Media Management",
+  "Full-Stack Web / App Development",
   "UI/UX Design",
   "Cloud Infrastructure & DevOps",
   "Applied AI & Data Engineering",
@@ -23,9 +24,10 @@ export default function TrainingApplyModal({
   isOpen,
   onClose,
   initialTrack,
+  defaultProgramme,
 }: TrainingApplyModalProps) {
   const [selectedTrack, setSelectedTrack] = React.useState(
-    initialTrack || "Full-Stack Web / App Development"
+    initialTrack || defaultProgramme || "Digital Marketing"
   );
   const [fullName, setFullName] = React.useState("");
   const [email, setEmail] = React.useState("");
