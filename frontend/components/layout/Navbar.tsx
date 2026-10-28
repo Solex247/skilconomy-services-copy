@@ -274,7 +274,7 @@ export function Navbar() {
 
             <div className={cn("pt-3 border-t space-y-3 px-2", mobileDivider)}>
               <Link
-                href="/login"
+                href="/dashboard"
                 className={cn(
                   "block w-full py-2.5 text-center text-sm font-semibold transition-opacity hover:opacity-80",
                   mobileLoginClass
@@ -289,7 +289,7 @@ export function Navbar() {
                   ctaClass
                 )}
               >
-                <span>Contact Us</span>
+                <span>Request a Consultation</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
