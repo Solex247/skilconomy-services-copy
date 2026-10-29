@@ -81,7 +81,7 @@ export default function InsightArticleDetailContent({
           {/* Author & Meta Row */}
           <div className="mt-6 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-blue-700 to-indigo-600 text-white font-bold text-sm shadow-sm ring-2 ring-white">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-tr from-blue-700 to-indigo-600 text-white font-bold text-sm shadow-sm ring-2 ring-white">
                 MC
               </div>
               <div>
@@ -265,7 +265,7 @@ export default function InsightArticleDetailContent({
             </section>
 
             {/* PULL QUOTE CALLOUT BOX */}
-            <div className="my-10 rounded-3xl border-l-4 border-blue-600 bg-gradient-to-r from-blue-50/70 via-blue-50/40 to-transparent p-7 sm:p-9 shadow-xs">
+            <div className="my-10 rounded-3xl border-l-4 border-blue-600 bg-linear-to-r from-blue-50/70 via-blue-50/40 to-transparent p-7 sm:p-9 shadow-xs">
               <blockquote className="text-base sm:text-lg font-bold italic text-slate-900 leading-relaxed">
                 &ldquo;Systemic capability is not simply the accumulation of software tools, but the deliberate alignment of verifiable architectures and disciplined engineering craft.&rdquo;
               </blockquote>
@@ -426,7 +426,7 @@ export default function InsightArticleDetailContent({
          ──────────────────────────────────────────────────────────── */}
       <section aria-labelledby="insights-cta-heading" className="mt-20">
         <Container className="max-w-4xl">
-          <div className="rounded-3xl border border-blue-100 bg-gradient-to-r from-blue-50/70 via-white to-blue-50/60 p-8 sm:p-12 text-center shadow-sm">
+          <div className="rounded-3xl border border-blue-100 bg-linear-to-r from-blue-50/70 via-white to-blue-50/60 p-8 sm:p-12 text-center shadow-sm">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 mb-4">
               <Sparkles className="h-3 w-3" />
               Enterprise Advisory

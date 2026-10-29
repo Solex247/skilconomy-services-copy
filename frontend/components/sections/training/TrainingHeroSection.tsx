@@ -27,7 +27,7 @@ export default function TrainingHeroSection({ onOpenApplyModal }: TrainingHeroSe
       {/* Smooth glowing white transition into the philosophy section */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-transparent via-white/50 to-white z-0"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-linear-to-b from-transparent via-white/50 to-white z-0"
       />
 
       <Container className="relative z-10 max-w-6xl">

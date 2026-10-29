@@ -52,44 +52,40 @@ export default function LabsVentureDetailContent({
             <button
               type="button"
               onClick={() => setScenario("public")}
-              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${
-                scenario === "public"
+              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "public"
                   ? "bg-blue-600 text-white shadow-sm"
                   : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
-              }`}
+                }`}
             >
               1. Public Venture with Live Link (Default)
             </button>
             <button
               type="button"
               onClick={() => setScenario("coming_soon")}
-              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${
-                scenario === "coming_soon"
+              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "coming_soon"
                   ? "bg-blue-600 text-white shadow-sm"
                   : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
-              }`}
+                }`}
             >
               2. Coming Soon Venture (Locked Details)
             </button>
             <button
               type="button"
               onClick={() => setScenario("skeleton")}
-              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${
-                scenario === "skeleton"
+              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "skeleton"
                   ? "bg-blue-600 text-white shadow-sm"
                   : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
-              }`}
+                }`}
             >
               3. Skeleton Loading State
             </button>
             <button
               type="button"
               onClick={() => setScenario("error")}
-              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${
-                scenario === "error"
+              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "error"
                   ? "bg-rose-600 text-white shadow-sm"
                   : "bg-white text-slate-700 hover:bg-rose-50 border border-slate-200"
-              }`}
+                }`}
             >
               4. Error State
             </button>
@@ -222,7 +218,7 @@ export default function LabsVentureDetailContent({
 
               {/* Layer .02: Blueprint Kernel */}
               <div className="rounded-2xl border-2 border-blue-500/80 bg-blue-50/40 p-5 shadow-xs flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute top-0 right-0 h-10 w-10 bg-gradient-to-bl from-blue-200 to-transparent pointer-events-none" />
+                <div className="absolute top-0 right-0 h-10 w-10 bg-linear-to-bl from-blue-200 to-transparent pointer-events-none" />
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono text-blue-600 mb-3">
                     <span className="font-bold uppercase tracking-wider">BLUEPRINT KERNEL</span>
@@ -501,7 +497,7 @@ export default function LabsVentureDetailContent({
              ──────────────────────────────────────────────────────── */}
           <section
             aria-labelledby="labs-cta-heading"
-            className="rounded-3xl border border-blue-100 bg-gradient-to-r from-blue-50/70 via-white to-blue-50/50 p-8 sm:p-12 shadow-sm"
+            className="rounded-3xl border border-blue-100 bg-linear-to-r from-blue-50/70 via-white to-blue-50/50 p-8 sm:p-12 shadow-sm"
           >
             <div className="max-w-2xl">
               <span className="block text-[10px] font-bold uppercase tracking-wider text-blue-700 mb-2">

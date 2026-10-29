@@ -15,7 +15,7 @@ import { PORTFOLIO_CONFIG } from "@/lib/data/portfolio-data";
 
 export default function PortfolioClosingCta() {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-gradient-to-br from-[#2563EB] via-[#1749B5] to-[#9A3412] py-20 text-white sm:py-28 lg:py-32">
+    <section className="relative isolate w-full overflow-hidden bg-linear-to-br from-[#2563EB] via-[#1749B5] to-[#9A3412] py-20 text-white sm:py-28 lg:py-32">
       {/* Ambient blue-orange atmosphere */}
       <div
         aria-hidden="true"
@@ -37,7 +37,7 @@ export default function PortfolioClosingCta() {
           }}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#172554]/35 via-transparent to-white/[0.06]" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#172554]/35 via-transparent to-white/[0.06]" />
       </div>
 
       {/* Decorative orbital ring */}
@@ -71,7 +71,7 @@ export default function PortfolioClosingCta() {
           {/* Heading */}
           <h2 className="max-w-4xl text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Have a project{" "}
-            <span className="bg-gradient-to-r from-orange-200 via-amber-100 to-white bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-orange-200 via-amber-100 to-white bg-clip-text text-transparent">
               in mind?
             </span>
           </h2>

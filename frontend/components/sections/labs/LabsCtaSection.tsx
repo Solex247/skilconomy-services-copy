@@ -14,7 +14,7 @@ import {
 
 export default function LabsCtaSection() {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-gradient-to-br from-[#06B6D4] via-[#0875E1] to-[#172B8F] py-20 text-center text-white sm:py-28 lg:py-32">
+    <section className="relative isolate w-full overflow-hidden bg-linear-to-br from-[#06B6D4] via-[#0875E1] to-[#172B8F] py-20 text-center text-white sm:py-28 lg:py-32">
       {/* Ambient cyan-blue atmosphere */}
       <div
         aria-hidden="true"
@@ -37,7 +37,7 @@ export default function LabsCtaSection() {
         />
 
         {/* Soft highlight */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#071A5C]/25 via-transparent to-white/[0.08]" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#071A5C]/25 via-transparent to-white/[0.08]" />
       </div>
 
       {/* Decorative orbital rings */}
@@ -84,7 +84,7 @@ export default function LabsCtaSection() {
           {/* Headline */}
           <h2 className="max-w-4xl text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Let’s discuss{" "}
-            <span className="bg-gradient-to-r from-cyan-100 via-white to-sky-200 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-cyan-100 via-white to-sky-200 bg-clip-text text-transparent">
               your next big idea.
             </span>
           </h2>

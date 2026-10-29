@@ -25,7 +25,7 @@ export default function PortfolioFeaturedCard({ caseStudy }: PortfolioFeaturedCa
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
         {/* Left Column: Visual Cover Image / Graphic Placeholder */}
         <div
-          className={`lg:col-span-7 bg-gradient-to-tr ${caseStudy.coverAccentGradient} min-h-[300px] sm:min-h-[360px] p-8 sm:p-12 flex flex-col justify-between text-white relative overflow-hidden`}
+          className={`lg:col-span-7 bg-linear-to-tr ${caseStudy.coverAccentGradient} min-h-[300px] sm:min-h-[360px] p-8 sm:p-12 flex flex-col justify-between text-white relative overflow-hidden`}
         >
           {/* Subtle geometric pattern overlay */}
           <div

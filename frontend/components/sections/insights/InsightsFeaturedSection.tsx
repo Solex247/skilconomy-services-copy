@@ -10,7 +10,7 @@ import { fadeUpVariants, defaultViewport } from "@/lib/motion";
 // Placeholder featured article thumbnail built in SVG (no external images needed)
 function FeaturedThumbnail() {
   return (
-    <div className="relative h-full min-h-[200px] rounded-2xl overflow-hidden bg-gradient-to-br from-blue-100 via-indigo-50 to-cyan-50 flex items-center justify-center">
+    <div className="relative h-full min-h-[200px] rounded-2xl overflow-hidden bg-linear-to-br from-blue-100 via-indigo-50 to-cyan-50 flex items-center justify-center">
       {/* Abstract SVG tech illustration */}
       <svg
         className="absolute inset-0 h-full w-full opacity-60"
@@ -99,7 +99,7 @@ export default function InsightsFeaturedSection() {
 
                 {/* Author Row */}
                 <div className="flex items-center gap-3 pt-1">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-700 to-indigo-900 text-white text-xs font-black shrink-0">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-linear-to-br from-blue-700 to-indigo-900 text-white text-xs font-black shrink-0">
                     MK
                   </div>
                   <div>

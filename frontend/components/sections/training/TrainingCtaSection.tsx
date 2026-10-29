@@ -19,7 +19,7 @@ export default function TrainingCtaSection({
   onOpenApplyModal,
 }: TrainingCtaSectionProps) {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-gradient-to-br from-[#007BFF] via-[#0755D8] to-[#101A8C] py-20 text-center text-white sm:py-28 lg:py-32">
+    <section className="relative isolate w-full overflow-hidden bg-linear-to-br from-[#007BFF] via-[#0755D8] to-[#101A8C] py-20 text-center text-white sm:py-28 lg:py-32">
       {/* Background atmosphere */}
       <div
         aria-hidden="true"
@@ -40,7 +40,7 @@ export default function TrainingCtaSection({
           }}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07145D]/30 via-transparent to-white/[0.04]" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#07145D]/30 via-transparent to-white/[0.04]" />
       </div>
 
       {/* Decorative gradient rings */}
@@ -79,7 +79,7 @@ export default function TrainingCtaSection({
           {/* Headline */}
           <h2 className="max-w-4xl text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Your next chapter starts with{" "}
-            <span className="bg-gradient-to-r from-cyan-200 via-sky-100 to-white bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-cyan-200 via-sky-100 to-white bg-clip-text text-transparent">
               what you build.
             </span>
           </h2>

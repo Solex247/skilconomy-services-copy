@@ -70,7 +70,7 @@ export default function SkilemanFounderSection() {
             {/* Right: Neutral Portrait Area */}
             {SKILEMAN_CONFIG.showFounderPortrait && (
               <div className="lg:col-span-5 flex flex-col items-center justify-center">
-                <div className="w-full max-w-[320px] aspect-[4/5] rounded-2xl bg-gradient-to-b from-[#E8EAF6] via-[#F5F5F5] to-white border border-[#E0E0E0] p-6 flex flex-col items-center justify-center text-center shadow-sm relative overflow-hidden group">
+                <div className="w-full max-w-[320px] aspect-[4/5] rounded-2xl bg-linear-to-b from-[#E8EAF6] via-[#F5F5F5] to-white border border-[#E0E0E0] p-6 flex flex-col items-center justify-center text-center shadow-sm relative overflow-hidden group">
                   {/* Fine grid overlay */}
                   <div
                     aria-hidden="true"

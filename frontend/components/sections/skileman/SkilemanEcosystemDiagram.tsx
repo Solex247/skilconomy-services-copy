@@ -159,7 +159,7 @@ export default function SkilemanEcosystemDiagram() {
                 return (
                   <div
                     key={engine.name}
-                    className={`rounded-xl border bg-gradient-to-b p-5 relative overflow-hidden transition-all ${engine.color}`}
+                    className={`rounded-xl border bg-linear-to-b p-5 relative overflow-hidden transition-all ${engine.color}`}
                   >
                     <div className="flex items-center gap-2.5 mb-2">
                       <Icon className={`h-4 w-4 ${engine.iconColor}`} />
@@ -188,7 +188,7 @@ export default function SkilemanEcosystemDiagram() {
               <motion.div
                 animate={shouldReduceMotion ? undefined : { scale: [1, 1.015, 1] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="relative rounded-2xl bg-gradient-to-r from-[#E8EAF6] via-white to-[#E0F2EE] border-2 border-[#1A237E]/30 p-6 sm:p-8 shadow-md"
+                className="relative rounded-2xl bg-linear-to-r from-[#E8EAF6] via-white to-[#E0F2EE] border-2 border-[#1A237E]/30 p-6 sm:p-8 shadow-md"
               >
                 {/* Central Badge */}
                 <div className="inline-flex items-center gap-2 rounded-full bg-[#1A237E] border border-[#1A237E] px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-widest text-white mb-3">
@@ -207,7 +207,7 @@ export default function SkilemanEcosystemDiagram() {
 
                 {/* Arrow down to outcome */}
                 <div className="mt-5 flex justify-center">
-                  <div className="h-6 w-0.5 bg-gradient-to-b from-[#1A237E] to-transparent" />
+                  <div className="h-6 w-0.5 bg-linear-to-b from-[#1A237E] to-transparent" />
                 </div>
 
                 {/* Ultimate Outcome: Global Human Productivity */}

@@ -32,7 +32,7 @@ export default function ServicesConsultationSection() {
   return (
     <section
       id="consultation"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#0B63E5] via-[#0957D1] to-[#0642A8] py-20 sm:py-28 text-white"
+      className="relative w-full overflow-hidden bg-linear-to-b from-[#0B63E5] via-[#0957D1] to-[#0642A8] py-20 sm:py-28 text-white"
     >
       {/* Ambient background lighting */}
       <div

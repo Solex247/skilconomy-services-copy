@@ -104,7 +104,7 @@ export default function TrainingHowItWorksSection({
 
             {/* Connecting curve 1 */}
             <div className="flex-1 mx-3 sm:mx-6 relative">
-              <div className="h-0.5 w-full bg-gradient-to-r from-blue-300 via-cyan-400 to-blue-400 border-t-2 border-dashed border-blue-300" />
+              <div className="h-0.5 w-full bg-linear-to-r from-blue-300 via-cyan-400 to-blue-400 border-t-2 border-dashed border-blue-300" />
             </div>
 
             {/* Step 2 Node: Center Logo with green check badge */}
@@ -120,7 +120,7 @@ export default function TrainingHowItWorksSection({
 
             {/* Connecting curve 2 */}
             <div className="flex-1 mx-3 sm:mx-6 relative">
-              <div className="h-0.5 w-full bg-gradient-to-r from-blue-400 via-emerald-400 to-emerald-500 border-t-2 border-dashed border-emerald-300" />
+              <div className="h-0.5 w-full bg-linear-to-r from-blue-400 via-emerald-400 to-emerald-500 border-t-2 border-dashed border-emerald-300" />
             </div>
 
             {/* Step 3 Node: Green pill */}

@@ -135,7 +135,7 @@ export default function ProgrammesListContent({ programmes }: ProgrammesListCont
           </div>
 
           {/* ── Top Admissions Banner Card ── */}
-          <div className="rounded-[28px] border border-blue-100 bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs">
+          <div className="rounded-[28px] border border-blue-100 bg-linear-to-r from-blue-50/70 via-indigo-50/40 to-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 <span className="inline-block rounded-full bg-blue-100/90 text-[#0066FF] font-bold text-[10px] uppercase tracking-wider px-3 py-0.5">
@@ -210,7 +210,7 @@ export default function ProgrammesListContent({ programmes }: ProgrammesListCont
                 >
                   <div>
                     {/* Dark Banner Header with Track & Abstract Diagram */}
-                    <div className="h-28 w-full bg-gradient-to-r from-slate-950 via-slate-900 to-[#0B1536] relative p-5 flex items-center justify-between overflow-hidden">
+                    <div className="h-28 w-full bg-linear-to-r from-slate-950 via-slate-900 to-[#0B1536] relative p-5 flex items-center justify-between overflow-hidden">
                       <div className="absolute inset-0 pointer-events-none">
                         <TrackIllustration visual={p.bannerVisual} />
                       </div>
@@ -239,11 +239,10 @@ export default function ProgrammesListContent({ programmes }: ProgrammesListCont
                         </span>
                         {p.seatsStatusText && (
                           <span
-                            className={`text-[11px] font-bold ${
-                              p.cohortState === "applications_closing"
+                            className={`text-[11px] font-bold ${p.cohortState === "applications_closing"
                                 ? "text-amber-600"
                                 : "text-[#0066FF]"
-                            }`}
+                              }`}
                           >
                             {p.seatsStatusText}
                           </span>
@@ -437,7 +436,7 @@ export default function ProgrammesListContent({ programmes }: ProgrammesListCont
             initial="hidden"
             whileInView="visible"
             viewport={defaultViewport}
-            className="rounded-[28px] bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-white border border-blue-100 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6"
+            className="rounded-[28px] bg-linear-to-r from-blue-50/90 via-indigo-50/50 to-white border border-blue-100 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6"
           >
             <div className="max-w-xl">
               <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0066FF] block mb-2">

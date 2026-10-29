@@ -31,7 +31,7 @@ export function ErrorSuiteContent({
   const [scenario, setScenario] = React.useState<ErrorScenario>(initialScenario);
 
   return (
-    <div className="min-h-[82vh] flex flex-col justify-between bg-gradient-to-b from-white via-blue-50/20 to-slate-50/60 pb-20">
+    <div className="min-h-[82vh] flex flex-col justify-between bg-linear-to-b from-white via-blue-50/20 to-slate-50/60 pb-20">
       {/* ────────────────────────────────────────────────────────────
           1. QA ERROR & ACCESS RECOVERY PREVIEW SUITE TOOLBAR
          ──────────────────────────────────────────────────────────── */}
@@ -52,55 +52,50 @@ export function ErrorSuiteContent({
               <button
                 type="button"
                 onClick={() => setScenario("404")}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${
-                  scenario === "404"
+                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "404"
                     ? "bg-blue-600 text-white shadow-sm"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
+                  }`}
               >
                 1. 404 Page Not Found
               </button>
               <button
                 type="button"
                 onClick={() => setScenario("500")}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${
-                  scenario === "500"
+                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "500"
                     ? "bg-blue-600 text-white shadow-sm"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
+                  }`}
               >
                 2. 500 Server Error
               </button>
               <button
                 type="button"
                 onClick={() => setScenario("offline")}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${
-                  scenario === "offline"
+                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "offline"
                     ? "bg-blue-600 text-white shadow-sm"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
+                  }`}
               >
                 3. Offline Connection
               </button>
               <button
                 type="button"
                 onClick={() => setScenario("auth_gate")}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${
-                  scenario === "auth_gate"
+                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "auth_gate"
                     ? "bg-blue-600 text-white shadow-sm"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
+                  }`}
               >
                 4. Protected Page (Auth Gate)
               </button>
               <button
                 type="button"
                 onClick={() => setScenario("expired")}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${
-                  scenario === "expired"
+                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "expired"
                     ? "bg-blue-600 text-white shadow-sm"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
+                  }`}
               >
                 5. Link Expired
               </button>
