@@ -16,7 +16,7 @@ import {
 
 export default function InsightsCtaSection() {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-gradient-to-br from-[#2563EB] via-[#087FAD] to-[#047857] py-20 text-center text-white sm:py-28 lg:py-32">
+    <section className="relative isolate w-full overflow-hidden bg-linear-to-br from-[#2563EB] via-[#087FAD] to-[#047857] py-20 text-center text-white sm:py-28 lg:py-32">
       {/* Ambient blue-green glow */}
       <div
         aria-hidden="true"
@@ -38,7 +38,7 @@ export default function InsightsCtaSection() {
           }}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#063C3B]/25 via-transparent to-white/[0.06]" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#063C3B]/25 via-transparent to-white/[0.06]" />
       </div>
 
       {/* Decorative waves */}
@@ -77,7 +77,7 @@ export default function InsightsCtaSection() {
           {/* Headline */}
           <h2 className="max-w-4xl text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Keep{" "}
-            <span className="bg-gradient-to-r from-sky-100 via-white to-emerald-200 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-sky-100 via-white to-emerald-200 bg-clip-text text-transparent">
               exploring.
             </span>
           </h2>

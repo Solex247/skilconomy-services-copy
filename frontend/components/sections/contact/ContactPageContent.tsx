@@ -195,7 +195,7 @@ export default function ContactPageContent() {
         {/* ============================================================
             3. CONSULTATION CALL TO ACTION (Redirecting to Services)
            ============================================================ */}
-        <div className="rounded-3xl border border-slate-200/90 bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 p-8 sm:p-12 lg:p-14 text-white shadow-xl relative overflow-hidden">
+        <div className="rounded-3xl border border-slate-200/90 bg-linear-to-br from-slate-900 via-slate-900 to-blue-950 p-8 sm:p-12 lg:p-14 text-white shadow-xl relative overflow-hidden">
           {/* Subtle ambient lighting */}
           <div
             aria-hidden="true"

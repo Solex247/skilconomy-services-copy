@@ -38,7 +38,7 @@ export default function AboutFounderSection() {
             <div className="flex flex-col items-center text-center shrink-0">
               <div className="relative h-24 w-24 sm:h-28 sm:w-28 rounded-full overflow-hidden border-4 border-blue-50 shadow-md">
                 {/* Fallback stylish avatar or image */}
-                <div className="h-full w-full bg-gradient-to-br from-blue-700 via-indigo-800 to-slate-900 flex items-center justify-center text-white text-2xl font-black">
+                <div className="h-full w-full bg-linear-to-br from-blue-700 via-indigo-800 to-slate-900 flex items-center justify-center text-white text-2xl font-black">
                   SL
                 </div>
               </div>

@@ -17,7 +17,7 @@ export default function MarqueeTextSlider() {
   return (
     <section
       aria-label="Skilconomy ecosystem capabilities"
-      className="relative w-full overflow-hidden border-y border-blue-100/80 bg-gradient-to-r from-white via-[#F0F7FF] to-white"
+      className="relative w-full overflow-hidden border-y border-blue-100/80 bg-linear-to-r from-white via-[#F0F7FF] to-white"
     >
       {/* Subtle ambient blue lighting */}
       <div

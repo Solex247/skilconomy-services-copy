@@ -128,7 +128,7 @@ export default function CaseStudyDetailContent({ caseStudy }: CaseStudyDetailCon
       <section className="relative w-full bg-slate-900 pb-12">
         <Container className="max-w-5xl">
           <div
-            className={`w-full aspect-[21/9] min-h-[260px] sm:min-h-[380px] rounded-3xl bg-gradient-to-tr ${caseStudy.coverAccentGradient} p-8 sm:p-12 flex flex-col justify-between text-white shadow-2xl relative overflow-hidden border border-slate-700`}
+            className={`w-full aspect-[21/9] min-h-[260px] sm:min-h-[380px] rounded-3xl bg-linear-to-tr ${caseStudy.coverAccentGradient} p-8 sm:p-12 flex flex-col justify-between text-white shadow-2xl relative overflow-hidden border border-slate-700`}
           >
             {/* Subtle mesh background */}
             <div
@@ -314,7 +314,7 @@ export default function CaseStudyDetailContent({ caseStudy }: CaseStudyDetailCon
                   key={idx}
                   className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs flex flex-col justify-between"
                 >
-                  <div className="h-44 bg-gradient-to-br from-slate-800 to-slate-950 p-5 flex flex-col justify-between text-white relative">
+                  <div className="h-44 bg-linear-to-br from-slate-800 to-slate-950 p-5 flex flex-col justify-between text-white relative">
                     <span className="text-[10px] font-mono text-cyan-300">
                       Asset 0{idx + 1}
                     </span>
@@ -337,7 +337,7 @@ export default function CaseStudyDetailContent({ caseStudy }: CaseStudyDetailCon
          ============================================================ */}
       <section className="py-12 bg-white border-t border-slate-200/80">
         <Container className="max-w-4xl">
-          <div className="rounded-3xl border border-blue-200 bg-gradient-to-r from-blue-50/80 via-white to-blue-50/50 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
+          <div className="rounded-3xl border border-blue-200 bg-linear-to-r from-blue-50/80 via-white to-blue-50/50 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
             <div className="space-y-1 text-center sm:text-left">
               <span className="text-[10px] font-mono capitalize tracking-widest text-[#0066FF] font-bold">
                 Associated Service Offering
@@ -426,7 +426,7 @@ export default function CaseStudyDetailContent({ caseStudy }: CaseStudyDetailCon
       {/* ============================================================
           SECTION 10: CLOSING CTA
          ============================================================ */}
-      <section className="relative w-full bg-gradient-to-b from-[#0B63E5] via-[#0957D1] to-[#0642A8] py-20 text-white">
+      <section className="relative w-full bg-linear-to-b from-[#0B63E5] via-[#0957D1] to-[#0642A8] py-20 text-white">
         <Container className="max-w-4xl text-center">
           <motion.div
             variants={fadeUpVariants}

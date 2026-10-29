@@ -150,7 +150,7 @@ export default function LabsSkilemanSection() {
                       <span className="text-white">94/100</span>
                     </div>
                     <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full w-[94%]" />
+                      <div className="h-full bg-linear-to-r from-blue-500 to-cyan-400 rounded-full w-[94%]" />
                     </div>
 
                     <div className="flex justify-between text-[10px] text-slate-400 font-sans pt-1">
@@ -158,7 +158,7 @@ export default function LabsSkilemanSection() {
                       <span className="text-white">98/100</span>
                     </div>
                     <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full w-[98%]" />
+                      <div className="h-full bg-linear-to-r from-cyan-400 to-emerald-400 rounded-full w-[98%]" />
                     </div>
                   </div>
                 </div>

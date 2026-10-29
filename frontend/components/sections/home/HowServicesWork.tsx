@@ -189,7 +189,7 @@ export default function HowServicesWork() {
                 Tell Us What You Need
               </h3>
               <p className="text-xs sm:text-[13px] leading-relaxed text-slate-500 font-normal">
-                Submit a service request or book a consultation. Share a few
+                Submit a service request or Request a Consultation. Share a few
                 details about your project or goal.
               </p>
             </div>

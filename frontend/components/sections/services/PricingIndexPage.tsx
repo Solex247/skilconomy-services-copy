@@ -110,11 +110,10 @@ function StateSimulatorBar({
             <button
               key={s.key}
               onClick={() => onSelect(s.key)}
-              className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold transition-all ${
-                active === s.key
+              className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold transition-all ${active === s.key
                   ? "bg-[#0066FF] text-white shadow-sm"
                   : "text-slate-400 hover:text-white hover:bg-slate-800"
-              }`}
+                }`}
             >
               {s.label}
             </button>
@@ -214,11 +213,10 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
                     setActiveCategory(cat.key);
                     if (simState !== "default" && simState !== "campaign") setSimState("default");
                   }}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    activeCategory === cat.key
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${activeCategory === cat.key
                       ? "bg-[#0066FF] text-white shadow-xs"
                       : "bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-[#0066FF]"
-                  }`}
+                    }`}
                 >
                   {cat.label}
                 </button>
@@ -306,64 +304,64 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
 
                           {/* Service rows */}
                           {items.map((service) => (
-                              <tr
-                                key={service.id}
-                                className="border-t border-slate-100 hover:bg-blue-50/30 transition-colors"
-                              >
-                                {/* Service name */}
-                                <td className="py-5 px-4 min-w-[180px]">
-                                  <div className="flex flex-col gap-1">
-                                    <Link
-                                      href={`/services/${service.slug}`}
-                                      className="text-sm font-bold text-slate-900 hover:text-[#0066FF] transition-colors leading-snug"
-                                    >
-                                      {service.title}
-                                    </Link>
-                                    <span className="text-[11px] text-slate-400">{service.subtitle}</span>
-                                    <AvailBadge isAvailable={service.isAvailable} />
-                                  </div>
-                                </td>
+                            <tr
+                              key={service.id}
+                              className="border-t border-slate-100 hover:bg-blue-50/30 transition-colors"
+                            >
+                              {/* Service name */}
+                              <td className="py-5 px-4 min-w-[180px]">
+                                <div className="flex flex-col gap-1">
+                                  <Link
+                                    href={`/services/${service.slug}`}
+                                    className="text-sm font-bold text-slate-900 hover:text-[#0066FF] transition-colors leading-snug"
+                                  >
+                                    {service.title}
+                                  </Link>
+                                  <span className="text-[11px] text-slate-400">{service.subtitle}</span>
+                                  <AvailBadge isAvailable={service.isAvailable} />
+                                </div>
+                              </td>
 
-                                {/* Scope */}
-                                <td className="py-5 px-4 max-w-[240px]">
-                                  <p className="text-xs text-slate-600 leading-relaxed">{service.scopeSummary}</p>
-                                </td>
+                              {/* Scope */}
+                              <td className="py-5 px-4 max-w-[240px]">
+                                <p className="text-xs text-slate-600 leading-relaxed">{service.scopeSummary}</p>
+                              </td>
 
-                                {/* Pricing */}
-                                <td className="py-5 px-4 min-w-[180px]">
-                                  <PriceBadge service={service} />
-                                </td>
+                              {/* Pricing */}
+                              <td className="py-5 px-4 min-w-[180px]">
+                                <PriceBadge service={service} />
+                              </td>
 
-                                {/* Delivery */}
-                                <td className="py-5 px-4 whitespace-nowrap">
-                                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-600">
-                                    <Clock className="h-3.5 w-3.5 text-slate-400" />
-                                    {service.deliveryWindow}
-                                  </span>
-                                </td>
+                              {/* Delivery */}
+                              <td className="py-5 px-4 whitespace-nowrap">
+                                <span className="inline-flex items-center gap-1.5 text-xs text-slate-600">
+                                  <Clock className="h-3.5 w-3.5 text-slate-400" />
+                                  {service.deliveryWindow}
+                                </span>
+                              </td>
 
-                                {/* Action */}
-                                <td className="py-5 px-4 whitespace-nowrap">
-                                  {service.priceMode === "custom_quote" ? (
-                                    <Link
-                                      href="/services/consultation"
-                                      className="inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:underline"
-                                    >
-                                      Request a<br />consultation
-                                      <ArrowRight className="h-3 w-3" />
-                                    </Link>
-                                  ) : (
-                                    <Link
-                                      href={`/services/${service.slug}`}
-                                      className="inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:underline"
-                                    >
-                                      View details
-                                      <ExternalLink className="h-3 w-3" />
-                                    </Link>
-                                  )}
-                                </td>
-                              </tr>
-                            ))}
+                              {/* Action */}
+                              <td className="py-5 px-4 whitespace-nowrap">
+                                {service.priceMode === "custom_quote" ? (
+                                  <Link
+                                    href="/services/consultation"
+                                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:underline"
+                                  >
+                                    Request a<br />consultation
+                                    <ArrowRight className="h-3 w-3" />
+                                  </Link>
+                                ) : (
+                                  <Link
+                                    href={`/services/${service.slug}`}
+                                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:underline"
+                                  >
+                                    View details
+                                    <ExternalLink className="h-3 w-3" />
+                                  </Link>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
                         </React.Fragment>
                       ))}
                     </>
@@ -379,7 +377,7 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
             initial="hidden"
             whileInView="visible"
             viewport={defaultViewport}
-            className="mt-12 rounded-[28px] bg-gradient-to-br from-[#0066FF] to-[#004FCC] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6"
+            className="mt-12 rounded-[28px] bg-linear-to-br from-[#0066FF] to-[#004FCC] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6"
           >
             <div className="max-w-xl">
               <p className="text-xs font-bold uppercase tracking-widest text-blue-200 mb-2">

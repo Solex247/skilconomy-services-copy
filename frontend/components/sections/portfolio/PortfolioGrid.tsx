@@ -170,7 +170,7 @@ export default function PortfolioGrid({
         >
           {/* Card Top Banner / Visual Cover Placeholder */}
           <div
-            className={`h-48 sm:h-52 bg-gradient-to-tr ${study.coverAccentGradient} p-5 sm:p-6 text-white flex flex-col justify-between relative overflow-hidden`}
+            className={`h-48 sm:h-52 bg-linear-to-tr ${study.coverAccentGradient} p-5 sm:p-6 text-white flex flex-col justify-between relative overflow-hidden`}
           >
             {/* Subtle decorative mesh */}
             <div

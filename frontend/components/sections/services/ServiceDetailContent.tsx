@@ -275,7 +275,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
             {/* CTA banner */}
             <motion.div
               variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={defaultViewport}
-              className="rounded-2xl bg-gradient-to-br from-[#0066FF] to-[#004FCC] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5"
+              className="rounded-2xl bg-linear-to-br from-[#0066FF] to-[#004FCC] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5"
             >
               <div>
                 <h3 className="text-lg font-extrabold">Ready to commission this service?</h3>

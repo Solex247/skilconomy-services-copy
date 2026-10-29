@@ -12,7 +12,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative min-h-screen w-full flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#EBF5FF] via-[#F4F9FF] to-white overflow-hidden selection:bg-blue-100 selection:text-blue-900">
+    <div className="relative min-h-screen w-full flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-[#EBF5FF] via-[#F4F9FF] to-white overflow-hidden selection:bg-blue-100 selection:text-blue-900">
       {/* Ambient background glow and subtle contour auras matching brand visual language */}
       <div
         aria-hidden="true"

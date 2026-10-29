@@ -156,9 +156,8 @@ export function LegalPageTemplate({
                 <span>On this page ({sections.length} sections)</span>
               </span>
               <ChevronDown
-                className={`h-4 w-4 text-slate-500 transition-transform ${
-                  mobileMenuOpen ? "rotate-180" : ""
-                }`}
+                className={`h-4 w-4 text-slate-500 transition-transform ${mobileMenuOpen ? "rotate-180" : ""
+                  }`}
               />
             </button>
 
@@ -170,11 +169,10 @@ export function LegalPageTemplate({
                       <a
                         href={`#${sec.id}`}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`block rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                          activeSection === sec.id
+                        className={`block rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${activeSection === sec.id
                             ? "bg-blue-50 font-bold text-blue-700"
                             : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                        }`}
+                          }`}
                       >
                         <span className="text-slate-400 mr-2">{sec.number}.</span>
                         {sec.title}
@@ -204,16 +202,14 @@ export function LegalPageTemplate({
                       <li key={sec.id}>
                         <a
                           href={`#${sec.id}`}
-                          className={`group flex items-start gap-2.5 rounded-xl px-3 py-2 text-xs transition-all ${
-                            isActive
+                          className={`group flex items-start gap-2.5 rounded-xl px-3 py-2 text-xs transition-all ${isActive
                               ? "bg-blue-50/90 font-bold text-blue-800 border-l-2 border-blue-600"
                               : "font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                          }`}
+                            }`}
                         >
                           <span
-                            className={`shrink-0 font-mono text-[11px] ${
-                              isActive ? "text-blue-600" : "text-slate-400 group-hover:text-slate-600"
-                            }`}
+                            className={`shrink-0 font-mono text-[11px] ${isActive ? "text-blue-600" : "text-slate-400 group-hover:text-slate-600"
+                              }`}
                           >
                             {sec.number}.
                           </span>
@@ -323,7 +319,7 @@ export function LegalPageTemplate({
               {/* ────────────────────────────────────────────────────────────
                   4. "QUESTIONS?" CARD & CONTACT BUTTON + BACK TO TOP
                  ──────────────────────────────────────────────────────────── */}
-              <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 via-white to-indigo-50/50 p-7 sm:p-8 shadow-sm">
+              <div className="rounded-2xl border border-blue-100 bg-linear-to-br from-blue-50/70 via-white to-indigo-50/50 p-7 sm:p-8 shadow-sm">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                   <div className="space-y-2">
                     <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 uppercase tracking-wider">

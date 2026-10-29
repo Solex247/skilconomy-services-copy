@@ -158,7 +158,7 @@ export default function ServicesShowcase() {
                   <span className="text-slate-400 font-mono">Hands-on</span>
                 </div>
                 <div className="h-1.5 w-full bg-slate-800/90 rounded-full overflow-hidden">
-                  <div className="h-full w-[94%] rounded-full bg-gradient-to-r from-[#00D2B4] via-[#00E5FF] to-[#00F0FF]" />
+                  <div className="h-full w-[94%] rounded-full bg-linear-to-r from-[#00D2B4] via-[#00E5FF] to-[#00F0FF]" />
                 </div>
               </div>
             </div>

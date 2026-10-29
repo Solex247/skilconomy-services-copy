@@ -14,7 +14,7 @@ import {
 
 export default function AboutCtaSection() {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-gradient-to-br from-[#4F46E5] via-[#3048C7] to-[#101B64] py-20 text-center text-white sm:py-28 lg:py-32">
+    <section className="relative isolate w-full overflow-hidden bg-linear-to-br from-[#4F46E5] via-[#3048C7] to-[#101B64] py-20 text-center text-white sm:py-28 lg:py-32">
       {/* Ambient indigo-blue atmosphere */}
       <div
         aria-hidden="true"
@@ -36,7 +36,7 @@ export default function AboutCtaSection() {
           }}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090F3F]/35 via-transparent to-white/[0.06]" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#090F3F]/35 via-transparent to-white/[0.06]" />
       </div>
 
       {/* Decorative orbital rings */}
@@ -83,7 +83,7 @@ export default function AboutCtaSection() {
           {/* Headline */}
           <h2 className="max-w-4xl text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Let&apos;s build{" "}
-            <span className="bg-gradient-to-r from-indigo-100 via-white to-blue-200 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-indigo-100 via-white to-blue-200 bg-clip-text text-transparent">
               what comes next.
             </span>
           </h2>

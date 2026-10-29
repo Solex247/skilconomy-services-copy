@@ -23,7 +23,7 @@ export default function ServicesHeroSection() {
       {/* Smooth glowing white transition into the catalogue section */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-transparent via-white/50 to-white z-0"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-linear-to-b from-transparent via-white/50 to-white z-0"
       />
 
       <Container className="relative z-10 max-w-7xl">
@@ -88,7 +88,7 @@ export default function ServicesHeroSection() {
               href="#consultation"
               className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 hover:bg-white/20 text-white px-7 py-3.5 text-sm font-semibold backdrop-blur-md transition-colors"
             >
-              <span>Book a Consultation</span>
+              <span>Request a Consultation</span>
               <ArrowDown className="h-4 w-4" />
             </Link>
           </motion.div>

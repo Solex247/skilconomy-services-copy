@@ -32,7 +32,7 @@ export default function SkilemanVideoSection() {
           </h2>
 
           {/* Video Poster Area with Labelled Development Placeholder */}
-          <div className="relative aspect-video w-full rounded-3xl overflow-hidden bg-gradient-to-tr from-[#E8EAF6] via-white to-[#E0F2EE] border border-[#E0E0E0] shadow-sm flex flex-col items-center justify-center p-6 sm:p-12 text-center group">
+          <div className="relative aspect-video w-full rounded-3xl overflow-hidden bg-linear-to-tr from-[#E8EAF6] via-white to-[#E0F2EE] border border-[#E0E0E0] shadow-sm flex flex-col items-center justify-center p-6 sm:p-12 text-center group">
             {/* Fine decorative grid pattern */}
             <div
               aria-hidden="true"

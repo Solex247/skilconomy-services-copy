@@ -109,7 +109,7 @@ function RelatedCard({ p }: { p: ProgrammeDetail }) {
   return (
     <article className="rounded-2xl border border-slate-200/90 bg-white overflow-hidden flex flex-col">
       {/* mini dark banner */}
-      <div className="h-16 bg-gradient-to-r from-slate-950 via-slate-900 to-[#0B1536] relative overflow-hidden flex items-center px-4 gap-3">
+      <div className="h-16 bg-linear-to-r from-slate-950 via-slate-900 to-[#0B1536] relative overflow-hidden flex items-center px-4 gap-3">
         <div className="absolute inset-0 pointer-events-none opacity-50">
           <TrackIllustration visual={p.bannerVisual} />
         </div>
@@ -185,7 +185,7 @@ export default function ProgrammeDetailContent({ programme, relatedProgrammes }:
           <div className="space-y-10">
             {/* Dark Banner Header */}
             <div className="rounded-[24px] overflow-hidden border border-slate-800">
-              <div className="h-36 sm:h-44 bg-gradient-to-r from-slate-950 via-slate-900 to-[#0B1536] relative overflow-hidden flex items-end p-6 gap-3">
+              <div className="h-36 sm:h-44 bg-linear-to-r from-slate-950 via-slate-900 to-[#0B1536] relative overflow-hidden flex items-end p-6 gap-3">
                 <div className="absolute inset-0 pointer-events-none">
                   <TrackIllustration visual={programme.bannerVisual} />
                 </div>
@@ -384,7 +384,7 @@ export default function ProgrammeDetailContent({ programme, relatedProgrammes }:
             {/* Apply / Waitlist Card */}
             <div className="rounded-[24px] border border-slate-200/90 bg-white overflow-hidden shadow-sm">
               {/* header strip */}
-              <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-5">
+              <div className="bg-linear-to-r from-blue-600 to-indigo-600 p-5">
                 <p className="text-[10px] font-extrabold uppercase tracking-widest text-blue-200 mb-1">
                   {cfg.isWaitlist ? "Join the Waitlist" : "Apply to This Programme"}
                 </p>

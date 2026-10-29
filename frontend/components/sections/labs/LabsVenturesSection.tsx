@@ -210,7 +210,7 @@ export default function LabsVenturesSection({ ventures: propVentures }: LabsVent
                 <div>
                   {/* Top Illustrated Banner */}
                   <div
-                    className={`h-32 w-full bg-gradient-to-br ${bannerBg} flex items-center justify-center relative p-4`}
+                    className={`h-32 w-full bg-linear-to-br ${bannerBg} flex items-center justify-center relative p-4`}
                   >
                     <div className="h-12 w-12 rounded-2xl bg-white shadow-md flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                       <Icon className={`h-6 w-6 ${iconColor}`} />
