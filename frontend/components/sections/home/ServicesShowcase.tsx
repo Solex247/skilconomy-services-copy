@@ -77,7 +77,7 @@ export default function ServicesShowcase() {
               </span>
 
               {/* Status Badge */}
-              <span className="inline-flex items-center rounded-md bg-[#10B981]/15 border border-[#10B981]/30 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#10B981] capitalize">
+              <span className="inline-flex items-center rounded-full-md bg-[#10B981]/15 border border-[#10B981]/30 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#10B981] capitalize">
                 HEALTHY
               </span>
             </div>
@@ -221,7 +221,7 @@ export default function ServicesShowcase() {
 
               {/* Outlined White Button */}
               <Link
-                href="/services#consultation"
+                href="services/consultation"
                 className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 text-slate-800 px-6 py-3.5 text-sm font-semibold shadow-xs transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>Request Consultation</span>

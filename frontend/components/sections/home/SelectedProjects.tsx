@@ -118,7 +118,7 @@ export default function SelectedProjects() {
               >
                 <div>
                   <span
-                    className={`inline-block rounded-md border px-2.5 py-0.5 text-[10px] font-extrabold capitalize tracking-wider ${project.pillBg}`}
+                    className={`inline-block rounded-full-md border px-2.5 py-0.5 text-[10px] font-extrabold capitalize tracking-wider ${project.pillBg}`}
                   >
                     {project.tag}
                   </span>
@@ -145,7 +145,7 @@ export default function SelectedProjects() {
                     {project.techStack.map((tech, tIdx) => (
                       <span
                         key={tIdx}
-                        className="rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700"
+                        className="rounded-full-md bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700"
                       >
                         {tech}
                       </span>

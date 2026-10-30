@@ -74,11 +74,10 @@ function FormInput({
           placeholder={placeholder}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF] ${
-            error
-              ? "border-red-400 focus:ring-red-200 focus:border-red-400"
-              : "border-slate-200 hover:border-slate-300"
-          } ${Icon ? "pr-10" : ""}`}
+          className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF] ${error
+            ? "border-red-400 focus:ring-red-200 focus:border-red-400"
+            : "border-slate-200 hover:border-slate-300"
+            } ${Icon ? "pr-10" : ""}`}
         />
         {Icon && (
           <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 pointer-events-none">
@@ -422,13 +421,12 @@ export default function WaitlistFormContent({ programme }: Props) {
                       className="sr-only"
                     />
                     <div
-                      className={`h-4 w-4 rounded flex items-center justify-center border transition-all ${
-                        form.agreedToTerms
-                          ? "bg-[#0066FF] border-[#0066FF]"
-                          : errors.agreedToTerms
+                      className={`h-4 w-4 rounded-full flex items-center justify-center border transition-all ${form.agreedToTerms
+                        ? "bg-[#0066FF] border-[#0066FF]"
+                        : errors.agreedToTerms
                           ? "border-red-400 bg-red-50"
                           : "border-slate-300 bg-white group-hover:border-[#0066FF]"
-                      }`}
+                        }`}
                       onClick={() =>
                         setForm((s) => ({ ...s, agreedToTerms: !s.agreedToTerms }))
                       }

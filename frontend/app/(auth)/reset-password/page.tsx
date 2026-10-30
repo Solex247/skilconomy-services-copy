@@ -214,7 +214,7 @@ function ResetPasswordForm() {
 
           <Link
             href="/login"
-            className="text-xs sm:text-sm font-semibold text-[#0066FF] hover:underline inline-flex items-center justify-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded px-1"
+            className="text-xs sm:text-sm font-semibold text-[#0066FF] hover:underline inline-flex items-center justify-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded-full px-1"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to login</span>
@@ -295,7 +295,7 @@ function ResetPasswordForm() {
           <div className="mt-6 text-center">
             <Link
               href="/login"
-              className="text-xs sm:text-sm font-semibold text-[#0066FF] hover:underline inline-flex items-center justify-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded px-1"
+              className="text-xs sm:text-sm font-semibold text-[#0066FF] hover:underline inline-flex items-center justify-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded-full px-1"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back to login</span>

@@ -169,9 +169,9 @@ export function LegalPageTemplate({
                       <a
                         href={`#${sec.id}`}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`block rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${activeSection === sec.id
-                            ? "bg-blue-50 font-bold text-blue-700"
-                            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                        className={`block rounded-full-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${activeSection === sec.id
+                          ? "bg-blue-50 font-bold text-blue-700"
+                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                           }`}
                       >
                         <span className="text-slate-400 mr-2">{sec.number}.</span>
@@ -203,8 +203,8 @@ export function LegalPageTemplate({
                         <a
                           href={`#${sec.id}`}
                           className={`group flex items-start gap-2.5 rounded-xl px-3 py-2 text-xs transition-all ${isActive
-                              ? "bg-blue-50/90 font-bold text-blue-800 border-l-2 border-blue-600"
-                              : "font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                            ? "bg-blue-50/90 font-bold text-blue-800 border-l-2 border-blue-600"
+                            : "font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                             }`}
                         >
                           <span

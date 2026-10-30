@@ -80,7 +80,7 @@ const SERVICES_LINKS: FooterLinkItem[] = [
   { label: "Explore services", href: "/services" },
   { label: "Client portfolio", href: "/services/portfolio" },
   { label: "Pricing", href: "/services/pricing" },
-  { label: "Request a consultation", href: "/services/consultation" },
+
 ];
 
 const TRAINING_LINKS: FooterLinkItem[] = [
@@ -289,7 +289,7 @@ export function Footer() {
             <Link
               href="/"
               onClick={() => handleLinkClick("/")}
-              className="inline-flex items-center gap-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
+              className="inline-flex items-center gap-0 rounded-full-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
               aria-label="Skilconomy Ltd homepage"
             >
               <SkilconomyLogo
@@ -333,7 +333,7 @@ export function Footer() {
                 <span>+44 (0) 20 8144 9200 / +234 810 000 7545</span>
               </div>
 
-              
+
             </div>
 
             {/* Social links */}

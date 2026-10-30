@@ -125,7 +125,7 @@ export default function SkilemanEcosystemDiagram() {
                   className={`rounded-2xl border p-5 transition-all ${node.pillColor}`}
                 >
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="h-9 w-9 rounded-lg bg-white/70 flex items-center justify-center shrink-0 shadow-sm">
+                    <div className="h-9 w-9 rounded-full-lg bg-white/70 flex items-center justify-center shrink-0 shadow-sm">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>

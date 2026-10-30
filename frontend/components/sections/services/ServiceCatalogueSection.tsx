@@ -269,7 +269,7 @@ export default function ServiceCatalogueSection() {
               <div>
                 {/* Header Row: Category Tag & Delivery Pill */}
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="inline-block rounded-md bg-blue-50 border border-blue-200/60 px-2.5 py-1 text-[11px] font-bold text-[#0066FF]">
+                  <span className="inline-block rounded-full-md bg-blue-50 border border-blue-200/60 px-2.5 py-1 text-[11px] font-bold text-[#0066FF]">
                     {item.tag}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 font-medium">

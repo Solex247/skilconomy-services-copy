@@ -109,7 +109,7 @@ export default function TrainingShowcase() {
               </div>
 
               <div>
-                <span className="inline-block rounded-md bg-slate-50 border border-slate-200/80 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+                <span className="inline-block rounded-full-md bg-slate-50 border border-slate-200/80 px-2.5 py-1 text-[11px] font-medium text-slate-600">
                   {track.tag}
                 </span>
               </div>

@@ -64,11 +64,10 @@ export default function PortfolioFilterBar({
               tabIndex={isSelected ? 0 : -1}
               onClick={() => onSelectCategory(cat.key)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
-              className={`inline-flex items-center justify-center rounded-full px-5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2 cursor-pointer ${
-                isSelected
-                  ? "bg-[#007AFF] text-white shadow-sm shadow-blue-500/30 scale-[1.02]"
-                  : "bg-[#EEF2F6] hover:bg-slate-200/90 text-slate-700 hover:text-slate-900 border border-transparent"
-              }`}
+              className={`inline-flex items-center justify-center rounded-full px-5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2 cursor-pointer ${isSelected
+                ? "bg-[#007AFF] text-white shadow-sm shadow-blue-500/30 scale-[1.02]"
+                : "bg-[#EEF2F6] hover:bg-slate-200/90 text-slate-700 hover:text-slate-900 border border-transparent"
+                }`}
             >
               <span>{cat.label}</span>
               {/* Accessible count for screen readers */}

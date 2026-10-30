@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles, BookOpen, Layers, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Sparkles, BookOpen, Layers, CheckCircle2, ArrowDown } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import HeroWaveBackground from "@/components/layout/HeroWaveBackground";
@@ -82,8 +82,8 @@ export default function TrainingHeroSection({ onOpenApplyModal }: TrainingHeroSe
               href="#programmes"
               className="inline-flex items-center gap-2 rounded-full bg-white text-[#0066FF] hover:bg-slate-50 px-7 py-3.5 text-sm font-semibold shadow-lg shadow-blue-950/20 transition-colors"
             >
-              <span>VIEW PROGRAMMES</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>Explore Programmes</span>
+              <ArrowDown className="h-4 w-4" />
             </Link>
           </motion.div>
 
@@ -93,8 +93,9 @@ export default function TrainingHeroSection({ onOpenApplyModal }: TrainingHeroSe
               onClick={onOpenApplyModal}
               className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 hover:bg-white/20 text-white px-7 py-3.5 text-sm font-semibold backdrop-blur-md transition-colors"
             >
-              <span>APPLY NOW</span>
-              <Sparkles className="h-4 w-4 text-cyan-200" />
+              <span>Apply Now</span>
+              <ArrowRight className="h-4 w-4" />
+
             </button>
           </motion.div>
         </motion.div>
@@ -126,8 +127,7 @@ export default function TrainingHeroSection({ onOpenApplyModal }: TrainingHeroSe
                 onClick={onOpenApplyModal}
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0066FF] hover:text-[#0052CC] transition-colors"
               >
-                <span>Apply now</span>
-                <ArrowRight className="h-4 w-4" />
+
               </button>
             </div>
 

@@ -73,7 +73,7 @@ export default function SkilemanVisionSection() {
               We envision a unified infrastructure connecting professional discovery, work, learning,
               commerce, and human productivity into a single cohesive ecosystem.
             </p>
-            <p className="text-xs font-mono text-[#303F9F] bg-[#E8EAF6] border border-[#C5CAE9] rounded-md px-3 py-1 inline-block">
+            <p className="text-xs font-mono text-[#303F9F] bg-[#E8EAF6] border border-[#C5CAE9] rounded-full-md px-3 py-1 inline-block">
               [PENDING: approved vision explanation]
             </p>
           </div>
@@ -96,7 +96,7 @@ export default function SkilemanVisionSection() {
                 className="rounded-2xl bg-white border border-[#E0E0E0] p-6 flex flex-col justify-between hover:border-[#9FA8DA] hover:shadow-md transition-all shadow-sm"
               >
                 <div>
-                  <div className="h-10 w-10 rounded-lg bg-[#E8EAF6] border border-[#C5CAE9] flex items-center justify-center text-[#1A237E] mb-5">
+                  <div className="h-10 w-10 rounded-full-lg bg-[#E8EAF6] border border-[#C5CAE9] flex items-center justify-center text-[#1A237E] mb-5">
                     <Icon className="h-5 w-5" />
                   </div>
 

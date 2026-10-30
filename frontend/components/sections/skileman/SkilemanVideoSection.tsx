@@ -61,7 +61,7 @@ export default function SkilemanVideoSection() {
 
             {/* Corner badge indicating media status */}
             <div className="absolute top-4 left-4 z-10">
-              <span className="text-[10px] font-mono text-[#757575] bg-white/90 px-2.5 py-1 rounded-md border border-[#E0E0E0]">
+              <span className="text-[10px] font-mono text-[#757575] bg-white/90 px-2.5 py-1 rounded-full-md border border-[#E0E0E0]">
                 Media Slot: Video Poster Placeholder
               </span>
             </div>
@@ -69,7 +69,7 @@ export default function SkilemanVideoSection() {
 
           {/* Caption with [PENDING: approved video caption] */}
           <div className="mt-6 max-w-xl mx-auto space-y-2">
-            <p className="text-xs font-mono text-[#303F9F] bg-[#E8EAF6] border border-[#C5CAE9] rounded-lg p-2.5 inline-block">
+            <p className="text-xs font-mono text-[#303F9F] bg-[#E8EAF6] border border-[#C5CAE9] rounded-full-lg p-2.5 inline-block">
               [PENDING: approved video caption]
             </p>
             <p className="text-[11px] text-[#757575]">

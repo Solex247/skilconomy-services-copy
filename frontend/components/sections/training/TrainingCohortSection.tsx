@@ -110,7 +110,7 @@ export default function TrainingCohortSection() {
                     <span className="text-[11px] font-extrabold tracking-wider text-slate-400 capitalize">
                       {item.label}
                     </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-400">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full-lg bg-slate-50 text-slate-400">
                       <Icon className="h-4 w-4" />
                     </span>
                   </div>

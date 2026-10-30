@@ -145,8 +145,8 @@ export default function InsightsArticlesSection() {
                   setShowAll(false);
                 }}
                 className={`shrink-0 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold transition-all duration-200 ${activeFilter === tab
-                    ? "bg-[#0066FF] text-white shadow-md"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200/60"
+                  ? "bg-[#0066FF] text-white shadow-md"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200/60"
                   }`}
               >
                 {tab}

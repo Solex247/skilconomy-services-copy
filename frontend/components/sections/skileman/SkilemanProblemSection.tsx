@@ -49,7 +49,7 @@ export default function SkilemanProblemSection() {
               Global economic acceleration is hindered when skilled individuals cannot be
               transparently discovered, verified, or integrated into high-value enterprise work.
             </p>
-            <p className="text-xs font-mono text-[#303F9F] bg-[#E8EAF6] border border-[#9FA8DA] rounded-md px-3 py-1 inline-block">
+            <p className="text-xs font-mono text-[#303F9F] bg-[#E8EAF6] border border-[#9FA8DA] rounded-full-md px-3 py-1 inline-block">
               [PENDING: approved problem statement]
             </p>
           </div>

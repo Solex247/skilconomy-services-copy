@@ -123,11 +123,10 @@ export default function PortfolioPageContent() {
             <button
               type="button"
               onClick={() => setForceLaunchEmpty((prev) => !prev)}
-              className={`px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
-                forceLaunchEmpty
-                  ? "bg-amber-500 text-white border-amber-600 font-bold"
-                  : "bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200"
-              }`}
+              className={`px-2.5 py-1 rounded-full-lg border transition-colors cursor-pointer ${forceLaunchEmpty
+                ? "bg-amber-500 text-white border-amber-600 font-bold"
+                : "bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200"
+                }`}
               title="Toggle Launch-Day Empty State"
             >
               Empty: {forceLaunchEmpty ? "ON" : "OFF"}
@@ -135,11 +134,10 @@ export default function PortfolioPageContent() {
             <button
               type="button"
               onClick={() => setIsLoading((prev) => !prev)}
-              className={`px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
-                isLoading
-                  ? "bg-[#007AFF] text-white border-blue-600 font-bold"
-                  : "bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200"
-              }`}
+              className={`px-2.5 py-1 rounded-full-lg border transition-colors cursor-pointer ${isLoading
+                ? "bg-[#007AFF] text-white border-blue-600 font-bold"
+                : "bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200"
+                }`}
               title="Toggle Loading Skeleton"
             >
               Loading Skeleton
@@ -147,11 +145,10 @@ export default function PortfolioPageContent() {
             <button
               type="button"
               onClick={() => setIsError((prev) => !prev)}
-              className={`px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
-                isError
-                  ? "bg-red-600 text-white border-red-700 font-bold"
-                  : "bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200"
-              }`}
+              className={`px-2.5 py-1 rounded-full-lg border transition-colors cursor-pointer ${isError
+                ? "bg-red-600 text-white border-red-700 font-bold"
+                : "bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200"
+                }`}
               title="Toggle Error State"
             >
               Error State

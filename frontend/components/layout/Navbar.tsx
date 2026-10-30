@@ -170,7 +170,7 @@ export function Navbar() {
                 href={getHref(item)}
                 className={cn(
                   "text-[14px] font-medium transition-all duration-200 relative py-1",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-sm",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-full-sm",
                   "after:absolute after:bottom-[-1.25px] after:left-0 after:right-0 after:h-0.5 after:rounded-full after:transition-all after:duration-200",
                   active
                     ? cn(activeLinkClass, "after:opacity-100 after:scale-x-100")
@@ -190,7 +190,7 @@ export function Navbar() {
             href="/dashboard"
             className={cn(
               "text-[14px] font-medium transition-all duration-200 px-1 py-1",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-sm",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-full-sm",
               loginClass
             )}
           >

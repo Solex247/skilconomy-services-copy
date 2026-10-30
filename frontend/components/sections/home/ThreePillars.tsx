@@ -217,7 +217,7 @@ export default function ThreePillars() {
                 <span className="font-mono text-[11px] text-purple-300/80">
                   labs.experimental.v2
                 </span>
-                <span className="rounded border border-purple-500/30 bg-[#2E1065] px-2 py-0.5 text-[10px] font-bold capitalize tracking-wider text-purple-300">
+                <span className="rounded-full border border-purple-500/30 bg-[#2E1065] px-2 py-0.5 text-[10px] font-bold capitalize tracking-wider text-purple-300">
                   RUNNING
                 </span>
               </div>

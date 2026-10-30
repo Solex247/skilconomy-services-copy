@@ -66,8 +66,8 @@ function LoginForm() {
         variant: (isSuccess
           ? "success"
           : reasonParam === "expired"
-          ? "warning"
-          : "info") as AlertVariant,
+            ? "warning"
+            : "info") as AlertVariant,
       };
     }
     return null;
@@ -258,7 +258,7 @@ function LoginForm() {
           rightLink={
             <Link
               href="/forgot-password"
-              className="text-xs font-semibold text-[#0066FF] hover:underline focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded px-1"
+              className="text-xs font-semibold text-[#0066FF] hover:underline focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded-full px-1"
             >
               Forgot password?
             </Link>

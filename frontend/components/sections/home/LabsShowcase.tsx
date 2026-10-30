@@ -216,10 +216,10 @@ export default function LabsShowcase() {
                   <span className="text-slate-400">MIT License</span>
                 </div>
                 <div className="flex items-center gap-2 pt-1">
-                  <span className="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-slate-300">
+                  <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-slate-300">
                     Figma Tokens
                   </span>
-                  <span className="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-slate-300">
+                  <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-slate-300">
                     React 19
                   </span>
                 </div>
@@ -253,7 +253,7 @@ export default function LabsShowcase() {
             href="/labs"
             className="inline-flex items-center justify-center rounded-full bg-[#1E293B] hover:bg-slate-700 text-white border border-slate-700 px-6 py-3 text-xs font-bold capitalize transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
-           Explore All Labs Initiatives →
+            Explore All Labs Initiatives →
           </Link>
         </motion.div>
       </Container>

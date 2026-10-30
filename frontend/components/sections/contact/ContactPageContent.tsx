@@ -181,7 +181,7 @@ export default function ContactPageContent() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-2.5 rounded-lg border border-slate-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all text-sm font-medium text-slate-700 hover:text-[#007AFF] group"
+                    className="flex items-center justify-between p-2.5 rounded-full-lg border border-slate-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all text-sm font-medium text-slate-700 hover:text-[#007AFF] group"
                   >
                     <span>{item.name}</span>
                     <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-[#007AFF] transition-colors" />
@@ -219,7 +219,7 @@ export default function ContactPageContent() {
               <Button
                 asChild
                 size="lg"
-                className="bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold shadow-md border-0"
+                className="bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold shadow-md border-0 rounded-full"
               >
                 <Link href="/services#consultation">
                   Request a Consultation
@@ -231,7 +231,7 @@ export default function ContactPageContent() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+                className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white rounded-full"
               >
                 <Link href="/services">
                   Explore All Services

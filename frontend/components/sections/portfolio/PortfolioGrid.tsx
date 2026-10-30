@@ -48,13 +48,13 @@ export default function PortfolioGrid({
           >
             <div className="h-48 bg-slate-200" />
             <div className="p-6 space-y-4">
-              <div className="h-4 w-28 bg-slate-200 rounded" />
-              <div className="h-6 w-3/4 bg-slate-200 rounded" />
-              <div className="h-4 w-full bg-slate-100 rounded" />
-              <div className="h-4 w-5/6 bg-slate-100 rounded" />
+              <div className="h-4 w-28 bg-slate-200 rounded-full" />
+              <div className="h-6 w-3/4 bg-slate-200 rounded-full" />
+              <div className="h-4 w-full bg-slate-100 rounded-full" />
+              <div className="h-4 w-5/6 bg-slate-100 rounded-full" />
               <div className="pt-4 border-t border-slate-100 flex justify-between">
-                <div className="h-4 w-24 bg-slate-200 rounded" />
-                <div className="h-4 w-20 bg-slate-200 rounded" />
+                <div className="h-4 w-24 bg-slate-200 rounded-full" />
+                <div className="h-4 w-20 bg-slate-200 rounded-full" />
               </div>
             </div>
           </div>
@@ -185,7 +185,7 @@ export default function PortfolioGrid({
 
             {/* Badges: Category & Sample Flag */}
             <div className="relative z-10 flex items-center justify-between gap-2">
-              <span className="rounded-md bg-white/20 backdrop-blur-xs border border-white/25 px-2.5 py-0.5 text-[10px] font-extrabold capitalize tracking-wider text-white">
+              <span className="rounded-full-md bg-white/20 backdrop-blur-xs border border-white/25 px-2.5 py-0.5 text-[10px] font-extrabold capitalize tracking-wider text-white">
                 {study.category}
               </span>
 

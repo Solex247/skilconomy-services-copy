@@ -10,6 +10,10 @@ import {
   ArrowRight,
   Clock,
   Sparkles,
+  BriefcaseBusiness,
+  ShieldCheck,
+  BarChart3,
+  Smartphone,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
@@ -23,15 +27,16 @@ import {
 
 const PROGRAMMES = [
   {
+
     id: "digital-marketing",
     title: "Digital Marketing",
     description:
-      "Master modern growth marketing, search optimization, conversion funnels, paid performance, and campaign analytics.",
+      "Master growth marketing, search engine optimization, conversion funnels, paid advertising, and campaign analytics.",
     duration: "8 Weeks • Real-world campaigns",
     icon: Megaphone,
     iconColor: "text-[#0066FF]",
     iconBg: "bg-blue-50 border-blue-100",
-    slug: "/training/programmes/full-stack-engineering",
+    slug: "/training/programmes/digital-marketing",
     badge: "High Growth",
   },
   {
@@ -43,14 +48,14 @@ const PROGRAMMES = [
     icon: Share2,
     iconColor: "text-purple-600",
     iconBg: "bg-purple-50 border-purple-100",
-    slug: "/training/programmes/full-stack-engineering",
+    slug: "/training/programmes/branding-social-media",
     badge: "Creative Hub",
   },
   {
-    id: "full-stack-dev",
+    id: "full-stack-engineering",
     title: "Full-Stack Web / App Development",
     description:
-      "Architect end-to-end applications with Next.js, TypeScript, REST & GraphQL APIs, Postgres databases, and CI/CD.",
+      "Build end-to-end applications using modern frontend frameworks, TypeScript, APIs, databases, and deployment tools.",
     duration: "16 Weeks • Cohort-Based",
     icon: Code2,
     iconColor: "text-cyan-600",
@@ -62,14 +67,64 @@ const PROGRAMMES = [
     id: "ui-ux-design",
     title: "UI/UX Design",
     description:
-      "Design intuitive user interfaces, wireframes, prototypes, design systems in Figma, and conduct verified user research.",
+      "Design intuitive interfaces, wireframes, prototypes, and design systems while learning user research and usability testing.",
     duration: "10 Weeks • Design Portfolio",
     icon: Layout,
     iconColor: "text-emerald-600",
     iconBg: "bg-emerald-50 border-emerald-100",
-    slug: "/training/programmes/full-stack-engineering",
+    slug: "/training/programmes/ui-ux-design",
     badge: "In Demand",
   },
+  // {
+  //   id: "mobile-app-development",
+  //   title: "Mobile App Development",
+  //   description:
+  //     "Learn to build responsive mobile applications, work with APIs, manage application state, and prepare apps for deployment.",
+  //   duration: "12 Weeks • Practical Projects",
+  //   icon: Smartphone,
+  //   iconColor: "text-orange-600",
+  //   iconBg: "bg-orange-50 border-orange-100",
+  //   slug: "/training/programmes/mobile-app-development",
+  //   badge: "Mobile Tech",
+  // },
+  // {
+  //   id: "data-analytics",
+  //   title: "Data Analytics",
+  //   description:
+  //     "Turn raw data into actionable insights using spreadsheets, SQL, data visualization, dashboards, and analytical thinking.",
+  //   duration: "10 Weeks • Data Projects",
+  //   icon: BarChart3,
+  //   iconColor: "text-indigo-600",
+  //   iconBg: "bg-indigo-50 border-indigo-100",
+  //   slug: "/training/programmes/data-analytics",
+  //   badge: "Data Skills",
+  // },
+  // {
+  //   id: "cybersecurity-fundamentals",
+  //   title: "Cybersecurity Fundamentals",
+  //   description:
+  //     "Explore network security, common cyber threats, security best practices, risk awareness, and defensive security fundamentals.",
+  //   duration: "10 Weeks • Security Labs",
+  //   icon: ShieldCheck,
+  //   iconColor: "text-red-600",
+  //   iconBg: "bg-red-50 border-red-100",
+  //   slug: "/training/programmes/cybersecurity-fundamentals",
+  //   badge: "Security",
+  // },
+  // {
+  //   id: "digital-project-management",
+  //   title: "Digital Project Management",
+  //   description:
+  //     "Learn project planning, Agile workflows, task management, team collaboration, delivery tracking, and stakeholder communication.",
+  //   duration: "8 Weeks • Team Projects",
+  //   icon: BriefcaseBusiness,
+  //   iconColor: "text-teal-600",
+  //   iconBg: "bg-teal-50 border-teal-100",
+  //   slug: "/training/programmes/digital-project-management",
+  //   badge: "Leadership",
+  // },
+
+
 ];
 
 interface TrainingCatalogueSectionProps {

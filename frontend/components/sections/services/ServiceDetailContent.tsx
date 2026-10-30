@@ -127,7 +127,7 @@ function OtherServiceCard({ service }: { service: ServiceDetail }) {
       className="group flex flex-col gap-2 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-md p-5 transition-all"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-block rounded-md bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#0066FF] uppercase tracking-wide">
+        <span className="inline-block rounded-full-md bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#0066FF] uppercase tracking-wide">
           {service.category}
         </span>
         {campaignLabel && (
@@ -170,7 +170,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
 
             {/* Title block */}
             <motion.div variants={fadeUpVariants} initial="hidden" animate="visible">
-              <span className="inline-block rounded-md bg-blue-50 border border-blue-100 px-2.5 py-1 text-[11px] font-bold text-[#0066FF] uppercase tracking-wide mb-3">
+              <span className="inline-block rounded-full-md bg-blue-50 border border-blue-100 px-2.5 py-1 text-[11px] font-bold text-[#0066FF] uppercase tracking-wide mb-3">
                 {service.category}
               </span>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight mb-3">
@@ -199,7 +199,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
               className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full-lg bg-slate-100 text-slate-600">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </span>
                 <h2 className="text-base font-bold text-slate-950">The problem it solves</h2>
@@ -213,7 +213,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
               className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-50 text-[#0066FF]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full-lg bg-blue-50 text-[#0066FF]">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </span>
                 <h2 className="text-base font-bold text-slate-950">What you get</h2>
@@ -227,7 +227,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
               className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs"
             >
               <div className="flex items-center gap-2 mb-5">
-                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full-lg bg-emerald-50 text-emerald-600">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </span>
                 <h2 className="text-base font-bold text-slate-950">What is included</h2>
@@ -251,7 +251,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
               className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full-lg bg-indigo-50 text-indigo-600">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </span>
                 <h2 className="text-base font-bold text-slate-950">Who it is for</h2>
@@ -318,7 +318,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
               </div>
 
               <div className="mb-4">
-                <span className="inline-block rounded-md bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#0066FF] uppercase tracking-wide mb-2">
+                <span className="inline-block rounded-full-md bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#0066FF] uppercase tracking-wide mb-2">
                   {service.category}
                 </span>
                 <h2 className="text-lg font-extrabold text-slate-950 leading-snug">{service.title}</h2>

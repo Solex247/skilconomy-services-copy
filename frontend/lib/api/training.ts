@@ -356,7 +356,277 @@ export const PROGRAMMES_DATA: ProgrammeDetail[] = [
       "full-stack-web-and-app-development",
     ],
   },
+
+  // TRACK 05 — MOBILE APP DEVELOPMENT
+  {
+    id: "mobile-app-development",
+    slug: "mobile-app-development",
+    title: "Mobile App Development",
+    shortTitle: "Mobile App Development",
+    track: "MOBILE ENGINEERING",
+    trackNumber: "Track 05",
+    cohortId: "Cohort 2027.1",
+    intake: "January 2027",
+    cohortState: "coming_soon",
+    description:
+      "Learn to design, build, test, and deploy mobile applications through practical projects and modern mobile development tools.",
+    overviewText:
+      "An applied introduction to mobile application development, covering application structure, reusable components, navigation, and mobile user experiences.",
+    overviewSecondary:
+      "Learners explore API integration, application state, debugging, device testing, and release preparation through guided projects.",
+    curriculumSubtitle: "Mobile application development curriculum",
+    curriculumModules: [
+      {
+        title: "Mobile Development Foundations",
+        description:
+          "Development environment setup, programming foundations, application structure, and mobile platform concepts.",
+      },
+      {
+        title: "Mobile UI & Navigation",
+        description:
+          "Reusable components, responsive layouts, navigation patterns, forms, and user interaction.",
+      },
+      {
+        title: "API Integration & Application State",
+        description:
+          "HTTP requests, asynchronous operations, data handling, application state, and error management.",
+      },
+      {
+        title: "Testing, Debugging & Deployment",
+        description:
+          "Device testing, debugging workflows, performance basics, and preparation for application release.",
+      },
+    ],
+    duration: "12 Weeks",
+    format: "Practical Projects",
+    tuition: "Contact for fees",
+    entryRequirements: "Basic computer literacy; programming experience is helpful.",
+    startDate: "January 2027 intake — exact date to be confirmed",
+    liaisonHub: "Hub / Virtual — to be confirmed",
+    liaisonEmail: "admissions@skilconomy.com",
+    bannerVisual: "engineering",
+    faqs: [
+      {
+        question: "Do I need previous mobile development experience?",
+        answer:
+          "Previous mobile development experience is not assumed in this proposed outline. Confirm the final entry requirements with admissions.",
+      },
+      {
+        question: "Will I build a mobile application?",
+        answer:
+          "The proposed curriculum includes practical projects. Confirm the final project and assessment requirements with the programme team.",
+      },
+    ],
+    relatedSlugs: [
+      "full-stack-web-and-app-development",
+      "ui-ux-design",
+      "data-analytics",
+    ],
+  },
+
+  // TRACK 06 — DATA ANALYTICS
+  {
+    id: "data-analytics",
+    slug: "data-analytics",
+    title: "Data Analytics",
+    shortTitle: "Data Analytics",
+    track: "DATA & ANALYTICS",
+    trackNumber: "Track 06",
+    cohortId: "Cohort 2027.1",
+    intake: "January 2027",
+    cohortState: "coming_soon",
+    description:
+      "Learn to organize, analyze, and visualize data to identify patterns and communicate actionable insights.",
+    overviewText:
+      "An applied introduction to data analytics, including spreadsheet analysis, data cleaning, SQL fundamentals, and visualization.",
+    overviewSecondary:
+      "Learners practise interpreting datasets, answering business questions, preparing reports, and communicating findings through dashboards and presentations.",
+    curriculumSubtitle: "Data analytics and reporting curriculum",
+    curriculumModules: [
+      {
+        title: "Data Literacy & Spreadsheet Analysis",
+        description:
+          "Data types, spreadsheet formulas, sorting, filtering, aggregation, and foundational analytical thinking.",
+      },
+      {
+        title: "Data Cleaning & Preparation",
+        description:
+          "Handling missing values, identifying inconsistencies, transforming data, and preparing datasets for analysis.",
+      },
+      {
+        title: "SQL & Relational Data",
+        description:
+          "Queries, filtering, joins, grouping, aggregation, and retrieving information from relational databases.",
+      },
+      {
+        title: "Data Visualization & Dashboards",
+        description:
+          "Chart selection, dashboard design, KPI reporting, insight communication, and presentation of findings.",
+      },
+    ],
+    duration: "10 Weeks",
+    format: "Project-Based",
+    tuition: "Contact for fees",
+    entryRequirements: "Basic computer literacy and numerical reasoning.",
+    startDate: "January 2027 intake — exact date to be confirmed",
+    liaisonHub: "Hub / Virtual — to be confirmed",
+    liaisonEmail: "admissions@skilconomy.com",
+    bannerVisual: "strategic-growth",
+    faqs: [
+      {
+        question: "Do I need prior data analytics experience?",
+        answer:
+          "The proposed outline starts with foundational data skills. Confirm the final entry requirements with admissions.",
+      },
+      {
+        question: "Will I complete practical projects?",
+        answer:
+          "The proposed programme includes project-based learning. Confirm the final portfolio and assessment requirements with the programme team.",
+      },
+    ],
+    relatedSlugs: [
+      "digital-marketing",
+      "full-stack-web-and-app-development",
+      "digital-project-management",
+    ],
+  },
+
+  // TRACK 07 — CYBERSECURITY FUNDAMENTALS
+  {
+    id: "cybersecurity-fundamentals",
+    slug: "cybersecurity-fundamentals",
+    title: "Cybersecurity Fundamentals",
+    shortTitle: "Cybersecurity Fundamentals",
+    track: "CYBERSECURITY",
+    trackNumber: "Track 07",
+    cohortId: "Cohort 2027.1",
+    intake: "January 2027",
+    cohortState: "coming_soon",
+    description:
+      "Build foundational knowledge of cyber threats, network security, access control, risk awareness, and defensive security practices.",
+    overviewText:
+      "An introductory security programme focused on protecting systems, understanding common threats, and applying foundational cybersecurity principles.",
+    overviewSecondary:
+      "Learners explore security hygiene, authentication, network concepts, incident awareness, and defensive exercises in authorized learning environments.",
+    curriculumSubtitle: "Cybersecurity foundations curriculum",
+    curriculumModules: [
+      {
+        title: "Cybersecurity Principles & Threat Awareness",
+        description:
+          "Confidentiality, integrity, availability, common attack types, social engineering, and threat awareness.",
+      },
+      {
+        title: "Networking & System Security",
+        description:
+          "Networking basics, operating system security, firewalls, secure configurations, and common vulnerabilities.",
+      },
+      {
+        title: "Identity, Access & Data Protection",
+        description:
+          "Authentication, authorization, access control, password security, backups, and data protection fundamentals.",
+      },
+      {
+        title: "Incident Response & Defensive Practice",
+        description:
+          "Recognizing suspicious activity, basic incident handling, security documentation, and authorized defensive lab exercises.",
+      },
+    ],
+    duration: "10 Weeks",
+    format: "Practical Labs",
+    tuition: "Contact for fees",
+    entryRequirements: "Basic computer literacy and an interest in technology.",
+    startDate: "January 2027 intake — exact date to be confirmed",
+    liaisonHub: "Hub / Virtual — to be confirmed",
+    liaisonEmail: "admissions@skilconomy.com",
+    bannerVisual: "engineering",
+    faqs: [
+      {
+        question: "Is previous cybersecurity experience required?",
+        answer:
+          "The proposed outline is introductory. Confirm final prerequisites with admissions before applying.",
+      },
+      {
+        question: "Are practical security exercises included?",
+        answer:
+          "The proposed curriculum includes defensive exercises in authorized learning environments. Confirm the final lab arrangements with the programme team.",
+      },
+    ],
+    relatedSlugs: [
+      "full-stack-web-and-app-development",
+      "mobile-app-development",
+      "data-analytics",
+    ],
+  },
+
+  // TRACK 08 — DIGITAL PROJECT MANAGEMENT
+  {
+    id: "digital-project-management",
+    slug: "digital-project-management",
+    title: "Digital Project Management",
+    shortTitle: "Digital Project Management",
+    track: "PROJECT DELIVERY",
+    trackNumber: "Track 08",
+    cohortId: "Cohort 2027.1",
+    intake: "January 2027",
+    cohortState: "coming_soon",
+    description:
+      "Develop practical skills in project planning, Agile workflows, task coordination, delivery tracking, and stakeholder communication.",
+    overviewText:
+      "An applied introduction to managing digital projects, translating goals into plans, coordinating teams, and tracking work from initiation through delivery.",
+    overviewSecondary:
+      "Learners explore project documentation, sprint planning, risk management, collaboration tools, progress reporting, and project retrospectives.",
+    curriculumSubtitle: "Digital project planning and delivery curriculum",
+    curriculumModules: [
+      {
+        title: "Project Foundations & Scope Definition",
+        description:
+          "Project objectives, stakeholder identification, requirements, deliverables, scope, and success criteria.",
+      },
+      {
+        title: "Agile Workflows & Sprint Planning",
+        description:
+          "Agile principles, backlogs, task breakdown, sprint planning, prioritization, and team ceremonies.",
+      },
+      {
+        title: "Risk, Communication & Team Coordination",
+        description:
+          "Risk registers, stakeholder updates, dependency management, team communication, and issue escalation.",
+      },
+      {
+        title: "Delivery Tracking & Project Reporting",
+        description:
+          "Milestone tracking, delivery metrics, project documentation, retrospectives, and lessons learned.",
+      },
+    ],
+    duration: "8 Weeks",
+    format: "Team Projects",
+    tuition: "Contact for fees",
+    entryRequirements: "Basic computer literacy and communication skills.",
+    startDate: "January 2027 intake — exact date to be confirmed",
+    liaisonHub: "Hub / Virtual — to be confirmed",
+    liaisonEmail: "admissions@skilconomy.com",
+    bannerVisual: "brand-strategy",
+    faqs: [
+      {
+        question: "Do I need to be a software developer?",
+        answer:
+          "The proposed programme focuses on digital project delivery rather than coding. Confirm the final prerequisites with admissions.",
+      },
+      {
+        question: "Will I use project management tools?",
+        answer:
+          "The proposed curriculum includes project planning and collaboration workflows. The final toolset will be confirmed by the programme team.",
+      },
+    ],
+    relatedSlugs: [
+      "branding-and-social-media-management",
+      "ui-ux-design",
+      "full-stack-web-and-app-development",
+      "data-analytics",
+    ],
+  },
 ];
+
 
 /**
  * Get all programmes with API fallback

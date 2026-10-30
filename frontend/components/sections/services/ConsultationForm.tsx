@@ -47,11 +47,10 @@ function StateSimulatorBar({ active, onSelect }: { active: SimState; onSelect: (
             <button
               key={s.key}
               onClick={() => onSelect(s.key)}
-              className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold transition-all ${
-                active === s.key
-                  ? "bg-[#0066FF] text-white shadow-sm"
-                  : "text-slate-400 hover:text-white hover:bg-slate-800"
-              }`}
+              className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold transition-all ${active === s.key
+                ? "bg-[#0066FF] text-white shadow-sm"
+                : "text-slate-400 hover:text-white hover:bg-slate-800"
+                }`}
             >
               {s.label}
             </button>
@@ -293,9 +292,8 @@ export default function ConsultationForm({ services }: ConsultationFormProps) {
                         id="c-name" type="text" value={form.fullName}
                         onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                         placeholder="e.g. Alex Morgan"
-                        className={`w-full rounded-xl border px-4 py-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 ${
-                          errors.fullName ? "border-red-300 bg-red-50" : "border-slate-200 bg-white focus:border-[#0066FF]"
-                        }`}
+                        className={`w-full rounded-xl border px-4 py-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 ${errors.fullName ? "border-red-300 bg-red-50" : "border-slate-200 bg-white focus:border-[#0066FF]"
+                          }`}
                       />
                       {errors.fullName && <p className="text-xs text-red-600 mt-1">{errors.fullName}</p>}
                     </div>
@@ -310,9 +308,8 @@ export default function ConsultationForm({ services }: ConsultationFormProps) {
                           id="c-email" type="email" value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
                           placeholder="name@example.com"
-                          className={`w-full rounded-xl border px-4 py-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 ${
-                            errors.email ? "border-red-300 bg-red-50" : "border-slate-200 bg-white focus:border-[#0066FF]"
-                          }`}
+                          className={`w-full rounded-xl border px-4 py-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 ${errors.email ? "border-red-300 bg-red-50" : "border-slate-200 bg-white focus:border-[#0066FF]"
+                            }`}
                         />
                         {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email}</p>}
                       </div>
@@ -324,9 +321,8 @@ export default function ConsultationForm({ services }: ConsultationFormProps) {
                           id="c-phone" type="tel" value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           placeholder="0803 123 4567"
-                          className={`w-full rounded-xl border px-4 py-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 ${
-                            errors.phone ? "border-red-300 bg-red-50" : "border-slate-200 bg-white focus:border-[#0066FF]"
-                          }`}
+                          className={`w-full rounded-xl border px-4 py-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 ${errors.phone ? "border-red-300 bg-red-50" : "border-slate-200 bg-white focus:border-[#0066FF]"
+                            }`}
                         />
                         <p className="text-[10px] text-slate-400 mt-1">For example: 0803 123 4567</p>
                         {errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone}</p>}
@@ -355,9 +351,8 @@ export default function ConsultationForm({ services }: ConsultationFormProps) {
                         id="c-needs" rows={4} value={form.needs}
                         onChange={(e) => setForm({ ...form, needs: e.target.value })}
                         placeholder="Briefly describe your objectives, challenges, or current stage..."
-                        className={`w-full rounded-xl border px-4 py-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 resize-none ${
-                          errors.needs ? "border-red-300 bg-red-50" : "border-slate-200 bg-white focus:border-[#0066FF]"
-                        }`}
+                        className={`w-full rounded-xl border px-4 py-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 resize-none ${errors.needs ? "border-red-300 bg-red-50" : "border-slate-200 bg-white focus:border-[#0066FF]"
+                          }`}
                       />
                       {errors.needs && <p className="text-xs text-red-600 mt-1">{errors.needs}</p>}
                     </div>
@@ -374,11 +369,10 @@ export default function ConsultationForm({ services }: ConsultationFormProps) {
                             <button
                               key={key} type="button"
                               onClick={() => setForm({ ...form, contactMethod: key })}
-                              className={`flex flex-col items-center gap-1.5 rounded-xl border px-4 py-3 text-xs font-semibold transition-all ${
-                                isSelected
-                                  ? "border-[#0066FF] bg-[#0066FF] text-white shadow-sm"
-                                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-[#0066FF]"
-                              }`}
+                              className={`flex flex-col items-center gap-1.5 rounded-xl border px-4 py-3 text-xs font-semibold transition-all ${isSelected
+                                ? "border-[#0066FF] bg-[#0066FF] text-white shadow-sm"
+                                : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-[#0066FF]"
+                                }`}
                             >
                               <Icon className="h-4 w-4" />
                               {label}
@@ -419,9 +413,8 @@ export default function ConsultationForm({ services }: ConsultationFormProps) {
                     </div>
 
                     {/* Captcha */}
-                    <div className={`flex items-center gap-3 rounded-xl border px-4 py-3 ${
-                      errors.captcha ? "border-red-300 bg-red-50" : "border-slate-200 bg-slate-50"
-                    }`}>
+                    <div className={`flex items-center gap-3 rounded-xl border px-4 py-3 ${errors.captcha ? "border-red-300 bg-red-50" : "border-slate-200 bg-slate-50"
+                      }`}>
                       <Shield className="h-5 w-5 text-slate-400 shrink-0" />
                       <div className="flex-1">
                         <p className="text-xs font-semibold text-slate-700">Cloudflare Turnstile</p>
@@ -439,7 +432,7 @@ export default function ConsultationForm({ services }: ConsultationFormProps) {
                         <input
                           type="checkbox" checked={form.agreed}
                           onChange={(e) => setForm({ ...form, agreed: e.target.checked })}
-                          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0066FF] focus:ring-[#0066FF]"
+                          className="mt-0.5 h-4 w-4 rounded-full border-slate-300 text-[#0066FF] focus:ring-[#0066FF]"
                         />
                         <span className="text-xs text-slate-600">
                           I agree to the{" "}

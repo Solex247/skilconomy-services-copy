@@ -40,7 +40,7 @@ export default function DashboardPage() {
               <Card>
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--brand-primary-muted)] text-[var(--brand-primary)]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full-lg bg-[var(--brand-primary-muted)] text-[var(--brand-primary)]">
                       <Layers className="h-5 w-5" />
                     </div>
                     <Badge variant="outline">Client View</Badge>
@@ -51,7 +51,7 @@ export default function DashboardPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <div className="rounded-md border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)]">
+                  <div className="rounded-full-md border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)]">
                     <span className="font-semibold text-[var(--foreground)]">Provisional Feature Modules:</span>
                     <ul className="mt-1.5 list-disc pl-4 space-y-1">
                       <li>Project milestone approvals & Gantt schedule</li>
@@ -66,7 +66,7 @@ export default function DashboardPage() {
               <Card>
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                       <GraduationCap className="h-5 w-5" />
                     </div>
                     <Badge variant="outline">Student View</Badge>
@@ -77,7 +77,7 @@ export default function DashboardPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <div className="rounded-md border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)]">
+                  <div className="rounded-full-md border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)]">
                     <span className="font-semibold text-[var(--foreground)]">Admissions & Onboarding Flow:</span>
                     <ul className="mt-1.5 list-disc pl-4 space-y-1">
                       <li>Candidate application submitted via public portal</li>
@@ -90,7 +90,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Quick Navigation Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-lg border border-[var(--border)] bg-[var(--surface)]">
+            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-full-lg border border-[var(--border)] bg-[var(--surface)]">
               <span className="text-sm text-[var(--muted-foreground)]">
                 Ready to review public offerings?
               </span>

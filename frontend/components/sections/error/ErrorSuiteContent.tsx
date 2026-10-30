@@ -42,7 +42,7 @@ export function ErrorSuiteContent({
         >
           <Container className="flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-slate-700">
-              <span className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-600 text-white text-[10px] font-black">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full-md bg-blue-600 text-white text-[10px] font-black">
                 QA
               </span>
               <span>Error &amp; Access Recovery Preview Suite:</span>
@@ -53,8 +53,8 @@ export function ErrorSuiteContent({
                 type="button"
                 onClick={() => setScenario("404")}
                 className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "404"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
               >
                 1. 404 Page Not Found
@@ -63,8 +63,8 @@ export function ErrorSuiteContent({
                 type="button"
                 onClick={() => setScenario("500")}
                 className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "500"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
               >
                 2. 500 Server Error
@@ -73,8 +73,8 @@ export function ErrorSuiteContent({
                 type="button"
                 onClick={() => setScenario("offline")}
                 className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "offline"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
               >
                 3. Offline Connection
@@ -83,8 +83,8 @@ export function ErrorSuiteContent({
                 type="button"
                 onClick={() => setScenario("auth_gate")}
                 className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "auth_gate"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
               >
                 4. Protected Page (Auth Gate)
@@ -93,8 +93,8 @@ export function ErrorSuiteContent({
                 type="button"
                 onClick={() => setScenario("expired")}
                 className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "expired"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
               >
                 5. Link Expired

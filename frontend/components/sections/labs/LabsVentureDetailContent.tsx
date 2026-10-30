@@ -42,7 +42,7 @@ export default function LabsVentureDetailContent({
       >
         <Container className="flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-blue-900">
-            <span className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-600 text-white text-[10px] font-black">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full-md bg-blue-600 text-white text-[10px] font-black">
               QA
             </span>
             <span>QA Scenario Switcher: Labs Venture Protocol Specification</span>
@@ -53,8 +53,8 @@ export default function LabsVentureDetailContent({
               type="button"
               onClick={() => setScenario("public")}
               className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "public"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
+                ? "bg-blue-600 text-white shadow-sm"
+                : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
                 }`}
             >
               1. Public Venture with Live Link (Default)
@@ -63,8 +63,8 @@ export default function LabsVentureDetailContent({
               type="button"
               onClick={() => setScenario("coming_soon")}
               className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "coming_soon"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
+                ? "bg-blue-600 text-white shadow-sm"
+                : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
                 }`}
             >
               2. Coming Soon Venture (Locked Details)
@@ -73,8 +73,8 @@ export default function LabsVentureDetailContent({
               type="button"
               onClick={() => setScenario("skeleton")}
               className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "skeleton"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
+                ? "bg-blue-600 text-white shadow-sm"
+                : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
                 }`}
             >
               3. Skeleton Loading State
@@ -83,8 +83,8 @@ export default function LabsVentureDetailContent({
               type="button"
               onClick={() => setScenario("error")}
               className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "error"
-                  ? "bg-rose-600 text-white shadow-sm"
-                  : "bg-white text-slate-700 hover:bg-rose-50 border border-slate-200"
+                ? "bg-rose-600 text-white shadow-sm"
+                : "bg-white text-slate-700 hover:bg-rose-50 border border-slate-200"
                 }`}
             >
               4. Error State
@@ -120,12 +120,12 @@ export default function LabsVentureDetailContent({
             SCENARIO 3: SKELETON LOADING STATE
            ──────────────────────────────────────────────────────────── */
         <Container className="max-w-6xl pt-10 sm:pt-14 space-y-8 animate-pulse">
-          <div className="h-4 w-28 bg-slate-200 rounded" />
+          <div className="h-4 w-28 bg-slate-200 rounded-full" />
           <div className="flex items-center gap-4">
-            <div className="h-10 w-48 bg-slate-200 rounded-lg" />
+            <div className="h-10 w-48 bg-slate-200 rounded-full-lg" />
             <div className="h-6 w-20 bg-slate-200 rounded-full" />
           </div>
-          <div className="h-5 w-64 bg-slate-200 rounded" />
+          <div className="h-5 w-64 bg-slate-200 rounded-full" />
           <div className="h-72 w-full rounded-3xl bg-slate-200" />
           <div className="h-48 w-full rounded-3xl bg-slate-200" />
         </Container>
@@ -185,10 +185,10 @@ export default function LabsVentureDetailContent({
                 <span>SKILRUN_CORE_ENGINE // ARCHITECTURE V0.9</span>
               </div>
               <div className="flex items-center gap-2 font-mono text-[10px] font-semibold">
-                <span className="rounded border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
+                <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
                   STATUS : COMPILED
                 </span>
-                <span className="rounded border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
+                <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
                   SANDBOX: LABS_ISOLATED
                 </span>
               </div>

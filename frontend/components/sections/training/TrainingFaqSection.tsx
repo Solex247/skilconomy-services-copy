@@ -96,9 +96,8 @@ export default function TrainingFaqSection() {
                     {item.question}
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[#0066FF]" : ""
-                    }`}
+                    className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${isOpen ? "rotate-180 text-[#0066FF]" : ""
+                      }`}
                   />
                 </button>
 

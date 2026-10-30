@@ -111,8 +111,8 @@ function StateSimulatorBar({
               key={s.key}
               onClick={() => onSelect(s.key)}
               className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold transition-all ${active === s.key
-                  ? "bg-[#0066FF] text-white shadow-sm"
-                  : "text-slate-400 hover:text-white hover:bg-slate-800"
+                ? "bg-[#0066FF] text-white shadow-sm"
+                : "text-slate-400 hover:text-white hover:bg-slate-800"
                 }`}
             >
               {s.label}
@@ -198,7 +198,7 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
                   [PENDING: approved intro text]
                 </p>
               </div>
-              <div className="shrink-0 flex items-center gap-2 text-xs text-slate-500 bg-white border border-slate-200 rounded-lg px-3 py-2">
+              <div className="shrink-0 flex items-center gap-2 text-xs text-slate-500 bg-white border border-slate-200 rounded-full-lg px-3 py-2">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                 <span>Official Standard Rates</span>
               </div>
@@ -214,8 +214,8 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
                     if (simState !== "default" && simState !== "campaign") setSimState("default");
                   }}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${activeCategory === cat.key
-                      ? "bg-[#0066FF] text-white shadow-xs"
-                      : "bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-[#0066FF]"
+                    ? "bg-[#0066FF] text-white shadow-xs"
+                    : "bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-[#0066FF]"
                     }`}
                 >
                   {cat.label}

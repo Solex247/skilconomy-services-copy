@@ -305,7 +305,7 @@ export default function HowServicesWork() {
 
               {/* Outlined White/Blue Button */}
               <Link
-                href="/services#consultation"
+                href="services/consultation"
                 className="inline-flex items-center gap-2 rounded-full border border-blue-300/80 bg-white/80 hover:bg-white text-[#0066FF] px-6 py-3.5 text-sm font-semibold shadow-xs transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Calendar className="h-4 w-4 text-[#0066FF]" />
