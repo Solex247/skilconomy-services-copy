@@ -6,4 +6,3 @@ export * from "./PasswordRequirements";
 export * from "./AuthButton";
 export * from "./AlertBanner";
 export * from "./AccessDenied";
-export * from "./DevStateSwitcher";

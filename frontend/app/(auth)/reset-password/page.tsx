@@ -12,7 +12,6 @@ import { PasswordInput } from "@/components/auth/PasswordInput";
 import { PasswordRequirements } from "@/components/auth/PasswordRequirements";
 import { AuthButton } from "@/components/auth/AuthButton";
 import { AlertBanner, type AlertVariant } from "@/components/auth/AlertBanner";
-import { DevStateSwitcher } from "@/components/auth/DevStateSwitcher";
 import { newPasswordSchema, type NewPasswordFormData } from "@/lib/auth/validation";
 import { AUTH_MESSAGES, getMessageForStatus } from "@/lib/auth/messages";
 import { resetAccountPassword } from "@/lib/auth/service";
@@ -35,8 +34,6 @@ function ResetPasswordForm() {
     isNetworkOrServer?: boolean;
     isRateLimited?: boolean;
   } | null>(null);
-
-  const [devState, setDevState] = React.useState("default");
 
   // Security Rule: Read uid & token from address bar, then immediately remove them with history.replaceState
   React.useEffect(() => {
@@ -146,40 +143,6 @@ function ResetPasswordForm() {
       setFocus("password");
     }
   };
-
-  // Dev state switcher handling
-  React.useEffect(() => {
-    if (process.env.NEXT_PUBLIC_UI_STATES !== "1") return;
-
-    if (devState === "link-invalid") {
-      setLinkInvalid(true);
-      setApiError(null);
-    } else if (devState === "500") {
-      setLinkInvalid(false);
-      setApiError({
-        message: AUTH_MESSAGES.errors.serverOrNetwork,
-        variant: "error",
-        isNetworkOrServer: true,
-      });
-    } else if (devState === "429") {
-      setLinkInvalid(false);
-      setApiError({
-        message: AUTH_MESSAGES.errors.rateLimited,
-        variant: "warning",
-        isRateLimited: true,
-      });
-    } else if (devState === "default") {
-      setLinkInvalid(false);
-      setApiError(null);
-    }
-  }, [devState]);
-
-  const devStates = [
-    { id: "default", label: "Default" },
-    { id: "link-invalid", label: "08 Link Invalid" },
-    { id: "429", label: "429 Throttled" },
-    { id: "500", label: "500 Network Retry" },
-  ];
 
   return (
     <AuthCard>
@@ -303,13 +266,6 @@ function ResetPasswordForm() {
           </div>
         </>
       )}
-
-      {/* Dev-only state switcher */}
-      <DevStateSwitcher
-        states={devStates}
-        activeState={devState}
-        onSelectState={setDevState}
-      />
     </AuthCard>
   );
 }
