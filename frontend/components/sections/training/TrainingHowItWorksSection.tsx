@@ -188,7 +188,7 @@ export default function TrainingHowItWorksSection({
           className="mt-8 rounded-2xl bg-blue-50/70 border border-blue-200/70 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3 text-left">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full-lg bg-blue-100 text-[#0066FF]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-[#0066FF]">
               <Info className="h-4 w-4" />
             </span>
             <p className="text-xs sm:text-sm font-medium text-slate-700">

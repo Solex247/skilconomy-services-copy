@@ -161,7 +161,7 @@ export default function SkilemanHeroSection() {
               practical industry readiness, and decentralized digital enterprise.
             </p>
 
-            <p className="inline-block rounded-full-lg border border-white/20 bg-white/10 px-3 py-1.5 font-mono text-xs text-cyan-100 backdrop-blur-md">
+            <p className="inline-block rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 font-mono text-xs text-cyan-100 backdrop-blur-md">
               {SKILEMAN_CONFIG.supportingCopy}
             </p>
           </motion.div>

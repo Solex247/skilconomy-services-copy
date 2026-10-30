@@ -116,7 +116,7 @@ export default function ServicesHeroSection() {
                 <h3 className="text-lg font-bold text-slate-900 tracking-tight">
                   Enterprise Software
                 </h3>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full-lg bg-blue-50 text-[#0066FF]">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-[#0066FF]">
                   <Code2 className="h-4 w-4" />
                 </span>
               </div>
@@ -156,7 +156,7 @@ export default function ServicesHeroSection() {
                 <h3 className="text-lg font-bold text-white tracking-tight">
                   Brand &amp; Digital Product
                 </h3>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full-lg bg-white/20 text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/20 text-white">
                   <Sparkles className="h-4 w-4 text-cyan-200" />
                 </span>
               </div>
@@ -196,7 +196,7 @@ export default function ServicesHeroSection() {
                 <h3 className="text-lg font-bold text-white tracking-tight">
                   Media &amp; Performance
                 </h3>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full-lg bg-white/20 text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/20 text-white">
                   <TrendingUp className="h-4 w-4 text-cyan-100" />
                 </span>
               </div>

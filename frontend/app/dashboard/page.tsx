@@ -40,7 +40,7 @@ export default function DashboardPage() {
               <Card>
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full-lg bg-[var(--brand-primary-muted)] text-[var(--brand-primary)]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--brand-primary-muted)] text-[var(--brand-primary)]">
                       <Layers className="h-5 w-5" />
                     </div>
                     <Badge variant="outline">Client View</Badge>
@@ -66,7 +66,7 @@ export default function DashboardPage() {
               <Card>
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                       <GraduationCap className="h-5 w-5" />
                     </div>
                     <Badge variant="outline">Student View</Badge>
@@ -90,7 +90,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Quick Navigation Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-full-lg border border-[var(--border)] bg-[var(--surface)]">
+            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-lg border border-[var(--border)] bg-[var(--surface)]">
               <span className="text-sm text-[var(--muted-foreground)]">
                 Ready to review public offerings?
               </span>

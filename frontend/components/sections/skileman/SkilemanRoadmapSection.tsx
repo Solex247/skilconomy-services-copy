@@ -61,7 +61,7 @@ export default function SkilemanRoadmapSection() {
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="h-8 w-8 rounded-full-lg bg-[#E8EAF6] border border-[#C5CAE9] text-[#1A237E] font-mono font-bold text-xs flex items-center justify-center">
+                  <span className="h-8 w-8 rounded-lg bg-[#E8EAF6] border border-[#C5CAE9] text-[#1A237E] font-mono font-bold text-xs flex items-center justify-center">
                     0{m.number}
                   </span>
                   <span className="text-[10px] font-mono capitalize tracking-wider text-[#F57C00] bg-[#FFF8F0] border border-[#FFE0B2] px-2 py-0.5 rounded-full">

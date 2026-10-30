@@ -149,7 +149,7 @@ export default function InsightArticleDetailContent({
                 <div className="rounded-xl border border-slate-200 bg-white p-4 text-center space-y-2 shadow-xs">
                   <div className="text-[10px] font-mono font-bold uppercase text-slate-400">DOMAIN 01</div>
                   <h4 className="text-xs font-bold text-slate-900">Ingestion Services</h4>
-                  <div className="py-2 px-3 rounded-full-lg bg-blue-50/70 border border-blue-100 text-[11px] font-mono text-blue-800">
+                  <div className="py-2 px-3 rounded-lg bg-blue-50/70 border border-blue-100 text-[11px] font-mono text-blue-800">
                     Telemetry Stream &amp; API Mesh
                   </div>
                   <p className="text-[10px] text-slate-500 leading-tight">
@@ -161,7 +161,7 @@ export default function InsightArticleDetailContent({
                 <div className="rounded-xl border-2 border-blue-600 bg-blue-50/50 p-4 text-center space-y-2 shadow-xs">
                   <div className="text-[10px] font-mono font-bold uppercase text-blue-600">DOMAIN 02 (CORE)</div>
                   <h4 className="text-xs font-bold text-blue-950">Arbitration Kernel</h4>
-                  <div className="py-2 px-3 rounded-full-lg bg-white border border-blue-200 text-[11px] font-mono text-blue-900 font-bold">
+                  <div className="py-2 px-3 rounded-lg bg-white border border-blue-200 text-[11px] font-mono text-blue-900 font-bold">
                     Deterministic State Engine
                   </div>
                   <p className="text-[10px] text-slate-600 leading-tight">
@@ -173,7 +173,7 @@ export default function InsightArticleDetailContent({
                 <div className="rounded-xl border border-slate-200 bg-white p-4 text-center space-y-2 shadow-xs">
                   <div className="text-[10px] font-mono font-bold uppercase text-slate-400">DOMAIN 03</div>
                   <h4 className="text-xs font-bold text-slate-900">Data Services</h4>
-                  <div className="py-2 px-3 rounded-full-lg bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-800">
+                  <div className="py-2 px-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-800">
                     PostgreSQL &amp; Event Sink
                   </div>
                   <p className="text-[10px] text-slate-500 leading-tight">

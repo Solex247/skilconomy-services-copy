@@ -198,7 +198,7 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
                   [PENDING: approved intro text]
                 </p>
               </div>
-              <div className="shrink-0 flex items-center gap-2 text-xs text-slate-500 bg-white border border-slate-200 rounded-full-lg px-3 py-2">
+              <div className="shrink-0 flex items-center gap-2 text-xs text-slate-500 bg-white border border-slate-200 rounded-lg px-3 py-2">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                 <span>Official Standard Rates</span>
               </div>

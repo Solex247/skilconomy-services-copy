@@ -101,7 +101,7 @@ export default function SkilemanProductAreasSection() {
                     {item.name}
                   </h3>
 
-                  <p className="text-xs font-mono text-[#303F9F] bg-[#E8EAF6] border border-[#C5CAE9] rounded-full-lg p-2.5 mt-3">
+                  <p className="text-xs font-mono text-[#303F9F] bg-[#E8EAF6] border border-[#C5CAE9] rounded-lg p-2.5 mt-3">
                     {item.description}
                   </p>
                 </div>

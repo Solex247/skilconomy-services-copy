@@ -199,7 +199,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
               className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full-lg bg-slate-100 text-slate-600">
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </span>
                 <h2 className="text-base font-bold text-slate-950">The problem it solves</h2>
@@ -213,7 +213,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
               className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full-lg bg-blue-50 text-[#0066FF]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-50 text-[#0066FF]">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </span>
                 <h2 className="text-base font-bold text-slate-950">What you get</h2>
@@ -227,7 +227,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
               className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs"
             >
               <div className="flex items-center gap-2 mb-5">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full-lg bg-emerald-50 text-emerald-600">
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </span>
                 <h2 className="text-base font-bold text-slate-950">What is included</h2>
@@ -251,7 +251,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
               className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full-lg bg-indigo-50 text-indigo-600">
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </span>
                 <h2 className="text-base font-bold text-slate-950">Who it is for</h2>

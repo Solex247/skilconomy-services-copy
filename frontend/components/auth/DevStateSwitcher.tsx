@@ -31,7 +31,7 @@ export function DevStateSwitcher({
             key={st.id}
             type="button"
             onClick={() => onSelectState(st.id)}
-            className={`px-2.5 py-1 rounded-full-lg font-medium transition-all cursor-pointer ${activeState === st.id
+            className={`px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${activeState === st.id
               ? "bg-[#0066FF] text-white shadow-xs"
               : "bg-slate-800 text-slate-300 hover:bg-slate-700"
               }`}

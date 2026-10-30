@@ -289,7 +289,7 @@ export function Footer() {
             <Link
               href="/"
               onClick={() => handleLinkClick("/")}
-              className="inline-flex items-center gap-0 rounded-full-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
+              className="inline-flex items-center gap-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
               aria-label="Skilconomy Ltd homepage"
             >
               <SkilconomyLogo

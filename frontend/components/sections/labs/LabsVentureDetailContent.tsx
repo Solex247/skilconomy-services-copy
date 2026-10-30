@@ -122,7 +122,7 @@ export default function LabsVentureDetailContent({
         <Container className="max-w-6xl pt-10 sm:pt-14 space-y-8 animate-pulse">
           <div className="h-4 w-28 bg-slate-200 rounded-full" />
           <div className="flex items-center gap-4">
-            <div className="h-10 w-48 bg-slate-200 rounded-full-lg" />
+            <div className="h-10 w-48 bg-slate-200 rounded-lg" />
             <div className="h-6 w-20 bg-slate-200 rounded-full" />
           </div>
           <div className="h-5 w-64 bg-slate-200 rounded-full" />

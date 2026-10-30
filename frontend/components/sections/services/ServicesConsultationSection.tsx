@@ -5,7 +5,6 @@ import * as React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  CalendarCheck,
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
@@ -61,7 +60,7 @@ export default function ServicesConsultationSection() {
               aria-hidden="true"
               className="h-4 w-4 text-cyan-200"
             />
-            Let's Talk
+            Let&apos;s Talk
           </div>
 
           {/* Heading */}

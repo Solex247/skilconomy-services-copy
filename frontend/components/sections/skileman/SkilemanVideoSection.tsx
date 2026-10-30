@@ -69,7 +69,7 @@ export default function SkilemanVideoSection() {
 
           {/* Caption with [PENDING: approved video caption] */}
           <div className="mt-6 max-w-xl mx-auto space-y-2">
-            <p className="text-xs font-mono text-[#303F9F] bg-[#E8EAF6] border border-[#C5CAE9] rounded-full-lg p-2.5 inline-block">
+            <p className="text-xs font-mono text-[#303F9F] bg-[#E8EAF6] border border-[#C5CAE9] rounded-lg p-2.5 inline-block">
               [PENDING: approved video caption]
             </p>
             <p className="text-[11px] text-[#757575]">

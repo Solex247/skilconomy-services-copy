@@ -42,7 +42,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
           disabled={disabled}
           aria-label={showPassword ? "Hide password" : "Show password"}
           aria-pressed={showPassword}
-          className="absolute right-1 top-1/2 -translate-y-1/2 h-10 w-10 flex items-center justify-center rounded-full-lg text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0066FF] disabled:opacity-40 disabled:pointer-events-none select-none cursor-pointer"
+          className="absolute right-1 top-1/2 -translate-y-1/2 h-10 w-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0066FF] disabled:opacity-40 disabled:pointer-events-none select-none cursor-pointer"
         >
           {showPassword ? (
             <EyeOff className="h-4 w-4" aria-hidden="true" />

@@ -303,7 +303,7 @@ export default function ProgrammeDetailContent({ programme, relatedProgrammes }:
                   <div key={step.num} className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-slate-50/60 p-5">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full-lg bg-[#0066FF] text-white text-xs font-bold">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0066FF] text-white text-xs font-bold">
                           {step.num}
                         </span>
                         <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400">
