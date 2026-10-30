@@ -10,7 +10,6 @@ import { FormField } from "@/components/auth/FormField";
 import { TextInput } from "@/components/auth/TextInput";
 import { AuthButton } from "@/components/auth/AuthButton";
 import { AlertBanner, type AlertVariant } from "@/components/auth/AlertBanner";
-import { DevStateSwitcher } from "@/components/auth/DevStateSwitcher";
 import { forgotSchema, type ForgotFormData } from "@/lib/auth/validation";
 import { AUTH_MESSAGES, getMessageForStatus } from "@/lib/auth/messages";
 import { requestPasswordReset } from "@/lib/auth/service";
@@ -24,8 +23,6 @@ export default function ForgotPasswordPage() {
     isRateLimited?: boolean;
     isNetworkOrServer?: boolean;
   } | null>(null);
-
-  const [devState, setDevState] = React.useState("default");
 
   const {
     register,
@@ -83,40 +80,6 @@ export default function ForgotPasswordPage() {
       setFocus("email");
     }
   };
-
-  // Dev state simulation for testing UI specs
-  React.useEffect(() => {
-    if (process.env.NEXT_PUBLIC_UI_STATES !== "1") return;
-
-    if (devState === "success") {
-      setIsSuccess(true);
-      setApiError(null);
-    } else if (devState === "429") {
-      setIsSuccess(false);
-      setApiError({
-        message: AUTH_MESSAGES.errors.rateLimited,
-        variant: "warning",
-        isRateLimited: true,
-      });
-    } else if (devState === "500") {
-      setIsSuccess(false);
-      setApiError({
-        message: AUTH_MESSAGES.errors.serverOrNetwork,
-        variant: "error",
-        isNetworkOrServer: true,
-      });
-    } else if (devState === "default") {
-      setIsSuccess(false);
-      setApiError(null);
-    }
-  }, [devState]);
-
-  const devStates = [
-    { id: "default", label: "Default" },
-    { id: "success", label: "Success Sent" },
-    { id: "429", label: "429 Throttled" },
-    { id: "500", label: "500 Network Retry" },
-  ];
 
   return (
     <AuthCard>
@@ -210,13 +173,6 @@ export default function ForgotPasswordPage() {
           </div>
         </>
       )}
-
-      {/* Dev-only state switcher */}
-      <DevStateSwitcher
-        states={devStates}
-        activeState={devState}
-        onSelectState={setDevState}
-      />
     </AuthCard>
   );
 }
