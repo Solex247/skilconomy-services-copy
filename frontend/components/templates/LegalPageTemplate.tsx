@@ -169,7 +169,7 @@ export function LegalPageTemplate({
                       <a
                         href={`#${sec.id}`}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`block rounded-full-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${activeSection === sec.id
+                        className={`block rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${activeSection === sec.id
                           ? "bg-blue-50 font-bold text-blue-700"
                           : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                           }`}

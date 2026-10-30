@@ -19,7 +19,7 @@ export default function ServicesConsultationSection() {
   return (
     <section
       id="consultation"
-      className="relative isolate w-full overflow-hidden bg-gradient-to-br from-[#073B9A] via-[#0755D8] to-[#312E81] py-20 text-white sm:py-24 lg:py-28"
+      className="relative isolate w-full overflow-hidden bg-linear-to-br from-[#073B9A] via-[#0755D8] to-[#312E81] py-20 text-white sm:py-24 lg:py-28"
     >
       {/* Ambient gradient lighting */}
       <div

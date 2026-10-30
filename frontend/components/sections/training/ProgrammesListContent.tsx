@@ -280,7 +280,7 @@ export default function ProgrammesListContent({
             </p>
           </div>
 
-          <div className="flex flex-col justify-between gap-6 rounded-3xl border border-blue-100 bg-gradient-to-r from-blue-50/80 via-indigo-50/50 to-white p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-6 rounded-3xl border border-blue-100 bg-linear-to-r from-blue-50/80 via-indigo-50/50 to-white p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <span className="inline-block rounded-2xl bg-blue-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0066FF]">
@@ -379,7 +379,7 @@ export default function ProgrammesListContent({
                     className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg"
                   >
                     {/* Programme Banner */}
-                    <div className="relative flex h-24 w-full items-center justify-between overflow-hidden bg-gradient-to-r from-slate-950 via-slate-900 to-[#0B1536] p-4">
+                    <div className="relative flex h-24 w-full items-center justify-between overflow-hidden bg-linear-to-r from-slate-950 via-slate-900 to-[#0B1536] p-4">
                       <div className="pointer-events-none absolute inset-0">
                         <TrackIllustration visual={p.bannerVisual} />
                       </div>
@@ -690,7 +690,7 @@ export default function ProgrammesListContent({
             initial={reducedMotion ? false : "hidden"}
             whileInView="visible"
             viewport={defaultViewport}
-            className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-blue-100 bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-white p-7 sm:p-10 md:flex-row md:items-center"
+            className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-blue-100 bg-linear-to-r from-blue-50/90 via-indigo-50/50 to-white p-7 sm:p-10 md:flex-row md:items-center"
           >
             <div className="max-w-2xl">
               <span className="mb-2 block text-[10px] font-extrabold uppercase tracking-widest text-[#0066FF]">
