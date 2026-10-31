@@ -22,45 +22,6 @@ interface ConsultationFormProps {
   services: ServiceDetail[];
 }
 
-/* ── State simulator ────────────────────────── */
-const STATES = [
-  { key: "default", label: "Default Form" },
-  { key: "field_errors", label: "Field Errors" },
-  { key: "submitting", label: "Submitting" },
-  { key: "antibot_failure", label: "Anti-bot Failure" },
-  { key: "too_many_attempts", label: "Too Many Attempts" },
-  { key: "server_error_banner", label: "Server Error Banner" },
-  { key: "service_unavailable", label: "Service Unavailable" },
-  { key: "success_receipt", label: "Success Receipt" },
-] as const;
-type SimState = (typeof STATES)[number]["key"];
-
-function StateSimulatorBar({ active, onSelect }: { active: SimState; onSelect: (s: SimState) => void }) {
-  return (
-    <div className="w-full bg-slate-950/90 backdrop-blur-sm border-b border-slate-800 sticky top-0 z-30 py-2 px-4">
-      <div className="flex items-center gap-3 max-w-7xl mx-auto overflow-x-auto">
-        <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-slate-500 pr-2 border-r border-slate-700">
-          State Simulator
-        </span>
-        <div className="flex items-center gap-1.5 flex-nowrap">
-          {STATES.map((s) => (
-            <button
-              key={s.key}
-              onClick={() => onSelect(s.key)}
-              className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold transition-all ${active === s.key
-                ? "bg-[#0066FF] text-white shadow-sm"
-                : "text-slate-400 hover:text-white hover:bg-slate-800"
-                }`}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ── What happens next sidebar ───────────────── */
 const NEXT_STEPS = [
   {
@@ -117,7 +78,6 @@ function SuccessReceipt({ name }: { name: string }) {
 }
 
 export default function ConsultationForm({ services }: ConsultationFormProps) {
-  const [simState, setSimState] = React.useState<SimState>("default");
   const [form, setForm] = React.useState({
     serviceInterest: "",
     fullName: "",
@@ -135,32 +95,6 @@ export default function ConsultationForm({ services }: ConsultationFormProps) {
   const [submitted, setSubmitted] = React.useState(false);
   const [serverError, setServerError] = React.useState<string | null>(null);
 
-  /* Apply sim state effects */
-  React.useEffect(() => {
-    setErrors({});
-    setSubmitting(false);
-    setSubmitted(false);
-    setServerError(null);
-
-    if (simState === "field_errors") {
-      setErrors({
-        fullName: "Full name is required.",
-        email: "Please enter a valid email address.",
-        phone: "Phone number is required.",
-        needs: "Please describe what you need advice on.",
-      });
-    } else if (simState === "submitting") {
-      setSubmitting(true);
-    } else if (simState === "server_error_banner") {
-      setServerError("Something went wrong. Please try again or contact support.");
-    } else if (simState === "too_many_attempts") {
-      setServerError("Too many requests. Please wait a few minutes before trying again.");
-    } else if (simState === "antibot_failure") {
-      setErrors({ captcha: "Security check failed. Please complete the verification." });
-    } else if (simState === "success_receipt") {
-      setSubmitted(true);
-    }
-  }, [simState]);
 
   function validate() {
     const e: Record<string, string> = {};
@@ -198,11 +132,10 @@ export default function ConsultationForm({ services }: ConsultationFormProps) {
     }
   }
 
-  const isUnavailable = simState === "service_unavailable";
+  const isUnavailable = false;
 
   return (
     <div className="flex-1 flex flex-col">
-      <StateSimulatorBar active={simState} onSelect={setSimState} />
 
       <div className="bg-[#f9fafb] flex-1">
         <Container className="max-w-7xl py-10 sm:py-14">

@@ -12,9 +12,12 @@ export async function loginUser(credentials: LoginFormData): Promise<LoginRespon
   try {
     const response = await apiClient.post<LoginResponse>("/auth/login/", credentials);
     const token = response.token || response.accessToken;
-    if (token) {
-      setStoredToken(token);
+    const validRoles = ["student", "admin", "finance", "training_manager", "staff"];
+    if (!token || !response.user || !validRoles.includes(response.user.role)) {
+      throw new ApiClientError("We could not verify your account access.", 403);
     }
+
+    setStoredToken(token);
     return response;
   } catch (error) {
     if (error instanceof ApiClientError) {
@@ -30,14 +33,10 @@ export async function loginUser(credentials: LoginFormData): Promise<LoginRespon
  */
 export async function requestPasswordReset(payload: ForgotFormData): Promise<{ success: boolean }> {
   try {
-    await apiClient.post("/auth/forgot-password/", payload);
+    await apiClient.post("/auth/password-reset/", payload);
     return { success: true };
   } catch (error) {
     if (error instanceof ApiClientError) {
-      // 404 from backend is treated as successful dispatch for non-disclosure
-      if (error.status === 404) {
-        return { success: true };
-      }
       throw error;
     }
     throw ApiClientError.networkError(error instanceof Error ? error : new Error(String(error)));
@@ -72,7 +71,7 @@ export async function resetAccountPassword(payload: {
   password: string;
 }): Promise<{ success: boolean }> {
   try {
-    await apiClient.post("/auth/reset-password/", payload);
+    await apiClient.post("/auth/password-reset/confirm/", payload);
     return { success: true };
   } catch (error) {
     if (error instanceof ApiClientError) {

@@ -187,7 +187,7 @@ export function Navbar() {
         {/* Desktop Right Actions */}
         <div className="hidden md:flex items-center gap-4 shrink-0">
           <Link
-            href="/dashboard"
+            href="/login"
             className={cn(
               "text-[14px] font-medium transition-all duration-200 px-1 py-1",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-full-sm",
@@ -271,7 +271,7 @@ export function Navbar() {
 
             <div className={cn("pt-3 border-t space-y-3 px-2", mobileDivider)}>
               <Link
-                href="/dashboard"
+                href="/login"
                 className={cn(
                   "block w-full py-2.5 text-center text-sm font-semibold transition-opacity hover:opacity-80",
                   mobileLoginClass

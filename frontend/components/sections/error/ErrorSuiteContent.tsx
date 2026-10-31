@@ -20,92 +20,18 @@ export type ErrorScenario = "404" | "500" | "offline" | "auth_gate" | "expired";
 interface ErrorSuiteContentProps {
   initialScenario?: ErrorScenario;
   onResetError?: () => void;
-  showToolbar?: boolean;
 }
 
 export function ErrorSuiteContent({
   initialScenario = "404",
   onResetError,
-  showToolbar = true,
 }: ErrorSuiteContentProps) {
-  const [scenario, setScenario] = React.useState<ErrorScenario>(initialScenario);
+  const [scenario] = React.useState<ErrorScenario>(initialScenario);
 
   return (
     <div className="min-h-[82vh] flex flex-col justify-between bg-linear-to-b from-white via-blue-50/20 to-slate-50/60 pb-20">
       {/* ────────────────────────────────────────────────────────────
-          1. QA ERROR & ACCESS RECOVERY PREVIEW SUITE TOOLBAR
-         ──────────────────────────────────────────────────────────── */}
-      {showToolbar && (
-        <section
-          aria-label="QA Error Suite Switcher"
-          className="w-full border-b border-slate-200/90 bg-white/95 px-4 py-2.5 backdrop-blur-md sticky top-0 z-30 shadow-xs"
-        >
-          <Container className="flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-slate-700">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full-md bg-blue-600 text-white text-[10px] font-black">
-                QA
-              </span>
-              <span>Error &amp; Access Recovery Preview Suite:</span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setScenario("404")}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "404"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-              >
-                1. 404 Page Not Found
-              </button>
-              <button
-                type="button"
-                onClick={() => setScenario("500")}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "500"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-              >
-                2. 500 Server Error
-              </button>
-              <button
-                type="button"
-                onClick={() => setScenario("offline")}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "offline"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-              >
-                3. Offline Connection
-              </button>
-              <button
-                type="button"
-                onClick={() => setScenario("auth_gate")}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "auth_gate"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-              >
-                4. Protected Page (Auth Gate)
-              </button>
-              <button
-                type="button"
-                onClick={() => setScenario("expired")}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "expired"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-              >
-                5. Link Expired
-              </button>
-            </div>
-          </Container>
-        </section>
-      )}
-
-      {/* ────────────────────────────────────────────────────────────
-          2. SCENARIO CONTENT
+          1. SCENARIO CONTENT
          ──────────────────────────────────────────────────────────── */}
       <div className="flex flex-1 items-center justify-center py-16 sm:py-24">
         <Container size="sm" className="max-w-2xl text-center">

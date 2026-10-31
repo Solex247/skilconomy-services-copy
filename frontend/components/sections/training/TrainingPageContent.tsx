@@ -37,9 +37,7 @@ export default function TrainingPageContent() {
       />
 
       {/* 4. HOW IT WORKS WITH PROCESS DIAGRAM & 3 STEP CARDS */}
-      <TrainingHowItWorksSection
-        onOpenConsultation={() => handleOpenApplyModal("General Consultation")}
-      />
+      <TrainingHowItWorksSection />
 
       {/* 5. COHORT SCHEDULE & SPECIFICATIONS ("January 2027 cohort") */}
       <TrainingCohortSection />
@@ -48,7 +46,7 @@ export default function TrainingPageContent() {
       <TrainingFaqSection />
 
       {/* 7. BOTTOM CALL TO ACTION BANNER ("Your next chapter starts with what you build.") */}
-      <TrainingCtaSection onOpenApplyModal={() => handleOpenApplyModal()} />
+      <TrainingCtaSection />
 
       {/* INTERACTIVE APPLICATION & CONSULTATION MODAL */}
       <TrainingApplyModal

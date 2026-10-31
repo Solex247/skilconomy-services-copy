@@ -47,6 +47,14 @@ export default function ForgotPasswordPage() {
       setIsSuccess(true);
     } catch (err) {
       if (err instanceof ApiClientError) {
+        if (err.status === 404) {
+          setApiError({
+            message: AUTH_MESSAGES.errors.serverOrNetwork,
+            variant: "error",
+          });
+          return;
+        }
+
         if (err.status === 429) {
           setApiError({
             message: AUTH_MESSAGES.errors.rateLimited,

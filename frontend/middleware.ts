@@ -6,6 +6,12 @@ export function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
   const host = request.headers.get("host");
 
+  if (["/signup", "/register", "/create-account"].includes(pathname.replace(/\/+$/, ""))) {
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = "/login";
+    return NextResponse.redirect(loginUrl);
+  }
+
   // Determine active experience scope (corporate, services, training)
   const scopeParam = searchParams.get("scope");
   const scope = resolveHostScope(host, scopeParam);

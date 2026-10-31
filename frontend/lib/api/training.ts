@@ -1,4 +1,5 @@
 import { apiClient } from "./client";
+import { ENDPOINTS } from "./endpoints";
 import type {
   CohortState,
   CohortStateConfig,
@@ -681,4 +682,20 @@ export async function submitWaitlistRequest(
     throw new Error(data.message || "Failed to submit waitlist application.");
   }
   return data;
+}
+
+export interface TrainingApplicationSubmission {
+  programme: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  experienceLevel: string;
+  note: string;
+  cohort: string;
+}
+
+export async function submitTrainingApplication(
+  payload: TrainingApplicationSubmission
+): Promise<void> {
+  await apiClient.post(ENDPOINTS.TRAINING.APPLICATION, payload);
 }

@@ -86,6 +86,7 @@ const SERVICES_LINKS: FooterLinkItem[] = [
 const TRAINING_LINKS: FooterLinkItem[] = [
   { label: "Training overview", href: "/training" },
   { label: "Programmes", href: "/training/programmes" },
+  { label: "Student Login", href: "/login" },
 ];
 
 const LABS_LINKS: FooterLinkItem[] = [

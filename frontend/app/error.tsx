@@ -15,5 +15,5 @@ export default function GlobalError({
     console.error("Runtime exception captured:", error);
   }, [error]);
 
-  return <ErrorSuiteContent initialScenario="500" onResetError={reset} showToolbar={true} />;
+  return <ErrorSuiteContent initialScenario="500" onResetError={reset} />;
 }

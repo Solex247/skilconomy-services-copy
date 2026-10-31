@@ -46,7 +46,6 @@ export const SCOPE_CONFIGS: Record<DomainScope, ScopeConfig> = {
       { label: "Overview", href: "/" },
       { label: "Services", href: "/services" },
       { label: "Training", href: "/training" },
-      { label: "Client Portal", href: "/dashboard" },
     ],
   },
   services: {
@@ -56,13 +55,12 @@ export const SCOPE_CONFIGS: Record<DomainScope, ScopeConfig> = {
     productionDomain: "services.skilconomy.com",
     stagingDomain: "services.staging.skilconomy.com",
     basePath: "/services",
-    description: "B2B client portal, quotations, digital project delivery, and services marketplace",
+    description: "Enterprise engineering capabilities, service enquiries, and quotations",
     navItems: [
       { label: "Services Hub", href: "/services" },
       { label: "Portfolio", href: "/services/portfolio" },
       { label: "Software Engineering", href: "/services/software-engineering" },
       { label: "Cloud & DevOps", href: "/services/cloud-solutions" },
-      { label: "Client Portal", href: "/dashboard" },
     ],
   },
   training: {
@@ -77,7 +75,7 @@ export const SCOPE_CONFIGS: Record<DomainScope, ScopeConfig> = {
       { label: "Academy Overview", href: "/training" },
       { label: "All Programmes", href: "/training/programmes" },
       { label: "Full-Stack Cohort", href: "/training/programmes/full-stack-engineering" },
-      { label: "Student Portal", href: "/dashboard" },
+      { label: "Student Login", href: "/login" },
     ],
   },
 };

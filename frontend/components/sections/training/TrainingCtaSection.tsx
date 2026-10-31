@@ -12,13 +12,7 @@ import {
 } from "@/lib/motion";
 import Link from "next/link";
 
-interface TrainingCtaSectionProps {
-  onOpenApplyModal?: () => void;
-}
-
-export default function TrainingCtaSection({
-  onOpenApplyModal,
-}: TrainingCtaSectionProps) {
+export default function TrainingCtaSection() {
   return (
     <section className="relative isolate w-full overflow-hidden bg-linear-to-br from-[#007BFF] via-[#0755D8] to-[#101A8C] py-20 text-center text-white sm:py-28 lg:py-32">
       {/* Background atmosphere */}
