@@ -3,6 +3,7 @@
 import * as React from "react";
 import { X, CheckCircle, Sparkles, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { submitTrainingApplication } from "@/lib/api/training";
 
 interface TrainingApplyModalProps {
   isOpen: boolean;
@@ -34,6 +35,7 @@ export default function TrainingApplyModal({
   const [note, setNote] = React.useState("");
   const [isSubmitted, setIsSubmitted] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
+  const [submissionError, setSubmissionError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     if (initialTrack) {
@@ -54,15 +56,29 @@ export default function TrainingApplyModal({
     };
   }, [isOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
+    setSubmissionError(null);
 
-    // Simulate submission
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      await submitTrainingApplication({
+        programme: selectedTrack,
+        fullName,
+        email,
+        phone,
+        experienceLevel,
+        note,
+        cohort: "January 2027",
+      });
       setIsSubmitted(true);
-    }, 600);
+    } catch {
+      setSubmissionError(
+        "We could not submit your application. Please try again."
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -105,8 +121,7 @@ export default function TrainingApplyModal({
                   Application Submitted!
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 max-w-sm">
-                  Thank you for applying to the <strong>January 2027 Cohort</strong> for{" "}
-                  <strong>{selectedTrack}</strong>. Our admissions team will review your details and reach out within 24 hours.
+                  We have emailed you a link to track your application.
                 </p>
                 <button
                   type="button"
@@ -132,6 +147,12 @@ export default function TrainingApplyModal({
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {submissionError && (
+                    <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
+                      {submissionError}
+                    </p>
+                  )}
+
                   {/* Track selection */}
                   <div>
                     <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">

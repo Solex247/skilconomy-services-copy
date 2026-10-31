@@ -19,7 +19,7 @@ export default function PortfolioPageContent() {
   const [activeCategory, setActiveCategory] = React.useState<string>("all");
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
   const [isError, setIsError] = React.useState<boolean>(false);
-  const [forceLaunchEmpty, setForceLaunchEmpty] = React.useState<boolean>(PORTFOLIO_CONFIG.forceEmptyState);
+  const [forceLaunchEmpty] = React.useState<boolean>(PORTFOLIO_CONFIG.forceEmptyState);
 
   // All available studies according to sample config
   const allAvailableStudies: CaseStudyItem[] = React.useMemo(() => {
@@ -117,43 +117,6 @@ export default function PortfolioPageContent() {
             isLaunchDayEmpty={forceLaunchEmpty}
           />
 
-          {/* Dev Review Toggles for QA verification */}
-          <div className="mt-16 pt-8 border-t border-slate-200/60 flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono text-slate-500">
-            <span className="font-semibold text-slate-600">QA Review States:</span>
-            <button
-              type="button"
-              onClick={() => setForceLaunchEmpty((prev) => !prev)}
-              className={`px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${forceLaunchEmpty
-                ? "bg-amber-500 text-white border-amber-600 font-bold"
-                : "bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200"
-                }`}
-              title="Toggle Launch-Day Empty State"
-            >
-              Empty: {forceLaunchEmpty ? "ON" : "OFF"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsLoading((prev) => !prev)}
-              className={`px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${isLoading
-                ? "bg-[#007AFF] text-white border-blue-600 font-bold"
-                : "bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200"
-                }`}
-              title="Toggle Loading Skeleton"
-            >
-              Loading Skeleton
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsError((prev) => !prev)}
-              className={`px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${isError
-                ? "bg-red-600 text-white border-red-700 font-bold"
-                : "bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200"
-                }`}
-              title="Toggle Error State"
-            >
-              Error State
-            </button>
-          </div>
         </Container>
       </section>
 

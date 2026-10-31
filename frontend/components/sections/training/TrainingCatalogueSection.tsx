@@ -10,10 +10,6 @@ import {
   ArrowRight,
   Clock,
   Sparkles,
-  BriefcaseBusiness,
-  ShieldCheck,
-  BarChart3,
-  Smartphone,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";

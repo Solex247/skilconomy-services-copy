@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles, BookOpen, Layers, CheckCircle2, ArrowDown } from "lucide-react";
+import { ArrowRight, BookOpen, Layers, CheckCircle2, ArrowDown } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import HeroWaveBackground from "@/components/layout/HeroWaveBackground";

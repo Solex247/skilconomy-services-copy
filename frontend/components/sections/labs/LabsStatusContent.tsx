@@ -104,53 +104,6 @@ export default function LabsStatusContent({ content }: LabsStatusContentProps) {
 
   return (
     <div className="flex-1 flex flex-col bg-[#fafafa]">
-      {/* ── State Simulator Bar ── */}
-      <div className="w-full bg-slate-950/95 backdrop-blur-sm border-b border-slate-800 sticky top-0 z-30 py-2.5 px-4 text-white">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="font-extrabold text-[11px] uppercase tracking-wider text-blue-400">
-              Labs Status Monitor
-            </span>
-            <span className="text-slate-500">|</span>
-            <span className="text-slate-400">Total Tracked Initiatives: {allProjects.length}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <button
-              onClick={() => {
-                setViewMode("cards");
-                if (selectedStatus === "none") setSelectedStatus("All");
-              }}
-              className={`px-3 py-1 rounded-full font-semibold transition-all ${viewMode === "cards"
-                ? "bg-[#0066FF] text-white"
-                : "text-slate-400 hover:text-white hover:bg-slate-800"
-                }`}
-            >
-              Card View
-            </button>
-            <button
-              onClick={() => {
-                setViewMode("matrix");
-                if (selectedStatus === "none") setSelectedStatus("All");
-              }}
-              className={`px-3 py-1 rounded-full font-semibold transition-all ${viewMode === "matrix"
-                ? "bg-[#0066FF] text-white"
-                : "text-slate-400 hover:text-white hover:bg-slate-800"
-                }`}
-            >
-              Status Matrix
-            </button>
-            <button
-              onClick={() => setViewMode("empty")}
-              className={`px-3 py-1 rounded-full font-semibold transition-all ${viewMode === "empty"
-                ? "bg-amber-600 text-white"
-                : "text-slate-400 hover:text-white hover:bg-slate-800"
-                }`}
-            >
-              Simulate Empty State
-            </button>
-          </div>
-        </div>
-      </div>
 
       {/* ── Page Header ── */}
       <section className="bg-white border-b border-slate-200/80 py-12 sm:py-16">

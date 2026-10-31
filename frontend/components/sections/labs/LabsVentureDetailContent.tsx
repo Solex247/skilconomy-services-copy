@@ -34,66 +34,6 @@ export default function LabsVentureDetailContent({
   return (
     <div className="min-h-screen bg-[#F8FAFC] pb-24 text-slate-900">
       {/* ────────────────────────────────────────────────────────────
-          1. QA SCENARIO SWITCHER
-         ──────────────────────────────────────────────────────────── */}
-      <section
-        aria-label="QA Scenario Switcher"
-        className="sticky top-0 z-40 w-full border-b border-blue-200/90 bg-blue-50/95 px-4 py-2.5 backdrop-blur-md shadow-xs"
-      >
-        <Container className="flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-blue-900">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full-md bg-blue-600 text-white text-[10px] font-black">
-              QA
-            </span>
-            <span>QA Scenario Switcher: Labs Venture Protocol Specification</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setScenario("public")}
-              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "public"
-                ? "bg-blue-600 text-white shadow-sm"
-                : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
-                }`}
-            >
-              1. Public Venture with Live Link (Default)
-            </button>
-            <button
-              type="button"
-              onClick={() => setScenario("coming_soon")}
-              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "coming_soon"
-                ? "bg-blue-600 text-white shadow-sm"
-                : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
-                }`}
-            >
-              2. Coming Soon Venture (Locked Details)
-            </button>
-            <button
-              type="button"
-              onClick={() => setScenario("skeleton")}
-              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "skeleton"
-                ? "bg-blue-600 text-white shadow-sm"
-                : "bg-white text-slate-700 hover:bg-blue-100 border border-blue-200"
-                }`}
-            >
-              3. Skeleton Loading State
-            </button>
-            <button
-              type="button"
-              onClick={() => setScenario("error")}
-              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${scenario === "error"
-                ? "bg-rose-600 text-white shadow-sm"
-                : "bg-white text-slate-700 hover:bg-rose-50 border border-slate-200"
-                }`}
-            >
-              4. Error State
-            </button>
-          </div>
-        </Container>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────────
           SCENARIO 4: ERROR STATE
          ──────────────────────────────────────────────────────────── */}
       {scenario === "error" ? (

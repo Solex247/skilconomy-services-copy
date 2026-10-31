@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Skilconomy",
   },
   description:
-    "Official Skilconomy Digital Platform for services delivery, client portal, industry-standard tech training, and innovation labs.",
+    "Official Skilconomy Digital Platform for service enquiries, industry-standard tech training, and innovation labs.",
   keywords: [
     "Skilconomy",
     "Digital Platform",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     siteName: "Skilconomy",
     title: "Skilconomy — Digital Business Platform",
     description:
-      "Enterprise digital services, client portal, tech training academy, and innovation labs.",
+      "Enterprise digital services, tech training academy, and innovation labs.",
   },
 };
 

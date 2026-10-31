@@ -6,8 +6,6 @@ import {
   FileEdit,
   Rocket,
   Check,
-  Info,
-  ArrowRight,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
@@ -50,13 +48,7 @@ const STEPS = [
   },
 ];
 
-interface TrainingHowItWorksSectionProps {
-  onOpenConsultation?: () => void;
-}
-
-export default function TrainingHowItWorksSection({
-  onOpenConsultation,
-}: TrainingHowItWorksSectionProps) {
+export default function TrainingHowItWorksSection() {
   return (
     <section className="relative w-full bg-white py-16 sm:py-24 border-t border-slate-100 overflow-hidden">
       <Container className="relative z-10 max-w-7xl">

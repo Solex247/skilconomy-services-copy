@@ -163,7 +163,7 @@ function LoginForm() {
           <p>
             Looking for our services? No account needed.{" "}
             <Link
-              href="/contact"
+              href="/services#catalogue\"
               className="font-semibold text-[#0066FF] hover:underline"
             >
               Request a service

@@ -81,49 +81,6 @@ function AvailBadge({ isAvailable }: { isAvailable: boolean }) {
   );
 }
 
-/* ── State Simulator bar ────────────────────────────────────── */
-const STATES = [
-  { key: "default", label: "Default Table (All rows)" },
-  { key: "campaign", label: "Campaign Focus" },
-  { key: "loading", label: "Loading Skeleton" },
-  { key: "empty", label: "Empty State" },
-  { key: "error", label: "Error State" },
-] as const;
-
-type SimState = (typeof STATES)[number]["key"];
-
-function StateSimulatorBar({
-  active,
-  onSelect,
-}: {
-  active: SimState;
-  onSelect: (s: SimState) => void;
-}) {
-  return (
-    <div className="w-full bg-slate-950/90 backdrop-blur-sm border-b border-slate-800 sticky top-0 z-30 py-2 px-4">
-      <div className="flex items-center gap-3 max-w-7xl mx-auto overflow-x-auto">
-        <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-slate-500 pr-2 border-r border-slate-700">
-          Interactive State Previewer
-        </span>
-        <div className="flex items-center gap-1.5">
-          {STATES.map((s) => (
-            <button
-              key={s.key}
-              onClick={() => onSelect(s.key)}
-              className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold transition-all ${active === s.key
-                ? "bg-[#0066FF] text-white shadow-sm"
-                : "text-slate-400 hover:text-white hover:bg-slate-800"
-                }`}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ── Skeleton row ────────────────────────────────────────────── */
 function SkeletonRow() {
   return (
@@ -138,21 +95,17 @@ function SkeletonRow() {
 }
 
 export default function PricingIndexPage({ services }: PricingIndexPageProps) {
-  const [simState, setSimState] = React.useState<SimState>("default");
   const [activeCategory, setActiveCategory] = React.useState("all");
 
   const categories = React.useMemo(() => getCatalogueCategories(), []);
 
   /* Derive displayed services */
   const displayedServices = React.useMemo(() => {
-    if (simState === "campaign") {
-      return services.filter((s) => s.priceMode === "campaign");
-    }
     if (activeCategory !== "all") {
       return services.filter((s) => s.categoryKey === activeCategory);
     }
     return services;
-  }, [services, simState, activeCategory]);
+  }, [services, activeCategory]);
 
   /* Group by categoryGroup for table sections */
   const grouped = React.useMemo(() => {
@@ -164,14 +117,12 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
     return map;
   }, [displayedServices]);
 
-  const isLoading = simState === "loading";
-  const isEmpty = simState === "empty" || (simState !== "loading" && displayedServices.length === 0);
-  const isError = simState === "error";
+  const isLoading = false;
+  const isEmpty = displayedServices.length === 0;
+  const isError = false;
 
   return (
     <div className="flex-1 flex flex-col">
-      {/* ── State Simulator ── */}
-      <StateSimulatorBar active={simState} onSelect={setSimState} />
 
       <div className="flex-1 bg-[#f9fafb] py-12 sm:py-16">
         <Container className="max-w-7xl">
@@ -209,10 +160,7 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
               {categories.map((cat) => (
                 <button
                   key={cat.key}
-                  onClick={() => {
-                    setActiveCategory(cat.key);
-                    if (simState !== "default" && simState !== "campaign") setSimState("default");
-                  }}
+                  onClick={() => setActiveCategory(cat.key)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${activeCategory === cat.key
                     ? "bg-[#0066FF] text-white shadow-xs"
                     : "bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-[#0066FF]"
@@ -264,12 +212,6 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
                         <div className="flex flex-col items-center gap-3 text-slate-500">
                           <AlertCircle className="h-8 w-8 text-red-400" />
                           <p className="text-sm font-medium">Failed to load pricing data.</p>
-                          <button
-                            onClick={() => setSimState("default")}
-                            className="text-xs text-[#0066FF] hover:underline"
-                          >
-                            Retry
-                          </button>
                         </div>
                       </td>
                     </tr>
@@ -280,7 +222,7 @@ export default function PricingIndexPage({ services }: PricingIndexPageProps) {
                           <Sparkles className="h-8 w-8 text-blue-200" />
                           <p className="text-sm font-medium">No services match this filter.</p>
                           <button
-                            onClick={() => { setActiveCategory("all"); setSimState("default"); }}
+                            onClick={() => setActiveCategory("all")}
                             className="text-xs text-[#0066FF] hover:underline"
                           >
                             Show all services
