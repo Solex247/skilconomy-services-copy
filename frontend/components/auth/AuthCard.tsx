@@ -35,6 +35,6 @@ export function AuthCard({ children, className = "" }: AuthCardProps) {
       >
         {children}
       </div>
-    </div>
+    </div>  
   );
 }
