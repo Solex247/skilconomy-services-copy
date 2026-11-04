@@ -173,7 +173,7 @@ function FooterLinkColumn({
 }) {
   return (
     <div>
-      <h3 className="mb-5 text-sm font-semibold capitalize tracking text-blue-500">
+      <h3 className="mb-5 text-[17px] font-semibold capitalize tracking text-blue-500">
         {title}
       </h3>
 
@@ -298,8 +298,8 @@ export function Footer() {
                 size={40}
               />
 
-              <span className="text-xl font-bold tracking-tight text-[#0066FF] md:text-2xl">
-                Skilconomy
+              <span className="text-lg font-bold tracking-tight text-[#0066FF] md:text-xl">
+                Skilconomy Ltd
                 <span className="text-[#0066FF]">.</span>
               </span>
             </Link>
@@ -359,7 +359,7 @@ export function Footer() {
           </div>
 
           {/* Navigation columns */}
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:col-span-8 lg:gap-x-6 mt-3">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:col-span-8 lg:gap-x-6 mt-3 text-xl">
             <FooterLinkColumn
               title="Services"
               links={SERVICES_LINKS}
