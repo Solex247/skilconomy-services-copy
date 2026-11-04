@@ -6,8 +6,6 @@ import {
   FileEdit,
   Rocket,
   Check,
-  Info,
-  ArrowRight,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
@@ -50,13 +48,7 @@ const STEPS = [
   },
 ];
 
-interface TrainingHowItWorksSectionProps {
-  onOpenConsultation?: () => void;
-}
-
-export default function TrainingHowItWorksSection({
-  onOpenConsultation,
-}: TrainingHowItWorksSectionProps) {
+export default function TrainingHowItWorksSection() {
   return (
     <section className="relative w-full bg-white py-16 sm:py-24 border-t border-slate-100 overflow-hidden">
       <Container className="relative z-10 max-w-7xl">
@@ -70,7 +62,7 @@ export default function TrainingHowItWorksSection({
           viewport={defaultViewport}
           className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
         >
-          <span className="inline-block rounded-full bg-blue-50 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-4">
+          <span className="inline-block rounded-full bg-blue-50 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-4">
             OUR SIMPLE PROCESS
           </span>
 
@@ -104,7 +96,7 @@ export default function TrainingHowItWorksSection({
 
             {/* Connecting curve 1 */}
             <div className="flex-1 mx-3 sm:mx-6 relative">
-              <div className="h-0.5 w-full bg-gradient-to-r from-blue-300 via-cyan-400 to-blue-400 border-t-2 border-dashed border-blue-300" />
+              <div className="h-0.5 w-full bg-linear-to-r from-blue-300 via-cyan-400 to-blue-400 border-t-2 border-dashed border-blue-300" />
             </div>
 
             {/* Step 2 Node: Center Logo with green check badge */}
@@ -120,7 +112,7 @@ export default function TrainingHowItWorksSection({
 
             {/* Connecting curve 2 */}
             <div className="flex-1 mx-3 sm:mx-6 relative">
-              <div className="h-0.5 w-full bg-gradient-to-r from-blue-400 via-emerald-400 to-emerald-500 border-t-2 border-dashed border-emerald-300" />
+              <div className="h-0.5 w-full bg-linear-to-r from-blue-400 via-emerald-400 to-emerald-500 border-t-2 border-dashed border-emerald-300" />
             </div>
 
             {/* Step 3 Node: Green pill */}
@@ -180,7 +172,7 @@ export default function TrainingHowItWorksSection({
         {/* ============================================================
             BOTTOM CALLOUT INFO BANNER
            ============================================================ */}
-        <motion.div
+        {/* <motion.div
           variants={fadeUpVariants}
           initial="hidden"
           whileInView="visible"
@@ -216,7 +208,7 @@ export default function TrainingHowItWorksSection({
               </a>
             )}
           </div>
-        </motion.div>
+        </motion.div> */}
       </Container>
     </section>
   );

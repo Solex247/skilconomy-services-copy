@@ -3,6 +3,7 @@
 import * as React from "react";
 import { X, CheckCircle, Sparkles, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { submitTrainingApplication } from "@/lib/api/training";
 
 interface TrainingApplyModalProps {
   isOpen: boolean;
@@ -36,6 +37,7 @@ export default function TrainingApplyModal({
   const [note, setNote] = React.useState("");
   const [isSubmitted, setIsSubmitted] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
+  const [submissionError, setSubmissionError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     if (initialTrack) {
@@ -56,15 +58,29 @@ export default function TrainingApplyModal({
     };
   }, [isOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
+    setSubmissionError(null);
 
-    // Simulate submission
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      await submitTrainingApplication({
+        programme: selectedTrack,
+        fullName,
+        email,
+        phone,
+        experienceLevel,
+        note,
+        cohort: "January 2027",
+      });
       setIsSubmitted(true);
-    }, 600);
+    } catch {
+      setSubmissionError(
+        "We could not submit your application. Please try again."
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -107,8 +123,7 @@ export default function TrainingApplyModal({
                   Application Submitted!
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 max-w-sm">
-                  Thank you for applying to the <strong>January 2027 Cohort</strong> for{" "}
-                  <strong>{selectedTrack}</strong>. Our admissions team will review your details and reach out within 24 hours.
+                  We have emailed you a link to track your application.
                 </p>
                 <button
                   type="button"
@@ -121,7 +136,7 @@ export default function TrainingApplyModal({
             ) : (
               <div>
                 <div className="mb-6">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200/60 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF] mb-2">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200/60 px-3 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF] mb-2">
                     <Sparkles className="h-3 w-3" />
                     <span>JANUARY 2027 COHORT</span>
                   </div>
@@ -134,9 +149,15 @@ export default function TrainingApplyModal({
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {submissionError && (
+                    <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
+                      {submissionError}
+                    </p>
+                  )}
+
                   {/* Track selection */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                       Select Programme Track *
                     </label>
                     <select
@@ -155,7 +176,7 @@ export default function TrainingApplyModal({
 
                   {/* Full Name */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                       Full Name *
                     </label>
                     <input
@@ -171,7 +192,7 @@ export default function TrainingApplyModal({
                   {/* Email & Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                         Email Address *
                       </label>
                       <input
@@ -184,7 +205,7 @@ export default function TrainingApplyModal({
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                         Phone / WhatsApp *
                       </label>
                       <input
@@ -200,7 +221,7 @@ export default function TrainingApplyModal({
 
                   {/* Experience Level */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                       Current Experience Level
                     </label>
                     <div className="grid grid-cols-3 gap-2">
@@ -210,8 +231,8 @@ export default function TrainingApplyModal({
                           type="button"
                           onClick={() => setExperienceLevel(level)}
                           className={`rounded-xl border py-2 text-xs font-bold transition-all ${experienceLevel === level
-                              ? "border-[#0066FF] bg-blue-50 text-[#0066FF]"
-                              : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                            ? "border-[#0066FF] bg-blue-50 text-[#0066FF]"
+                            : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
                             }`}
                         >
                           {level}
@@ -222,7 +243,7 @@ export default function TrainingApplyModal({
 
                   {/* Optional Note */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold capitalize tracking-wider text-slate-700 mb-1.5">
                       Goals &amp; Motivation (Optional)
                     </label>
                     <textarea

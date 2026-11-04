@@ -21,25 +21,25 @@ export function validateNextUrl(next: string | null | undefined): string | null 
   // Absolute URL validation
   try {
     const parsed = new URL(trimmed);
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-      return null;
-    }
-
     const hostname = parsed.hostname.toLowerCase();
 
     // In local development, permit localhost/127.0.0.1
     if (process.env.NODE_ENV !== "production") {
       if (
-        hostname === "localhost" ||
-        hostname.endsWith(".localhost") ||
-        hostname === "127.0.0.1"
+        parsed.protocol === "http:" &&
+        (hostname === "localhost" ||
+          hostname.endsWith(".localhost") ||
+          hostname === "127.0.0.1")
       ) {
         return trimmed;
       }
     }
 
     // In all environments, allow skilconomy.com and its subdomains
-    if (hostname === "skilconomy.com" || hostname.endsWith(".skilconomy.com")) {
+    if (
+      parsed.protocol === "https:" &&
+      (hostname === "skilconomy.com" || hostname.endsWith(".skilconomy.com"))
+    ) {
       return trimmed;
     }
   } catch {
@@ -61,11 +61,6 @@ export function getPostLoginRedirect(
   role: UserRole | string | undefined,
   nextParam?: string | null
 ): string {
-  const safeNext = validateNextUrl(nextParam);
-  if (safeNext) {
-    return safeNext;
-  }
-
   const isLocal =
     typeof window !== "undefined" &&
     (window.location.hostname === "localhost" ||
@@ -73,12 +68,18 @@ export function getPostLoginRedirect(
       window.location.hostname === "127.0.0.1");
 
   if (role === "student") {
-    // In local development, fallback gracefully to path-based /dashboard if desired, or training subdomain
+    const safeNext = validateNextUrl(nextParam);
+    if (safeNext) return safeNext;
     return isLocal ? "/dashboard" : "https://training.skilconomy.com/dashboard";
   }
 
-  // admin, finance, training_manager, staff
-  return isLocal ? "/dashboard" : "https://admin.skilconomy.com/";
+  if (role === "admin" || role === "finance" || role === "training_manager" || role === "staff") {
+    const safeNext = validateNextUrl(nextParam);
+    if (safeNext) return safeNext;
+    return "https://admin.skilconomy.com/";
+  }
+
+  return "/login?reason=login-required";
 }
 
 /**

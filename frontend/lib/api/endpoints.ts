@@ -30,10 +30,8 @@ export const ENDPOINTS = {
     APPLICATION: "/training/applications",
   },
 
-  // Client Portal & Dashboard
+  // Student Dashboard
   DASHBOARD: {
     OVERVIEW: "/dashboard/overview",
-    PROJECTS: "/dashboard/projects",
-    INVOICES: "/dashboard/invoices",
   },
 } as const;

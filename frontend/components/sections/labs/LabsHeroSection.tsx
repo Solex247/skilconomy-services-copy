@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Code2, GraduationCap, FlaskConical } from "lucide-react";
+import { ArrowRight, Code2, GraduationCap, FlaskConical, ArrowDown } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import HeroWaveBackground from "@/components/layout/HeroWaveBackground";
@@ -23,7 +23,7 @@ export default function LabsHeroSection() {
       {/* Smooth glowing white transition into the content section */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-transparent via-white/50 to-white z-0"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-linear-to-b from-transparent via-white/50 to-white z-0"
       />
 
       <Container className="relative z-10 max-w-6xl">
@@ -34,7 +34,7 @@ export default function LabsHeroSection() {
           animate="visible"
           className="flex justify-center mb-4"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md shadow-xs">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold capitalize tracking-wider text-white backdrop-blur-md shadow-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 animate-pulse" />
             <span>SKILCONOMY LABS</span>
           </span>
@@ -79,7 +79,7 @@ export default function LabsHeroSection() {
               className="inline-flex items-center gap-2 rounded-full bg-white text-[#0066FF] hover:bg-slate-50 px-7 py-3.5 text-sm font-semibold shadow-lg shadow-blue-950/20 transition-colors"
             >
               <span>Explore ventures</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowDown className="h-4 w-4" />
             </Link>
           </motion.div>
 
@@ -113,7 +113,7 @@ export default function LabsHeroSection() {
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
               </div>
 
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-extrabold capitalize tracking-wider text-slate-400">
                 THREE FOUNDATION PILLARS • ONE ECOSYSTEM
               </span>
 
@@ -135,7 +135,7 @@ export default function LabsHeroSection() {
               >
                 <div className="flex items-center gap-2 mb-2">
                   <Code2 className="h-4 w-4 text-slate-900" />
-                  <span className="text-xs font-black uppercase tracking-wider text-slate-800">
+                  <span className="text-xs font-black capitalize tracking-wider text-slate-800">
                     &lt; / &gt;
                   </span>
                 </div>
@@ -152,7 +152,7 @@ export default function LabsHeroSection() {
               >
                 <div className="flex items-center gap-2 mb-2">
                   <GraduationCap className="h-4 w-4 text-slate-900" />
-                  <span className="text-xs font-black uppercase tracking-wider text-slate-800">
+                  <span className="text-xs font-black capitalize tracking-wider text-slate-800">
                     ACADEMY
                   </span>
                 </div>
@@ -169,7 +169,7 @@ export default function LabsHeroSection() {
               >
                 <div className="flex items-center gap-2 mb-2">
                   <FlaskConical className="h-4 w-4 text-white" />
-                  <span className="text-xs font-black uppercase tracking-wider text-white/80">
+                  <span className="text-xs font-black capitalize tracking-wider text-white/80">
                     VENTURES
                   </span>
                 </div>

@@ -19,7 +19,7 @@ export default function AboutStorySection() {
         >
           {/* Left Column: Story text */}
           <div className="lg:col-span-7 space-y-6 text-left">
-            <span className="inline-block rounded-full bg-blue-50 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0066FF]">
+            <span className="inline-block rounded-full bg-blue-50 border border-blue-200/60 px-3.5 py-1 text-[11px] font-extrabold capitalize tracking-wider text-[#0066FF]">
               SKILCONOMY ECOSYSTEM
             </span>
 

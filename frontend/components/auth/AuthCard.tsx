@@ -31,10 +31,10 @@ export function AuthCard({ children, className = "" }: AuthCardProps) {
 
       {/* Main Centered Card */}
       <div
-        className={`bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-blue-900/5 border border-slate-100 relative z-10 transition-all ${className}`}
+        className={`bg-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-xl shadow-blue-900/5 border border-white/80 relative z-10 transition-all ${className}`}
       >
         {children}
       </div>
-    </div>
+    </div>  
   );
 }

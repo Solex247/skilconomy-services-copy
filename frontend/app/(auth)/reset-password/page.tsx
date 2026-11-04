@@ -12,7 +12,6 @@ import { PasswordInput } from "@/components/auth/PasswordInput";
 import { PasswordRequirements } from "@/components/auth/PasswordRequirements";
 import { AuthButton } from "@/components/auth/AuthButton";
 import { AlertBanner, type AlertVariant } from "@/components/auth/AlertBanner";
-import { DevStateSwitcher } from "@/components/auth/DevStateSwitcher";
 import { newPasswordSchema, type NewPasswordFormData } from "@/lib/auth/validation";
 import { AUTH_MESSAGES, getMessageForStatus } from "@/lib/auth/messages";
 import { resetAccountPassword } from "@/lib/auth/service";
@@ -35,8 +34,6 @@ function ResetPasswordForm() {
     isNetworkOrServer?: boolean;
     isRateLimited?: boolean;
   } | null>(null);
-
-  const [devState, setDevState] = React.useState("default");
 
   // Security Rule: Read uid & token from address bar, then immediately remove them with history.replaceState
   React.useEffect(() => {
@@ -147,40 +144,6 @@ function ResetPasswordForm() {
     }
   };
 
-  // Dev state switcher handling
-  React.useEffect(() => {
-    if (process.env.NEXT_PUBLIC_UI_STATES !== "1") return;
-
-    if (devState === "link-invalid") {
-      setLinkInvalid(true);
-      setApiError(null);
-    } else if (devState === "500") {
-      setLinkInvalid(false);
-      setApiError({
-        message: AUTH_MESSAGES.errors.serverOrNetwork,
-        variant: "error",
-        isNetworkOrServer: true,
-      });
-    } else if (devState === "429") {
-      setLinkInvalid(false);
-      setApiError({
-        message: AUTH_MESSAGES.errors.rateLimited,
-        variant: "warning",
-        isRateLimited: true,
-      });
-    } else if (devState === "default") {
-      setLinkInvalid(false);
-      setApiError(null);
-    }
-  }, [devState]);
-
-  const devStates = [
-    { id: "default", label: "Default" },
-    { id: "link-invalid", label: "08 Link Invalid" },
-    { id: "429", label: "429 Throttled" },
-    { id: "500", label: "500 Network Retry" },
-  ];
-
   return (
     <AuthCard>
       {/* Set Referrer-Policy: no-referrer on reset-password page */}
@@ -214,7 +177,7 @@ function ResetPasswordForm() {
 
           <Link
             href="/login"
-            className="text-xs sm:text-sm font-semibold text-[#0066FF] hover:underline inline-flex items-center justify-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded px-1"
+            className="text-xs sm:text-sm font-semibold text-[#0066FF] hover:underline inline-flex items-center justify-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded-full px-1"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to login</span>
@@ -295,7 +258,7 @@ function ResetPasswordForm() {
           <div className="mt-6 text-center">
             <Link
               href="/login"
-              className="text-xs sm:text-sm font-semibold text-[#0066FF] hover:underline inline-flex items-center justify-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded px-1"
+              className="text-xs sm:text-sm font-semibold text-[#0066FF] hover:underline inline-flex items-center justify-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded-full px-1"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back to login</span>
@@ -303,13 +266,6 @@ function ResetPasswordForm() {
           </div>
         </>
       )}
-
-      {/* Dev-only state switcher */}
-      <DevStateSwitcher
-        states={devStates}
-        activeState={devState}
-        onSelectState={setDevState}
-      />
     </AuthCard>
   );
 }

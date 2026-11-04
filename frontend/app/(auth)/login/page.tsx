@@ -11,7 +11,6 @@ import { TextInput } from "@/components/auth/TextInput";
 import { PasswordInput } from "@/components/auth/PasswordInput";
 import { AuthButton } from "@/components/auth/AuthButton";
 import { AlertBanner, type AlertVariant } from "@/components/auth/AlertBanner";
-import { DevStateSwitcher } from "@/components/auth/DevStateSwitcher";
 import { loginSchema, type LoginFormData } from "@/lib/auth/validation";
 import { AUTH_MESSAGES, getMessageForStatus } from "@/lib/auth/messages";
 import { loginUser } from "@/lib/auth/service";
@@ -34,8 +33,6 @@ function LoginForm() {
     isNetworkOrServer?: boolean;
     hasAuthError?: boolean;
   } | null>(null);
-
-  const [devState, setDevState] = React.useState("default");
 
   // React Hook Form
   const {
@@ -66,8 +63,8 @@ function LoginForm() {
         variant: (isSuccess
           ? "success"
           : reasonParam === "expired"
-          ? "warning"
-          : "info") as AlertVariant,
+            ? "warning"
+            : "info") as AlertVariant,
       };
     }
     return null;
@@ -146,40 +143,6 @@ function LoginForm() {
     }
   };
 
-  // Dev state simulation for testing UI specs
-  React.useEffect(() => {
-    if (process.env.NEXT_PUBLIC_UI_STATES !== "1") return;
-
-    if (devState === "401") {
-      setApiError({
-        message: AUTH_MESSAGES.errors.unauthorized,
-        variant: "error",
-        hasAuthError: true,
-      });
-    } else if (devState === "429") {
-      setApiError({
-        message: AUTH_MESSAGES.errors.rateLimited,
-        variant: "warning",
-        isRateLimited: true,
-      });
-    } else if (devState === "500") {
-      setApiError({
-        message: AUTH_MESSAGES.errors.serverOrNetwork,
-        variant: "error",
-        isNetworkOrServer: true,
-      });
-    } else if (devState === "default") {
-      setApiError(null);
-    }
-  }, [devState]);
-
-  const devStates = [
-    { id: "default", label: "Default" },
-    { id: "401", label: "401 Auth Error" },
-    { id: "429", label: "429 Throttled" },
-    { id: "500", label: "500 Network Retry" },
-  ];
-
   return (
     <AuthCard>
       {/* Title & Explanatory Helper Copy */}
@@ -200,7 +163,7 @@ function LoginForm() {
           <p>
             Looking for our services? No account needed.{" "}
             <Link
-              href="/contact"
+              href="/services#catalogue\"
               className="font-semibold text-[#0066FF] hover:underline"
             >
               Request a service
@@ -258,7 +221,7 @@ function LoginForm() {
           rightLink={
             <Link
               href="/forgot-password"
-              className="text-xs font-semibold text-[#0066FF] hover:underline focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded px-1"
+              className="text-xs font-semibold text-[#0066FF] hover:underline focus:outline-none focus:ring-1 focus:ring-[#0066FF] rounded-full px-1"
             >
               Forgot password?
             </Link>
@@ -285,13 +248,6 @@ function LoginForm() {
           </AuthButton>
         </div>
       </form>
-
-      {/* Dev-only state switcher (active only with NEXT_PUBLIC_UI_STATES=1) */}
-      <DevStateSwitcher
-        states={devStates}
-        activeState={devState}
-        onSelectState={setDevState}
-      />
     </AuthCard>
   );
 }

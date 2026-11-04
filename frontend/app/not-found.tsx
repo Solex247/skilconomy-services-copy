@@ -15,9 +15,9 @@ export default function NotFound() {
             Page not found
           </h1>
           <p className="mt-3 text-base text-[var(--muted-foreground)] max-w-md">
-            Sorry, we couldn&apos;t find the page you&apos;re looking for. It might have been moved, renamed, or is under development.
+            Sorry, we couldn&apos;t find the page you&apos;re looking for. It
+            might have been moved, renamed, or is under development.
           </p>
-
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button asChild>
               <Link href="/">

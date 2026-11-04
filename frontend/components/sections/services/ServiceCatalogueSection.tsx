@@ -227,8 +227,8 @@ export default function ServiceCatalogueSection() {
                   key={tag.key}
                   onClick={() => setActiveFilter(tag.key)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${isSelected
-                      ? "bg-[#0066FF] text-white shadow-xs"
-                      : "bg-slate-100/90 text-slate-600 hover:bg-slate-200/70 border border-slate-200/60"
+                    ? "bg-[#0066FF] text-white shadow-xs"
+                    : "bg-slate-100/90 text-slate-600 hover:bg-slate-200/70 border border-slate-200/60"
                     }`}
                 >
                   {tag.label}
@@ -254,13 +254,13 @@ export default function ServiceCatalogueSection() {
               variants={staggerItemVariants}
               whileHover={cardHoverMotion}
               className={`relative flex flex-col justify-between rounded-[26px] bg-white p-7 transition-shadow duration-300 ${item.isPopular
-                  ? "border-2 border-[#0066FF] shadow-xl shadow-blue-500/10"
-                  : "border border-slate-200/80 shadow-xs hover:shadow-lg"
+                ? "border-2 border-[#0066FF] shadow-xl shadow-blue-500/10"
+                : "border border-slate-200/80 shadow-xs hover:shadow-lg"
                 }`}
             >
               {/* Popular Floating Badge */}
               {item.isPopular && (
-                <div className="absolute -top-3.5 right-6 inline-flex items-center gap-1 rounded-full bg-[#0066FF] text-white px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+                <div className="absolute -top-3.5 right-6 inline-flex items-center gap-1 rounded-full bg-[#0066FF] text-white px-3 py-0.5 text-[10px] font-extrabold capitalize tracking-wider shadow-sm">
                   <Sparkles className="h-3 w-3" />
                   <span>Most Popular</span>
                 </div>
@@ -269,7 +269,7 @@ export default function ServiceCatalogueSection() {
               <div>
                 {/* Header Row: Category Tag & Delivery Pill */}
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="inline-block rounded-md bg-blue-50 border border-blue-200/60 px-2.5 py-1 text-[11px] font-bold text-[#0066FF]">
+                  <span className="inline-block rounded-full-md bg-blue-50 border border-blue-200/60 px-2.5 py-1 text-[11px] font-bold text-[#0066FF]">
                     {item.tag}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 font-medium">
@@ -299,8 +299,8 @@ export default function ServiceCatalogueSection() {
                 <Link
                   href={`/services/${item.slug}`}
                   className={`w-full inline-flex items-center justify-center rounded-xl py-2.5 text-xs font-bold transition-all ${item.isPopular
-                      ? "bg-[#0066FF] hover:bg-[#0052CC] text-white shadow-md shadow-blue-500/20"
-                      : "bg-blue-50/70 hover:bg-blue-100/70 text-[#0066FF] border border-blue-200/60"
+                    ? "bg-[#0066FF] hover:bg-[#0052CC] text-white shadow-md shadow-blue-500/20"
+                    : "bg-blue-50/70 hover:bg-blue-100/70 text-[#0066FF] border border-blue-200/60"
                     }`}
                 >
                   View Details

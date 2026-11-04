@@ -144,11 +144,10 @@ export default function InsightsArticlesSection() {
                   setActiveFilter(tab);
                   setShowAll(false);
                 }}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold transition-all duration-200 ${
-                  activeFilter === tab
-                    ? "bg-[#0066FF] text-white shadow-md"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200/60"
-                }`}
+                className={`shrink-0 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold transition-all duration-200 ${activeFilter === tab
+                  ? "bg-[#0066FF] text-white shadow-md"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200/60"
+                  }`}
               >
                 {tab}
               </button>
@@ -206,7 +205,7 @@ export default function InsightsArticlesSection() {
                   {/* Author + date + read link */}
                   <div className="flex items-center justify-between pt-2 border-t border-slate-100">
                     <div className="flex items-center gap-2">
-                      <div className="h-6 w-6 rounded-full bg-gradient-to-br from-blue-600 to-indigo-800 flex items-center justify-center text-white text-[9px] font-black shrink-0">
+                      <div className="h-6 w-6 rounded-full bg-linear-to-br from-blue-600 to-indigo-800 flex items-center justify-center text-white text-[9px] font-black shrink-0">
                         {article.author.split(" ")[0][0]}
                         {article.author.split(" ")[1]?.[0]}
                       </div>

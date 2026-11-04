@@ -104,56 +104,6 @@ export default function LabsStatusContent({ content }: LabsStatusContentProps) {
 
   return (
     <div className="flex-1 flex flex-col bg-[#fafafa]">
-      {/* ── State Simulator Bar ── */}
-      <div className="w-full bg-slate-950/95 backdrop-blur-sm border-b border-slate-800 sticky top-0 z-30 py-2.5 px-4 text-white">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="font-extrabold text-[11px] uppercase tracking-wider text-blue-400">
-              Labs Status Monitor
-            </span>
-            <span className="text-slate-500">|</span>
-            <span className="text-slate-400">Total Tracked Initiatives: {allProjects.length}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <button
-              onClick={() => {
-                setViewMode("cards");
-                if (selectedStatus === "none") setSelectedStatus("All");
-              }}
-              className={`px-3 py-1 rounded-full font-semibold transition-all ${
-                viewMode === "cards"
-                  ? "bg-[#0066FF] text-white"
-                  : "text-slate-400 hover:text-white hover:bg-slate-800"
-              }`}
-            >
-              Card View
-            </button>
-            <button
-              onClick={() => {
-                setViewMode("matrix");
-                if (selectedStatus === "none") setSelectedStatus("All");
-              }}
-              className={`px-3 py-1 rounded-full font-semibold transition-all ${
-                viewMode === "matrix"
-                  ? "bg-[#0066FF] text-white"
-                  : "text-slate-400 hover:text-white hover:bg-slate-800"
-              }`}
-            >
-              Status Matrix
-            </button>
-            <button
-              onClick={() => setViewMode("empty")}
-              className={`px-3 py-1 rounded-full font-semibold transition-all ${
-                viewMode === "empty"
-                  ? "bg-amber-600 text-white"
-                  : "text-slate-400 hover:text-white hover:bg-slate-800"
-              }`}
-            >
-              Simulate Empty State
-            </button>
-          </div>
-        </div>
-      </div>
 
       {/* ── Page Header ── */}
       <section className="bg-white border-b border-slate-200/80 py-12 sm:py-16">
@@ -249,11 +199,10 @@ export default function LabsStatusContent({ content }: LabsStatusContentProps) {
                       setSelectedStatus(status);
                       if (viewMode === "empty") setViewMode("cards");
                     }}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                      isSelected
-                        ? "bg-[#0066FF] text-white shadow-xs"
-                        : "bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-[#0066FF]"
-                    }`}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${isSelected
+                      ? "bg-[#0066FF] text-white shadow-xs"
+                      : "bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-[#0066FF]"
+                      }`}
                   >
                     {status}
                   </button>
@@ -348,7 +297,7 @@ export default function LabsStatusContent({ content }: LabsStatusContentProps) {
                                 {p.metrics.map((m, i) => (
                                   <span
                                     key={i}
-                                    className="inline-flex items-center gap-1 text-[11px] bg-slate-100 rounded-md px-2 py-0.5 text-slate-700 font-medium"
+                                    className="inline-flex items-center gap-1 text-[11px] bg-slate-100 rounded-full-md px-2 py-0.5 text-slate-700 font-medium"
                                   >
                                     <span className="text-slate-400">{m.label}:</span>
                                     <span className="font-bold">{m.value}</span>
@@ -386,22 +335,20 @@ export default function LabsStatusContent({ content }: LabsStatusContentProps) {
                   <motion.article
                     key={p.id}
                     whileHover={cardHoverMotion}
-                    className={`flex flex-col justify-between rounded-[24px] bg-white border p-6 transition-all duration-300 shadow-xs hover:shadow-xl ${
-                      isFlagship
-                        ? "border-[#0066FF]/60 ring-2 ring-[#0066FF]/20"
-                        : "border-slate-200/80 hover:border-blue-200"
-                    }`}
+                    className={`flex flex-col justify-between rounded-[24px] bg-white border p-6 transition-all duration-300 shadow-xs hover:shadow-xl ${isFlagship
+                      ? "border-[#0066FF]/60 ring-2 ring-[#0066FF]/20"
+                      : "border-slate-200/80 hover:border-blue-200"
+                      }`}
                   >
                     <div>
                       {/* Top Header */}
                       <div className="flex items-center justify-between gap-2 mb-4">
                         <div className="flex items-center gap-2.5">
                           <div
-                            className={`h-10 w-10 rounded-xl flex items-center justify-center ${
-                              isFlagship
-                                ? "bg-[#0066FF] text-white shadow-md shadow-blue-500/20"
-                                : "bg-blue-50 text-[#0066FF] border border-blue-200/60"
-                            }`}
+                            className={`h-10 w-10 rounded-xl flex items-center justify-center ${isFlagship
+                              ? "bg-[#0066FF] text-white shadow-md shadow-blue-500/20"
+                              : "bg-blue-50 text-[#0066FF] border border-blue-200/60"
+                              }`}
                           >
                             <Icon className="h-5 w-5" />
                           </div>

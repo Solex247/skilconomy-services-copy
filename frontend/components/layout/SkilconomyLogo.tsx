@@ -11,7 +11,7 @@ export interface SkilconomyLogoProps {
 }
 
 export function SkilconomyLogo({
-  className = "h-8 w-8",
+  className = "h-12 w-12",
   size = 34,
   src = "/logo.png",
   alt = "Skilconomy Logo",

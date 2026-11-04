@@ -1,24 +1,35 @@
-import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getProgrammeBySlug, getProgrammesList } from "@/lib/api/training";
 import ProgrammeDetailContent from "@/components/sections/training/ProgrammeDetailContent";
 
-interface PageProps {
+interface ProgrammeDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const formattedTitle = slug
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+export async function generateStaticParams() {
+  const programmes = await getProgrammesList();
+  return programmes.map((p) => ({ slug: p.slug }));
+}
 
+export async function generateMetadata({ params }: ProgrammeDetailPageProps) {
+  const { slug } = await params;
+  const programme = await getProgrammeBySlug(slug);
+  if (!programme) {
+    return { title: "Programme Not Found — Skilconomy Training" };
+  }
   return {
-    title: `${formattedTitle} [Sample] — Skilconomy Training`,
-    description: `Curriculum specifications and application guidelines for ${formattedTitle} at Skilconomy Academy.`,
+    title: `${programme.title} — Skilconomy Training`,
+    description: programme.description.replace(/\[.*?\]/g, "").trim(),
   };
 }
 
-export default async function ProgrammeDetailPage({ params }: PageProps) {
+export default async function ProgrammeDetailPage({ params }: ProgrammeDetailPageProps) {
   const { slug } = await params;
-  return <ProgrammeDetailContent slug={slug} />;
+  const programme = await getProgrammeBySlug(slug);
+  if (!programme) notFound();
+
+  const allProgrammes = await getProgrammesList();
+  const related = allProgrammes.filter((p) => programme.relatedSlugs.includes(p.slug));
+
+  return <ProgrammeDetailContent programme={programme} relatedProgrammes={related} />;
 }

@@ -37,7 +37,7 @@ skilconomy-services/
 │   │   │   └── programmes/
 │   │   │       └── [slug]/
 │   │   │           └── page.tsx
-│   │   ├── dashboard/                  # Client & Student Portal (/dashboard)
+│   │   ├── dashboard/                  # Student dashboard (/dashboard)
 │   │   │   └── page.tsx
 │   │   ├── globals.css                 # Design tokens & Tailwind theme variables
 │   │   ├── layout.tsx                  # Root layout (Navbar, Footer, SEO)
@@ -126,6 +126,15 @@ The API layer is centralized under `lib/api/`:
 - **Client (`lib/api/client.ts`)**: Type-safe wrapper over `fetch` providing `get`, `post`, `put`, `patch`, and `delete`. Supports cancellation via `AbortSignal`, JSON parsing, Bearer token injection, and structured error responses.
 - **Error Handling (`lib/api/errors.ts`)**: Typed `ApiClientError` class normalizing HTTP status codes (401, 403, 404, validation errors, and network disconnects).
 - **Catalog (`lib/api/endpoints.ts`)**: Provisional API v1 routes aligned with the backend Django service contract.
+
+### Phase 1 authentication and public applications
+
+- Login uses `POST /auth/login/`. Password recovery uses `POST /auth/password-reset/` and `POST /auth/password-reset/confirm/`; accepted students set an initial password with `POST /auth/set-password/`.
+- The student dashboard checks the bearer token against the existing `GET /auth/me` catalog route and requires the returned user role to be `student`. This is a frontend usability guard only; backend authorization remains authoritative.
+- Training applications are submitted publicly to the catalog route `POST /training/applications`. The backend must accept the application fields sent by the form and email a signed application-status link. The route and payload are provisional until confirmed against the backend contract; failures remain visible in the form.
+- No application-status page is present in this frontend. Its public route and the backend signed-link validation contract remain outstanding; when implemented, it must rely on the signed link rather than the normal student login guard.
+- Service enquiries, consultation requests, and training waitlists remain public and do not require a user account.
+- The authentication endpoints and authorization behavior are backend dependencies delivered by BE1-13. When unavailable on staging, use the OpenAPI mock; the frontend does not simulate successful authentication or account provisioning.
 
 ---
 

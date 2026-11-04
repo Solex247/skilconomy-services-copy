@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Code2, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowDown, ArrowRight, Code2, Sparkles, TrendingUp } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import HeroWaveBackground from "@/components/layout/HeroWaveBackground";
@@ -23,7 +23,7 @@ export default function ServicesHeroSection() {
       {/* Smooth glowing white transition into the catalogue section */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-transparent via-white/50 to-white z-0"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-linear-to-b from-transparent via-white/50 to-white z-0"
       />
 
       <Container className="relative z-10 max-w-7xl">
@@ -34,7 +34,7 @@ export default function ServicesHeroSection() {
           animate="visible"
           className="flex justify-center mb-3"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md shadow-xs">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold capitalize tracking-wider text-white backdrop-blur-md shadow-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 animate-pulse" />
             <span>OUR SERVICES</span>
           </span>
@@ -79,16 +79,16 @@ export default function ServicesHeroSection() {
               className="inline-flex items-center gap-2 rounded-full bg-white text-[#0066FF] hover:bg-slate-50 px-7 py-3.5 text-sm font-semibold shadow-lg shadow-blue-950/20 transition-colors"
             >
               <span>Request a Service</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowDown className="h-4 w-4" />
             </Link>
           </motion.div>
 
           <motion.div whileHover={buttonHoverMotion.whileHover} whileTap={buttonHoverMotion.whileTap}>
             <Link
-              href="#consultation"
+              href="/services/consultation"
               className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 hover:bg-white/20 text-white px-7 py-3.5 text-sm font-semibold backdrop-blur-md transition-colors"
             >
-              <span>Book a Consultation</span>
+              <span>Request a Consultation</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>
@@ -124,15 +124,15 @@ export default function ServicesHeroSection() {
               {/* Metric boxes row */}
               <div className="grid grid-cols-3 gap-2 mb-5">
                 <div className="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-slate-400">Scope</span>
+                  <span className="block text-[10px] capitalize font-bold text-slate-400">Scope</span>
                   <span className="font-bold text-xs text-slate-900">Custom</span>
                 </div>
                 <div className="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-slate-400">Speed</span>
+                  <span className="block text-[10px] capitalize font-bold text-slate-400">Speed</span>
                   <span className="font-bold text-xs text-slate-900">Agile</span>
                 </div>
                 <div className="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-slate-400">SLA</span>
+                  <span className="block text-[10px] capitalize font-bold text-slate-400">SLA</span>
                   <span className="font-bold text-xs text-[#0066FF]">99.9%</span>
                 </div>
               </div>
@@ -164,15 +164,15 @@ export default function ServicesHeroSection() {
               {/* Metric boxes row */}
               <div className="grid grid-cols-3 gap-2 mb-5">
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">Design</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">Design</span>
                   <span className="font-bold text-xs text-white">Tokens</span>
                 </div>
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">UX/UI</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">UX/UI</span>
                   <span className="font-bold text-xs text-cyan-200">Tier-1</span>
                 </div>
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">Assets</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">Assets</span>
                   <span className="font-bold text-xs text-white">Full</span>
                 </div>
               </div>
@@ -204,15 +204,15 @@ export default function ServicesHeroSection() {
               {/* Metric boxes row */}
               <div className="grid grid-cols-3 gap-2 mb-5">
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">Growth</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">Growth</span>
                   <span className="font-bold text-xs text-white">Targeted</span>
                 </div>
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">Media</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">Media</span>
                   <span className="font-bold text-xs text-white">Video</span>
                 </div>
                 <div className="rounded-xl bg-white/10 border border-white/15 p-2.5 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-white/70">ROI</span>
+                  <span className="block text-[10px] capitalize font-bold text-white/70">ROI</span>
                   <span className="font-bold text-xs text-cyan-200">Tracked</span>
                 </div>
               </div>

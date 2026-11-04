@@ -127,7 +127,7 @@ function OtherServiceCard({ service }: { service: ServiceDetail }) {
       className="group flex flex-col gap-2 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-md p-5 transition-all"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-block rounded-md bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#0066FF] uppercase tracking-wide">
+        <span className="inline-block rounded-full-md bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#0066FF] uppercase tracking-wide">
           {service.category}
         </span>
         {campaignLabel && (
@@ -170,7 +170,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
 
             {/* Title block */}
             <motion.div variants={fadeUpVariants} initial="hidden" animate="visible">
-              <span className="inline-block rounded-md bg-blue-50 border border-blue-100 px-2.5 py-1 text-[11px] font-bold text-[#0066FF] uppercase tracking-wide mb-3">
+              <span className="inline-block rounded-full-md bg-blue-50 border border-blue-100 px-2.5 py-1 text-[11px] font-bold text-[#0066FF] uppercase tracking-wide mb-3">
                 {service.category}
               </span>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight mb-3">
@@ -275,7 +275,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
             {/* CTA banner */}
             <motion.div
               variants={fadeUpVariants} initial="hidden" whileInView="visible" viewport={defaultViewport}
-              className="rounded-2xl bg-gradient-to-br from-[#0066FF] to-[#004FCC] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5"
+              className="rounded-2xl bg-linear-to-br from-[#0066FF] to-[#004FCC] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5"
             >
               <div>
                 <h3 className="text-lg font-extrabold">Ready to commission this service?</h3>
@@ -318,7 +318,7 @@ export default function ServiceDetailContent({ service, otherServices }: Service
               </div>
 
               <div className="mb-4">
-                <span className="inline-block rounded-md bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#0066FF] uppercase tracking-wide mb-2">
+                <span className="inline-block rounded-full-md bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#0066FF] uppercase tracking-wide mb-2">
                   {service.category}
                 </span>
                 <h2 className="text-lg font-extrabold text-slate-950 leading-snug">{service.title}</h2>
