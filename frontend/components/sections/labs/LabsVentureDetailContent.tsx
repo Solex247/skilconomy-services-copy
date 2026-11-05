@@ -27,17 +27,27 @@ interface LabsVentureDetailContentProps {
 }
 
 export default function LabsVentureDetailContent({
+  slug = "skillrun",
   initialScenario = "public",
 }: LabsVentureDetailContentProps) {
+  void slug;
   const [scenario, setScenario] = React.useState<VentureScenario>(initialScenario);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] pb-24 text-slate-900">
+    <div className="relative min-h-screen bg-[#F8FAFC] pb-24 text-slate-900">
+      {/* ────────────────────────────────────────────────────────────
+          PAGE BACKGROUND AMBIENT GLOW
+         ──────────────────────────────────────────────────────────── */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute top-1/4 -left-48 h-[650px] w-[500px] rounded-full bg-sky-400/15 blur-[140px]" />
+        <div className="absolute top-1/4 -right-48 h-[650px] w-[500px] rounded-full bg-blue-500/15 blur-[140px]" />
+      </div>
+
       {/* ────────────────────────────────────────────────────────────
           SCENARIO 4: ERROR STATE
          ──────────────────────────────────────────────────────────── */}
       {scenario === "error" ? (
-        <Container className="py-24 text-center max-w-xl">
+        <Container className="py-24 text-center max-w-xl relative z-10">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 mb-6">
             <AlertCircle className="h-8 w-8" />
           </div>
@@ -59,7 +69,7 @@ export default function LabsVentureDetailContent({
         /* ────────────────────────────────────────────────────────────
             SCENARIO 3: SKELETON LOADING STATE
            ──────────────────────────────────────────────────────────── */
-        <Container className="max-w-6xl pt-10 sm:pt-14 space-y-8 animate-pulse">
+        <Container className="max-w-6xl pt-10 sm:pt-14 space-y-8 animate-pulse relative z-10">
           <div className="h-4 w-28 bg-slate-200 rounded-full" />
           <div className="flex items-center gap-4">
             <div className="h-10 w-48 bg-slate-200 rounded-lg" />
@@ -73,7 +83,7 @@ export default function LabsVentureDetailContent({
         /* ────────────────────────────────────────────────────────────
             SCENARIOS 1 & 2: PUBLIC / COMING SOON DETAIL VIEW
            ──────────────────────────────────────────────────────────── */
-        <Container className="max-w-6xl pt-8 sm:pt-12">
+        <Container className="max-w-6xl pt-8 sm:pt-12 relative z-10">
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-4">
             <ol className="flex items-center gap-2 text-xs font-medium text-slate-500">
@@ -96,7 +106,7 @@ export default function LabsVentureDetailContent({
             </h1>
             {scenario === "public" ? (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
                 Public
               </span>
             ) : (
@@ -116,19 +126,19 @@ export default function LabsVentureDetailContent({
              ──────────────────────────────────────────────────────── */}
           <section
             aria-label="Venture Core Architecture"
-            className="rounded-3xl border border-slate-200/90 bg-slate-50/70 p-6 sm:p-8 shadow-xs mb-10"
+            className="rounded-3xl border border-slate-200/90 bg-white/95 backdrop-blur-sm p-6 sm:p-8 shadow-xs mb-10"
           >
             {/* Blueprint Header */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-slate-200/80">
-              <div className="flex items-center gap-2.5 font-mono text-xs font-bold text-slate-700">
-                <span className="h-2 w-2 rounded-full bg-blue-600" />
+              <div className="flex items-center gap-2.5 font-mono text-xs font-bold text-slate-800">
+                <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
                 <span>SKILRUN_CORE_ENGINE // ARCHITECTURE V0.9</span>
               </div>
               <div className="flex items-center gap-2 font-mono text-[10px] font-semibold">
-                <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
+                <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-slate-600">
                   STATUS : COMPILED
                 </span>
-                <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
+                <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-slate-600">
                   SANDBOX: LABS_ISOLATED
                 </span>
               </div>
@@ -141,7 +151,7 @@ export default function LabsVentureDetailContent({
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
                     <span className="font-bold text-slate-500 uppercase tracking-wider">LAYER .01</span>
-                    <Layers className="h-4 w-4 text-blue-500" />
+                    <Layers className="h-4 w-4 text-sky-500" />
                   </div>
                   <h3 className="text-sm font-bold text-slate-900 mb-1.5">
                     Telemetry Pipeline
@@ -157,8 +167,8 @@ export default function LabsVentureDetailContent({
               </div>
 
               {/* Layer .02: Blueprint Kernel */}
-              <div className="rounded-2xl border-2 border-blue-500/80 bg-blue-50/40 p-5 shadow-xs flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute top-0 right-0 h-10 w-10 bg-linear-to-bl from-blue-200 to-transparent pointer-events-none" />
+              <div className="rounded-2xl border-2 border-blue-500/80 bg-linear-to-b from-blue-50/70 via-blue-50/40 to-white p-5 shadow-xs flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-0 right-0 h-10 w-10 bg-linear-to-bl from-blue-200/60 to-transparent pointer-events-none" />
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono text-blue-600 mb-3">
                     <span className="font-bold uppercase tracking-wider">BLUEPRINT KERNEL</span>
@@ -177,8 +187,8 @@ export default function LabsVentureDetailContent({
                     <span className="text-slate-500">EFFICIENCY INDEX</span>
                     <span className="text-blue-700 font-bold">OPTIMAL</span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-blue-200 overflow-hidden">
-                    <div className="h-full w-[85%] bg-blue-600 rounded-full" />
+                  <div className="h-1.5 w-full rounded-full bg-blue-100 overflow-hidden">
+                    <div className="h-full w-[85%] bg-linear-to-r from-blue-600 to-sky-500 rounded-full" />
                   </div>
                 </div>
               </div>
@@ -188,7 +198,7 @@ export default function LabsVentureDetailContent({
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
                     <span className="font-bold text-slate-500 uppercase tracking-wider">LAYER .03</span>
-                    <Shield className="h-4 w-4 text-blue-500" />
+                    <Shield className="h-4 w-4 text-sky-600" />
                   </div>
                   <h3 className="text-sm font-bold text-slate-900 mb-1.5">
                     Enterprise Interface
@@ -256,12 +266,12 @@ export default function LabsVentureDetailContent({
 
             {/* Action button */}
             {scenario === "public" ? (
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs px-5 shadow-sm">
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs px-5 shadow-sm rounded-xl">
                 Visit [PENDING]
                 <ExternalLink className="h-3.5 w-3.5 ml-1.5" />
               </Button>
             ) : (
-              <Button disabled variant="outline" className="border-slate-200 text-slate-400 text-xs">
+              <Button disabled variant="outline" className="border-slate-200 text-slate-400 text-xs rounded-xl">
                 <Lock className="h-3.5 w-3.5 mr-1.5" />
                 Access Restricted (Coming Soon)
               </Button>
@@ -450,7 +460,7 @@ export default function LabsVentureDetailContent({
                 Skilconomy Labs pairs strategic advisory with high-velocity engineering squads to architect, test, and ship mission-critical software solutions.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs px-6 shadow-sm">
+                <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs px-6 shadow-sm rounded-xl">
                   <Link href="/contact">
                     Request a consultation
                   </Link>

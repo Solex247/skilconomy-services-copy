@@ -52,7 +52,7 @@ const FALLBACK_LABS: LabsContent = {
       description:
         "Next-generation fitness experience connecting physical activity with digital incentives, verifiable milestones, and real-time telemetry.",
       actionText: "Learn more",
-      href: "/contact?subject=Sci%20Run",
+      href: "/labs/skillrun ",
       metrics: [
         { label: "Telemetry Sync", value: "Realtime" },
         { label: "Cohort", value: "Alpha 2026" },

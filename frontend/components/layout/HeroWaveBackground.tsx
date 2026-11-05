@@ -2,7 +2,11 @@ import React from "react";
 
 const LINE_COUNT = 120;
 
-export default function HeroWaveBackground() {
+export default function HeroWaveBackground({
+  animated = false,
+}: {
+  animated?: boolean;
+}) {
   const contourLines = Array.from({ length: LINE_COUNT }, (_, i) => {
     const t = i / (LINE_COUNT - 1);
     const offset = t * 330;
@@ -85,6 +89,14 @@ export default function HeroWaveBackground() {
           `,
         }}
       />
+
+      {animated && (
+        <>
+          <div className="home-hero-aurora home-hero-aurora--one" />
+          <div className="home-hero-aurora home-hero-aurora--two" />
+          <div className="home-hero-light-sweep" />
+        </>
+      )}
 
       <svg
         className="absolute inset-0 h-full w-full"

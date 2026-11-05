@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   ArrowLeft,
   Share2,
@@ -16,6 +15,9 @@ import {
   Cpu,
   Workflow,
   Sparkles,
+  Database,
+  Network,
+  Terminal,
 } from "lucide-react";
 
 interface InsightArticleDetailContentProps {
@@ -37,11 +39,19 @@ export default function InsightArticleDetailContent({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] pb-24 text-slate-900">
+    <div className="relative min-h-screen bg-[#F8FAFC] pb-24 text-slate-900">
+      {/* ────────────────────────────────────────────────────────────
+          PAGE BACKGROUND AMBIENT GLOW
+         ──────────────────────────────────────────────────────────── */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute top-1/4 -left-48 h-[650px] w-[500px] rounded-full bg-sky-400/15 blur-[140px]" />
+        <div className="absolute top-1/4 -right-48 h-[650px] w-[500px] rounded-full bg-blue-500/15 blur-[140px]" />
+      </div>
+
       {/* ────────────────────────────────────────────────────────────
           1. ARTICLE HEADER & BREADCRUMBS
          ──────────────────────────────────────────────────────────── */}
-      <header className="border-b border-slate-200/80 bg-white pt-10 pb-12 sm:pt-14 sm:pb-14">
+      <header className="pt-10 sm:pt-14 relative z-10">
         <Container className="max-w-4xl">
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-4">
@@ -67,7 +77,7 @@ export default function InsightArticleDetailContent({
           </nav>
 
           {/* Category Badge */}
-          <div className="mb-4">
+          <div className="mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
               Technology
             </span>
@@ -79,7 +89,7 @@ export default function InsightArticleDetailContent({
           </h1>
 
           {/* Author & Meta Row */}
-          <div className="mt-6 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-6 pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-tr from-blue-700 to-indigo-600 text-white font-bold text-sm shadow-sm ring-2 ring-white">
                 MC
@@ -96,7 +106,7 @@ export default function InsightArticleDetailContent({
                   <span>October 23, 2024</span>
                   <span>•</span>
                   <Clock className="h-3.5 w-3.5" />
-                  <span>5 min read</span>
+                  <span>Est. 6 min read</span>
                 </div>
               </div>
             </div>
@@ -105,12 +115,12 @@ export default function InsightArticleDetailContent({
               variant="outline"
               size="sm"
               onClick={handleCopyLink}
-              className="text-xs border-slate-200 hover:bg-slate-50 gap-1.5"
+              className="text-xs border-slate-200 bg-white hover:bg-slate-50 gap-1.5 rounded-full px-4 shadow-2xs"
             >
               {copiedLink ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-emerald-600" />
-                  <span>Copied</span>
+                  <span>Link Copied</span>
                 </>
               ) : (
                 <>
@@ -124,118 +134,211 @@ export default function InsightArticleDetailContent({
       </header>
 
       {/* ────────────────────────────────────────────────────────────
-          2. ARTICLE BODY WITH ARCHITECTURE DIAGRAM
+          2. ARTICLE BODY WITH DETAILED ARCHITECTURE SCHEMATIC
          ──────────────────────────────────────────────────────────── */}
-      <main className="mt-10 sm:mt-12">
+      <main className="mt-8 sm:mt-10 relative z-10">
         <Container className="max-w-4xl">
-          {/* FEATURED SCHEMATIC / ARCHITECTURE DIAGRAM CARD */}
-          <figure className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm mb-12 overflow-hidden">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8 relative">
+          {/* FEATURED SCHEMATIC / ARCHITECTURE DIAGRAM CARD (MATCHING FIGURE 1.0) */}
+          <figure className="rounded-3xl border border-slate-200/90 bg-white p-4 sm:p-6 shadow-xs mb-12 overflow-hidden">
+            <div className="rounded-2xl border border-slate-200/90 bg-[#FAFBFD] p-5 sm:p-7 relative overflow-hidden">
               {/* Diagram Header Bar */}
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-slate-800">
-                  <Cpu className="h-4 w-4 text-blue-600" />
-                  <span>Skilconomy Enterprise Architecture Stack [Light Mode]</span>
+              <div className="flex items-center justify-between pb-4 border-b border-slate-200/90 mb-6">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                  <div className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-600 text-white font-mono text-[10px]">
+                    S
+                  </div>
+                  <span className="font-semibold tracking-tight">Skilconomy</span>
                 </div>
-                <div className="flex items-center gap-2 font-mono text-[10px] text-slate-500">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  <span>KERNEL: ACTIVE</span>
+                <div className="font-mono text-[11px] text-slate-400">
+                  Single Article Page (Light mode)
                 </div>
               </div>
 
-              {/* 3 Domain Clusters Diagram */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* Cluster 1: Ingestion */}
-                <div className="rounded-xl border border-slate-200 bg-white p-4 text-center space-y-2 shadow-xs">
-                  <div className="text-[10px] font-mono font-bold uppercase text-slate-400">DOMAIN 01</div>
-                  <h4 className="text-xs font-bold text-slate-900">Ingestion Services</h4>
-                  <div className="py-2 px-3 rounded-lg bg-blue-50/70 border border-blue-100 text-[11px] font-mono text-blue-800">
-                    Telemetry Stream &amp; API Mesh
+              {/* ARCHITECTURE SYSTEM SCHEMATIC NODES */}
+              <div className="space-y-4">
+                {/* Layer 1: Ingestion & API Edge */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                  <div className="md:col-span-3 rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                      CLIENT INGRESS
+                    </span>
+                    <span className="text-xs font-bold text-slate-800 block">
+                      Client Apps &amp; SDKs
+                    </span>
+                    <span className="text-[10px] text-slate-500 font-mono mt-0.5 block">
+                      HTTP/3 • gRPC • WebSockets
+                    </span>
                   </div>
-                  <p className="text-[10px] text-slate-500 leading-tight">
-                    Adaptive ingress buffers with sub-millisecond edge parsing.
-                  </p>
+
+                  <div className="hidden md:flex md:col-span-1 justify-center text-slate-300 font-mono text-xs">
+                    →
+                  </div>
+
+                  <div className="md:col-span-4 rounded-xl border border-blue-200 bg-blue-50/70 p-3 text-center shadow-2xs">
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-blue-600 block mb-1">
+                      EDGE GATEWAY &amp; AUTH
+                    </span>
+                    <span className="text-xs font-bold text-blue-950 block">
+                      Telemetry &amp; Ingestion Mesh
+                    </span>
+                    <span className="text-[10px] text-slate-600 font-mono mt-0.5 block">
+                      Rate Limiter • Sub-ms Buffers
+                    </span>
+                  </div>
+
+                  <div className="hidden md:flex md:col-span-1 justify-center text-slate-300 font-mono text-xs">
+                    →
+                  </div>
+
+                  <div className="md:col-span-3 rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                      EVENT DISPATCH
+                    </span>
+                    <span className="text-xs font-bold text-slate-800 block">
+                      Stateless Event Loop
+                    </span>
+                    <span className="text-[10px] text-slate-500 font-mono mt-0.5 block">
+                      Contract Verification
+                    </span>
+                  </div>
                 </div>
 
-                {/* Cluster 2: Arbitration */}
-                <div className="rounded-xl border-2 border-blue-600 bg-blue-50/50 p-4 text-center space-y-2 shadow-xs">
-                  <div className="text-[10px] font-mono font-bold uppercase text-blue-600">DOMAIN 02 (CORE)</div>
-                  <h4 className="text-xs font-bold text-blue-950">Arbitration Kernel</h4>
-                  <div className="py-2 px-3 rounded-lg bg-white border border-blue-200 text-[11px] font-mono text-blue-900 font-bold">
-                    Deterministic State Engine
+                {/* Layer 2: Core Deterministic Kernel (Highlighted) */}
+                <div className="rounded-2xl border-2 border-blue-600 bg-linear-to-r from-blue-50/80 via-white to-blue-50/60 p-5 shadow-xs relative">
+                  <div className="flex flex-wrap items-center justify-between pb-3 border-b border-blue-100 gap-2 mb-4">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
+                      <span className="font-mono text-xs font-bold text-blue-950">
+                        ARBITRATION KERNEL // DETERMINISTIC STATE ENGINE
+                      </span>
+                    </div>
+                    <span className="rounded-full bg-blue-600 text-white text-[10px] font-mono font-semibold px-2.5 py-0.5">
+                      IDEMPOTENT LOOP : OPTIMAL
+                    </span>
                   </div>
-                  <p className="text-[10px] text-slate-600 leading-tight">
-                    Idempotent transaction logic and zero-loss dispatch queue.
-                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="rounded-xl border border-blue-200/80 bg-white p-3 text-center">
+                      <div className="text-[9px] font-mono text-blue-600 font-bold uppercase mb-1">
+                        STATE ENGINE
+                      </div>
+                      <div className="text-xs font-bold text-slate-900">
+                        Zero-Loss Dispatch
+                      </div>
+                      <div className="text-[10px] text-slate-500 mt-0.5">
+                        Guaranteed Delivery
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-blue-200/80 bg-white p-3 text-center">
+                      <div className="text-[9px] font-mono text-blue-600 font-bold uppercase mb-1">
+                        EXECUTION PIPELINE
+                      </div>
+                      <div className="text-xs font-bold text-slate-900">
+                        Micro-Service Mesh
+                      </div>
+                      <div className="text-[10px] text-slate-500 mt-0.5">
+                        Stateless Contract
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-blue-200/80 bg-white p-3 text-center">
+                      <div className="text-[9px] font-mono text-blue-600 font-bold uppercase mb-1">
+                        AUDIT &amp; VALIDATION
+                      </div>
+                      <div className="text-xs font-bold text-slate-900">
+                        Continuous Harness
+                      </div>
+                      <div className="text-[10px] text-slate-500 mt-0.5">
+                        Zero-Drift Compliance
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Cluster 3: Data Services */}
-                <div className="rounded-xl border border-slate-200 bg-white p-4 text-center space-y-2 shadow-xs">
-                  <div className="text-[10px] font-mono font-bold uppercase text-slate-400">DOMAIN 03</div>
-                  <h4 className="text-xs font-bold text-slate-900">Data Services</h4>
-                  <div className="py-2 px-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-800">
-                    PostgreSQL &amp; Event Sink
+                {/* Layer 3: Persistence, Storage & Observability */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="rounded-xl border border-slate-200 bg-white p-3.5 flex items-center justify-between shadow-2xs">
+                    <div className="flex items-center gap-3">
+                      <Database className="h-4 w-4 text-slate-600 shrink-0" />
+                      <div>
+                        <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">
+                          PERSISTENCE LAYER
+                        </span>
+                        <span className="text-xs font-bold text-slate-800">
+                          PostgreSQL &amp; Event Sink
+                        </span>
+                      </div>
+                    </div>
+                    <span className="font-mono text-[10px] text-emerald-600 font-semibold bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                      SYNCED
+                    </span>
                   </div>
-                  <p className="text-[10px] text-slate-500 leading-tight">
-                    Cryptographic audit trails and synchronized client storage.
-                  </p>
-                </div>
-              </div>
 
-              {/* Data Flow Indicator */}
-              <div className="mt-5 pt-3 border-t border-slate-200/80 flex items-center justify-between text-[10px] font-mono text-slate-500">
-                <span className="flex items-center gap-1.5">
-                  <Workflow className="h-3 w-3 text-blue-600" />
-                  Unified Telemetry Pipeline Loop
-                </span>
-                <span>LATENCY: &lt; 4.2ms</span>
+                  <div className="rounded-xl border border-slate-200 bg-white p-3.5 flex items-center justify-between shadow-2xs">
+                    <div className="flex items-center gap-3">
+                      <Workflow className="h-4 w-4 text-blue-600 shrink-0" />
+                      <div>
+                        <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">
+                          TELEMETRY BUS
+                        </span>
+                        <span className="text-xs font-bold text-slate-800">
+                          Real-time System Observability
+                        </span>
+                      </div>
+                    </div>
+                    <span className="font-mono text-[10px] text-blue-600 font-semibold bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+                      &lt; 3.8ms
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Caption */}
-            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-mono">
-              <span>Figure 1.0 — Conceptual runtime architecture for modular enterprise systems.</span>
+            {/* Caption Row */}
+            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-mono px-1">
+              <span>Figure 1.0 — Conceptual runtime architecture for modular enterprise platforms.</span>
               <span className="font-semibold text-slate-700">OBSERVATION REVISION: V1.04</span>
             </figcaption>
           </figure>
 
           {/* ARTICLE PROSE CONTENT */}
-          <article className="prose prose-slate max-w-none space-y-8 text-sm sm:text-base leading-relaxed text-slate-700">
+          <article className="space-y-8 text-sm sm:text-base leading-relaxed text-slate-700">
             {/* Lead paragraph */}
             <p className="text-base sm:text-lg leading-relaxed text-slate-800 font-medium">
-              Modern enterprise platforms frequently confront execution friction not from deficient raw throughput, but from systemic misalignments embedded deep within orchestration pathways. When organizations expand capabilities without rigorous architectural coherence, proceeding scaling compound existing operational demands.
+              Modern enterprise platforms frequently confront execution friction not from deficient raw throughput, but from systemic misalignments embedded deep within orchestration pathways. When organizations expand capabilities without rigorous architectural coherence, preventability compounds across operational domains.
             </p>
 
             {/* Section 1 */}
-            <section className="space-y-4">
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 pt-4">
+            <section className="space-y-4 pt-2">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
                 Deconstructing Systemic Bottlenecks in Modern Workflows
               </h2>
               <p>
-                At state topology begins with modern distributed systems, it is tempting to focus purely on service interfaces and representational transitions. In practice, however, systemic fragility emerges from unmonitored logging paradigms and improperly isolated dependent services, rather than neglecting the holistic boundary constraints under continuous workload stresses.
+                At data topology governance must be situated, it is tempting to focus purely on service interfaces and representational transitions. In practice, however, systemic fragility emerges from unmonitored logging paradigms and improperly isolated dependent services, rather than respecting the holistic boundary constraints under continuous workload stresses.
               </p>
               <p>
                 Establishing verifiable resilience requires decoupling routine transactions execution from structural business rules. To sustain reliable performance at scale, modern enterprise systems prioritize three fundamental architectural primitives:
               </p>
 
-              {/* 3 Primitives with Custom Icons */}
+              {/* 3 Primitives with Custom Numbered Indicators */}
               <div className="space-y-3.5 my-6">
-                <div className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
-                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700 font-bold text-xs">
+                <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-blue-50 border border-blue-200 text-blue-700 font-bold text-xs">
                     01
                   </div>
                   <div>
                     <strong className="block text-slate-950 font-bold text-sm">
-                      Structural modularity:
+                      Structural abstraction layers:
                     </strong>
                     <span className="text-xs sm:text-sm text-slate-600">
-                      Separating ingestion loops from transactional domains to ensure edge peaks never throttle state reconciliation.
+                      Separating data streaming from transaction domains to guarantee high concurrency without state corruption.
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
-                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 font-bold text-xs">
+                <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs">
                     02
                   </div>
                   <div>
@@ -243,13 +346,13 @@ export default function InsightArticleDetailContent({
                       Deterministic state machines:
                     </strong>
                     <span className="text-xs sm:text-sm text-slate-600">
-                      Guaranteeing idempotency across distributed networks and preventing cascading re-execution loops.
+                      Guaranteeing idempotency across distributed networks and eliminating duplicate message processing.
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
-                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-cyan-100 text-cyan-800 font-bold text-xs">
+                <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-800 font-bold text-xs">
                     03
                   </div>
                   <div>
@@ -257,30 +360,30 @@ export default function InsightArticleDetailContent({
                       Continuous validation harness:
                     </strong>
                     <span className="text-xs sm:text-sm text-slate-600">
-                      Ensuring zero-drift compliance with enterprise policies and automated anomaly isolation.
+                      Ensuring zero-drift compliance with enterprise policies through automated telemetry probes.
                     </span>
                   </div>
                 </div>
               </div>
             </section>
 
-            {/* PULL QUOTE CALLOUT BOX */}
+            {/* PULL QUOTE CALLOUT BOX (MATCHING REFERENCE EXACTLY) */}
             <div className="my-10 rounded-3xl border-l-4 border-blue-600 bg-linear-to-r from-blue-50/70 via-blue-50/40 to-transparent p-7 sm:p-9 shadow-xs">
               <blockquote className="text-base sm:text-lg font-bold italic text-slate-900 leading-relaxed">
-                &ldquo;Systemic capability is not simply the accumulation of software tools, but the deliberate alignment of verifiable architectures and disciplined engineering craft.&rdquo;
+                &ldquo;Systemic capability is not simply the accumulation of software tools, but the deliberate alignment of verifiable architecture and disciplined engineering craft.&rdquo;
               </blockquote>
-              <cite className="mt-3 block text-xs font-semibold text-blue-700 not-italic uppercase tracking-wider">
-                — Enterprise Architecture Case Sheet, Skilconomy Framework
+              <cite className="mt-3 block text-xs font-semibold text-blue-700 not-italic uppercase tracking-wider font-mono">
+                — Enterprise Architecture Governance Guild, Skilconomy Research
               </cite>
             </div>
 
             {/* Section 2 */}
-            <section className="space-y-4">
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 pt-2">
+            <section className="space-y-4 pt-2">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
                 Frameworks for Sustainable Execution
               </h2>
               <p>
-                Transitioning toward high-reliability operation demands that engineering teams move from reactive patch deployments to localized isolating refinement. Systems must be engineered such that catastrophic faults are transformed into a grace of dip in graded states, preserving foundations system integrity even under extreme demand spikes.
+                Transitioning toward high-reliability operations demands that engineering teams move from reactive patch deployment to localized architectural refinement. Systems must be engineered such that catastrophic faults are transformed into a graceful dip in graded states, preserving foundations system integrity even under extreme demand spikes.
               </p>
               <p>
                 By implementing unified observation conduits alongside modular delivery kernels, performance architects empower organizations to accelerate capability delivery while simultaneously minimizing long-term structural entropy.
@@ -288,8 +391,8 @@ export default function InsightArticleDetailContent({
             </section>
 
             {/* BOTTOM ARTICLE ACTIONS */}
-            <div className="mt-12 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 not-prose">
-              <Button variant="outline" asChild className="text-xs border-slate-200 hover:bg-slate-50">
+            <div className="mt-12 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+              <Button variant="outline" asChild className="text-xs border-slate-200 bg-white hover:bg-slate-50 rounded-full px-5">
                 <Link href="/insights">
                   <ArrowLeft className="h-3.5 w-3.5 mr-1.5" />
                   Back to all insights
@@ -300,7 +403,7 @@ export default function InsightArticleDetailContent({
                 variant="outline"
                 size="sm"
                 onClick={handleCopyLink}
-                className="text-xs border-slate-200 hover:bg-slate-50 gap-1.5"
+                className="text-xs border-slate-200 bg-white hover:bg-slate-50 gap-1.5 rounded-full px-4"
               >
                 {copiedLink ? (
                   <>
@@ -310,7 +413,7 @@ export default function InsightArticleDetailContent({
                 ) : (
                   <>
                     <Copy className="h-3.5 w-3.5 text-slate-600" />
-                    <span>Copy Link</span>
+                    <span>Copy link</span>
                   </>
                 )}
               </Button>
@@ -320,9 +423,9 @@ export default function InsightArticleDetailContent({
       </main>
 
       {/* ────────────────────────────────────────────────────────────
-          3. "MORE INSIGHTS" SECTION (3 Cards)
+          3. "MORE INSIGHTS" SECTION (3 Cards Grid)
          ──────────────────────────────────────────────────────────── */}
-      <section aria-labelledby="more-insights-heading" className="mt-20 sm:mt-24">
+      <section aria-labelledby="more-insights-heading" className="mt-20 sm:mt-24 relative z-10">
         <Container className="max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
@@ -330,12 +433,12 @@ export default function InsightArticleDetailContent({
                 More insights
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                Continue exploring research and technical analysis.
+                Curated perspective on enterprise-scale software systems
               </p>
             </div>
             <Link
               href="/insights"
-              className="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+              className="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1 hover:underline"
             >
               View complete archive
               <ArrowRight className="h-3.5 w-3.5" />
@@ -346,75 +449,146 @@ export default function InsightArticleDetailContent({
             {/* Card 1: Systems */}
             <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs flex flex-col justify-between transition-all hover:shadow-md">
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold text-blue-700">
-                    Systems
-                  </span>
-                  <Badge variant="outline" className="text-[10px] text-slate-400 border-slate-200">
-                    Sample
-                  </Badge>
+                {/* SVG Visual Thumbnail: Architecture Schematic */}
+                <div className="relative h-44 w-full rounded-2xl overflow-hidden bg-linear-to-br from-slate-900 via-slate-800 to-blue-950 p-4 flex flex-col justify-between mb-5 border border-slate-800">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-300">
+                      <Terminal className="h-3 w-3 text-sky-400" />
+                      <span>SCHEMATIC // V1.0</span>
+                    </div>
+                    <span className="rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2 py-0.5 text-[10px] font-bold">
+                      Systems
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5 font-mono text-[9px] text-slate-400">
+                    <div className="flex items-center justify-between bg-white/5 p-1.5 rounded-lg border border-white/10">
+                      <span>Telemetry.Ingest()</span>
+                      <span className="text-emerald-400">PASS</span>
+                    </div>
+                    <div className="flex items-center justify-between bg-white/5 p-1.5 rounded-lg border border-white/10">
+                      <span>Kernel.Arbitrate()</span>
+                      <span className="text-sky-400">SYNC</span>
+                    </div>
+                  </div>
+
+                  <span className="text-[10px] font-mono text-slate-400">By Sophia Taylor</span>
                 </div>
+
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-semibold text-slate-500">By Sophia Taylor</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                    Sample
+                  </span>
+                </div>
+
                 <h3 className="text-base font-bold text-slate-950 mb-2">
                   [PENDING: article title]
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
-                  An architecture framework for evaluating structured governance protocols and adaptive workflows.
+                  An architectural framework detailing distributed governance protocols across enterprise workflows...
                 </p>
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                 <span className="font-semibold text-slate-800">Elena Martinez</span>
-                <span>October 19, 2024</span>
+                <span>Oct 24, 2024</span>
               </div>
             </div>
 
             {/* Card 2: Training */}
             <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs flex flex-col justify-between transition-all hover:shadow-md">
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-0.5 text-[10px] font-bold text-cyan-800">
-                    Training
-                  </span>
-                  <Badge variant="outline" className="text-[10px] text-slate-400 border-slate-200">
-                    Sample
-                  </Badge>
+                {/* SVG Visual Thumbnail: Boardroom / Executive Team */}
+                <div className="relative h-44 w-full rounded-2xl overflow-hidden bg-linear-to-br from-blue-950 via-indigo-900 to-slate-900 p-4 flex flex-col justify-between mb-5 border border-indigo-900/60">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-300">
+                      <Network className="h-3 w-3 text-cyan-400" />
+                      <span>TEAM OBSIDIAN</span>
+                    </div>
+                    <span className="rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 px-2 py-0.5 text-[10px] font-bold">
+                      Training
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5 font-mono text-[9px] text-slate-400">
+                    <div className="bg-white/5 p-2 rounded-lg border border-white/10 text-center">
+                      <span className="text-white font-bold text-[11px] block">ENGINEERING COHORT</span>
+                      <span className="text-cyan-300 text-[9px]">Advanced Systems Execution</span>
+                    </div>
+                  </div>
+
+                  <span className="text-[10px] font-mono text-slate-400">Executive Commentary</span>
                 </div>
+
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-semibold text-slate-500">Executive Commentary</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                    Sample
+                  </span>
+                </div>
+
                 <h3 className="text-base font-bold text-slate-950 mb-2">
                   [PENDING: article title]
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
-                  Methodologies for systematically leveling software engineering squads across advanced systems.
+                  Methodologies for systematic observability and software engineering rigor across scale-stage...
                 </p>
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                 <span className="font-semibold text-slate-800">Bamidele Adeleke</span>
-                <span>October 15, 2024</span>
+                <span>Oct 20, 2024</span>
               </div>
             </div>
 
             {/* Card 3: Labs */}
             <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs flex flex-col justify-between transition-all hover:shadow-md">
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-purple-200 bg-purple-50 px-2.5 py-0.5 text-[10px] font-bold text-purple-700">
-                    Labs
-                  </span>
-                  <Badge variant="outline" className="text-[10px] text-slate-400 border-slate-200">
-                    Sample
-                  </Badge>
+                {/* SVG Visual Thumbnail: Network Graph */}
+                <div className="relative h-44 w-full rounded-2xl overflow-hidden bg-linear-to-br from-slate-950 via-purple-950 to-blue-950 p-4 flex flex-col justify-between mb-5 border border-purple-900/50">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-300">
+                      <Cpu className="h-3 w-3 text-purple-400" />
+                      <span>DISTRIBUTED MESH</span>
+                    </div>
+                    <span className="rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30 px-2 py-0.5 text-[10px] font-bold">
+                      Labs
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5 font-mono text-[9px] text-slate-400">
+                    <div className="flex items-center justify-between bg-white/5 p-1.5 rounded-lg border border-white/10">
+                      <span>Throughput.Cluster()</span>
+                      <span className="text-purple-300">OPTIMAL</span>
+                    </div>
+                    <div className="flex items-center justify-between bg-white/5 p-1.5 rounded-lg border border-white/10">
+                      <span>ZeroTrust.Verify()</span>
+                      <span className="text-emerald-400">TRUE</span>
+                    </div>
+                  </div>
+
+                  <span className="text-[10px] font-mono text-slate-400">Lab Release</span>
                 </div>
+
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-semibold text-slate-500">Lab Release</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                    Sample
+                  </span>
+                </div>
+
                 <h3 className="text-base font-bold text-slate-950 mb-2">
                   [PENDING: article title]
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
-                  Experimental findings on micro-service throughput thresholds when orchestrated under zero-trust.
+                  Experimental findings on horizontal throughput limits within orchestrated multi-tenant environments...
                 </p>
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                 <span className="font-semibold text-slate-800">Aria Vance</span>
-                <span>October 10, 2024</span>
+                <span>Oct 16, 2024</span>
               </div>
             </div>
           </div>
@@ -422,13 +596,13 @@ export default function InsightArticleDetailContent({
       </section>
 
       {/* ────────────────────────────────────────────────────────────
-          4. ENTERPRISE ADVISORY CTA BANNER
+          4. ENTERPRISE ADVISORY CTA BANNER (MATCHING REFERENCE EXACTLY)
          ──────────────────────────────────────────────────────────── */}
-      <section aria-labelledby="insights-cta-heading" className="mt-20">
+      <section aria-labelledby="insights-cta-heading" className="mt-20 relative z-10">
         <Container className="max-w-4xl">
           <div className="rounded-3xl border border-blue-100 bg-linear-to-r from-blue-50/70 via-white to-blue-50/60 p-8 sm:p-12 text-center shadow-sm">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 mb-4">
-              <Sparkles className="h-3 w-3" />
+              <Sparkles className="h-3.5 w-3.5" />
               Enterprise Advisory
             </span>
 
@@ -441,7 +615,7 @@ export default function InsightArticleDetailContent({
             </p>
 
             <div className="mt-6">
-              <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs px-6 shadow-sm">
+              <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs px-6 shadow-sm rounded-xl">
                 <Link href="/contact">
                   Request a consultation
                   <ArrowRight className="h-3.5 w-3.5 ml-1.5" />

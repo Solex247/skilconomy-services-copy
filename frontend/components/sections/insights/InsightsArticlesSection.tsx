@@ -218,7 +218,7 @@ export default function InsightsArticlesSection() {
                     </div>
 
                     <Link
-                      href="/contact"
+                      href="/insights/InsightsPageContent"
                       className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0066FF] hover:text-[#0052CC] transition-colors"
                     >
                       <ArrowRight className="h-3 w-3" />

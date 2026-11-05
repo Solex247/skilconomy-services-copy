@@ -546,3 +546,87 @@
 .sk-marquee-track-fast:hover {
    animation-play-state: paused;
 }
+
+/* ============================================================
+   HOMEPAGE HERO AURORA
+   ============================================================ */
+.home-hero-aurora {
+   position: absolute;
+   inset: -28%;
+   pointer-events: none;
+   mix-blend-mode: screen;
+   filter: blur(56px);
+   will-change: transform, opacity;
+}
+
+.home-hero-aurora--one {
+   background:
+      radial-gradient(ellipse at 34% 40%, rgba(39, 223, 239, 0.34), transparent 34%),
+      radial-gradient(ellipse at 72% 62%, rgba(52, 112, 255, 0.42), transparent 42%);
+   animation: home-hero-aurora-one 26s ease-in-out infinite alternate;
+}
+
+.home-hero-aurora--two {
+   background:
+      radial-gradient(ellipse at 68% 28%, rgba(115, 245, 255, 0.24), transparent 30%),
+      radial-gradient(ellipse at 22% 78%, rgba(30, 115, 255, 0.32), transparent 40%);
+   animation: home-hero-aurora-two 34s ease-in-out infinite alternate;
+}
+
+.home-hero-light-sweep {
+   position: absolute;
+   inset: -45% -30%;
+   pointer-events: none;
+   background: linear-gradient(
+      112deg,
+      transparent 42%,
+      rgba(93, 229, 255, 0.03) 48%,
+      rgba(224, 252, 255, 0.16) 50%,
+      rgba(93, 229, 255, 0.04) 52%,
+      transparent 58%
+   );
+   opacity: 0.7;
+   will-change: transform;
+   animation: home-hero-light-sweep 30s ease-in-out infinite alternate;
+}
+
+@keyframes home-hero-aurora-one {
+   from {
+      transform: translate3d(-3%, -2%, 0) scale(0.94);
+      opacity: 0.55;
+   }
+
+   to {
+      transform: translate3d(3%, 2%, 0) scale(1.08);
+      opacity: 0.9;
+   }
+}
+
+@keyframes home-hero-aurora-two {
+   from {
+      transform: translate3d(3%, 2%, 0) scale(1.06);
+      opacity: 0.45;
+   }
+
+   to {
+      transform: translate3d(-3%, -2%, 0) scale(0.96);
+      opacity: 0.8;
+   }
+}
+
+@keyframes home-hero-light-sweep {
+   from {
+      transform: translate3d(-5%, 0, 0);
+   }
+
+   to {
+      transform: translate3d(5%, 0, 0);
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .home-hero-aurora,
+   .home-hero-light-sweep {
+      animation: none;
+   }
+}
