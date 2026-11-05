@@ -81,7 +81,7 @@ function validateNextUrl(next) {
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
-    const hostname = parsed.hostname.tocapitalize();
+    const hostname = parsed.hostname.toLowerCase();
     if (hostname === "skilconomy.com" || hostname.endsWith(".skilconomy.com")) {
       return trimmed;
     }

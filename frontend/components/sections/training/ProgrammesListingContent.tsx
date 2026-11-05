@@ -7,9 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
   Sparkles,
-  Clock,
   Calendar,
-  CheckCircle2,
   Lock,
   ArrowRight,
   ChevronDown,
@@ -17,9 +15,7 @@ import {
   Code,
   Megaphone,
   Palette,
-  ExternalLink,
   Shield,
-  HelpCircle,
 } from "lucide-react";
 import TrainingApplyModal from "@/components/sections/training/TrainingApplyModal";
 

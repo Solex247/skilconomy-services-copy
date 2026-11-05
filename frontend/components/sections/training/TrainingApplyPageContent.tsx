@@ -4,14 +4,11 @@ import * as React from "react";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   Calendar,
-  CheckCircle2,
   Lock,
   ArrowRight,
   Shield,
-  HelpCircle,
   ExternalLink,
   Sparkles,
   Layers,
