@@ -1,4 +1,6 @@
 # Environment variables and secrets
+.env
+.env.*
 !.env.example
 
 # Node / Next.js (frontend)
@@ -29,6 +31,7 @@ htmlcov/
 docker-compose.override.yml
 
 # Editors and OS files
+.vscode/
 .idea/
 .DS_Store
 Thumbs.db
@@ -36,4 +39,3 @@ Thumbs.db
 branch_structure.json
 temp_auto_push.bat
 temp_interactive_push.bat
-config.bat
