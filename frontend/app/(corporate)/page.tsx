@@ -64,7 +64,7 @@ export default async function CorporateHomePage() {
          ============================================================ */}
       <section className="relative overflow-hidden pt-28 sm:pt-36 md:pt-40 pb-24 md:pb-32 text-center">
         {/* Dynamic 3D Contour Wave Pattern Background */}
-        <HeroWaveBackground />
+        <HeroWaveBackground animated />
 
         <Container className="relative z-10">
           <HeroContent />
