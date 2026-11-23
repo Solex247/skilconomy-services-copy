@@ -1,0 +1,917 @@
+// Skilconomy Phase 1 MVP: complete data model (DRAFT for review, see prisma/SCHEMA_NOTES.md).
+//
+// Conventions
+//  - Prisma 7: the connection URL lives in prisma.config.ts, the driver adapter in PrismaService.
+//  - IDs are UUIDv7 (time-ordered, good index locality). Timestamps are UTC (timestamptz).
+//  - Money is Decimal(12,2), never Float. Currency is an ISO-4217 code.
+//  - Tables are snake_case plural (@@map); columns keep Prisma's camelCase names.
+//  - Users and financial/admission history are never hard-deleted: foreign keys to them are
+//    RESTRICT. Child rows that cannot exist alone (sessions, tokens, price history) CASCADE.
+//  - Rules Prisma cannot express (CHECK constraints, immutable audit log) live in
+//    prisma/manual/constraints.sql and are appended to the first migration.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum UserType {
+  STAFF
+  STUDENT
+
+  @@map("user_type")
+}
+
+enum UserStatus {
+  INVITED // account created, password not set yet
+  ACTIVE
+  SUSPENDED
+
+  @@map("user_status")
+}
+
+enum OneTimeTokenPurpose {
+  INVITATION
+  PASSWORD_RESET
+
+  @@map("one_time_token_purpose")
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+
+  @@map("publish_status")
+}
+
+enum PricingModel {
+  FIXED
+  STARTING_FROM
+  CONTACT_FOR_QUOTE
+
+  @@map("pricing_model")
+}
+
+enum LeadSource {
+  SERVICE_ENQUIRY
+  CONSULTATION_REQUEST
+
+  @@map("lead_source")
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  WON
+  LOST
+
+  @@map("lead_status")
+}
+
+enum ConsultationStatus {
+  REQUESTED
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+
+  @@map("consultation_status")
+}
+
+enum DeliveryMode {
+  ONLINE
+  ONSITE
+  HYBRID
+
+  @@map("delivery_mode")
+}
+
+enum CohortStatus {
+  DRAFT
+  OPEN // accepting applications
+  CLOSED // applications closed, not started
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+
+  @@map("cohort_status")
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  ADMITTED
+  WAITLISTED
+  REJECTED
+  WITHDRAWN
+  ENROLLED
+
+  @@map("application_status")
+}
+
+enum DecisionType {
+  ADMIT
+  REJECT
+  WAITLIST
+
+  @@map("decision_type")
+}
+
+enum WaitlistStatus {
+  ACTIVE
+  PROMOTED
+  REMOVED
+
+  @@map("waitlist_status")
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  CANCELLED
+  EXPIRED
+
+  @@map("order_status")
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+
+  @@map("payment_method")
+}
+
+enum PaymentStatus {
+  AWAITING_PROOF
+  PROOF_SUBMITTED
+  VERIFIED
+  REJECTED // latest proof rejected; applicant may resubmit (policy pending product owner)
+
+  @@map("payment_status")
+}
+
+enum PaymentProofStatus {
+  PENDING_REVIEW
+  ACCEPTED
+  REJECTED
+
+  @@map("payment_proof_status")
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  WITHDRAWN
+  CANCELLED
+  COMPLETED
+
+  @@map("enrollment_status")
+}
+
+enum ResourceKind {
+  FILE
+  LINK
+
+  @@map("resource_kind")
+}
+
+enum ContentType {
+  PAGE
+  LABS_ENTRY
+  PROJECT
+  INSIGHT
+
+  @@map("content_type")
+}
+
+enum FilePurpose {
+  PAYMENT_PROOF
+  STUDENT_RESOURCE
+  MEDIA
+
+  @@map("file_purpose")
+}
+
+enum FileVisibility {
+  PRIVATE // only reachable through short-lived signed URLs
+  PUBLIC // website media that must render on public pages
+
+  @@map("file_visibility")
+}
+
+enum FileStatus {
+  PENDING // record created, upload not confirmed yet
+  READY // uploaded and validated (size, MIME, signature)
+  REJECTED // failed validation
+  DELETED
+
+  @@map("file_status")
+}
+
+enum NotificationType {
+  INVITATION
+  PASSWORD_RESET
+  APPLICATION_RECEIVED
+  ADMISSION_DECISION
+  PAYMENT_PROOF_RECEIVED
+  PAYMENT_VERIFIED
+  PAYMENT_REJECTED
+  ENROLLMENT_CONFIRMED
+  ADMIN_ALERT
+
+  @@map("notification_type")
+}
+
+enum NotificationChannel {
+  EMAIL
+
+  @@map("notification_channel")
+}
+
+enum NotificationStatus {
+  PENDING // waiting for first attempt or for retry at nextAttemptAt
+  PROCESSING // claimed by the outbox worker
+  SENT
+  DEAD // retries exhausted; needs a human
+
+  @@map("notification_status")
+}
+
+// ───────────────────── Identity and access ─────────────────────
+
+model User {
+  id               String     @id @default(uuid(7)) @db.Uuid
+  email            String     @unique // stored lowercase (CHECK in constraints.sql)
+  firstName        String
+  lastName         String
+  phone            String?
+  passwordHash     String? // Argon2id; null until the invitation is accepted
+  type             UserType
+  status           UserStatus @default(INVITED)
+  emailVerifiedAt  DateTime?  @db.Timestamptz(3)
+  lastLoginAt      DateTime?  @db.Timestamptz(3)
+  failedLoginCount Int        @default(0)
+  lockedUntil      DateTime?  @db.Timestamptz(3)
+  invitedById      String?    @db.Uuid
+  createdAt        DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime   @updatedAt @db.Timestamptz(3)
+
+  invitedBy             User?          @relation("UserInvitedBy", fields: [invitedById], references: [id], onDelete: SetNull)
+  invitees              User[]         @relation("UserInvitedBy")
+  userRoles             UserRole[]     @relation("UserRoleUser")
+  rolesAssigned         UserRole[]     @relation("UserRoleAssigner")
+  sessions              Session[]      @relation("SessionUser")
+  oneTimeTokens         OneTimeToken[] @relation("OneTimeTokenUser")
+  priceChanges          ServicePriceHistory[] @relation("ServicePriceChanger")
+  assignedLeads         Lead[]         @relation("LeadAssignee")
+  applications          Application[]  @relation("ApplicationApplicant")
+  reviewedApplications  Application[]  @relation("ApplicationReviewer")
+  admissionDecisions    AdmissionDecision[] @relation("DecisionMaker")
+  waitlistEntriesAdded  WaitlistEntry[] @relation("WaitlistAdder")
+  orders                Order[]        @relation("OrderUser")
+  verifiedPayments      Payment[]      @relation("PaymentVerifier")
+  rejectedPayments      Payment[]      @relation("PaymentRejecter")
+  uploadedProofs        PaymentProof[] @relation("ProofUploader")
+  reviewedProofs        PaymentProof[] @relation("ProofReviewer")
+  enrollments           Enrollment[]   @relation("EnrollmentStudent")
+  enrollmentsCreated    Enrollment[]   @relation("EnrollmentCreator")
+  createdResources      Resource[]     @relation("ResourceCreator")
+  createdAnnouncements  Announcement[] @relation("AnnouncementCreator")
+  authoredContent       Content[]      @relation("ContentAuthor")
+  updatedSettings       PlatformSetting[] @relation("SettingUpdater")
+  auditLogs             AuditLog[]     @relation("AuditActor")
+  notifications         Notification[] @relation("NotificationRecipient")
+  uploadedFiles         FileObject[]   @relation("FileUploader")
+
+  @@index([type, status])
+  @@map("users")
+}
+
+model Role {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  key         String   @unique // e.g. SUPER_ADMIN, FINANCE_OFFICER
+  name        String
+  description String?
+  isSystem    Boolean  @default(false) // seeded roles cannot be deleted
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  userRoles   UserRole[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  key         String   @unique // e.g. payments:verify
+  module      String // grouping for admin UI, e.g. payments
+  description String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  roles RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String   @db.Uuid
+  permissionId String   @db.Uuid
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+model UserRole {
+  userId       String   @db.Uuid
+  roleId       String   @db.Uuid
+  assignedById String?  @db.Uuid
+  assignedAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  user       User  @relation("UserRoleUser", fields: [userId], references: [id], onDelete: Cascade)
+  role       Role  @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  assignedBy User? @relation("UserRoleAssigner", fields: [assignedById], references: [id], onDelete: SetNull)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+/// One row per login (device). The refresh token is rotated in place; the previous hash is kept
+/// so that re-use of an already-rotated token can be detected and the session revoked.
+model Session {
+  id                       String    @id @default(uuid(7)) @db.Uuid
+  userId                   String    @db.Uuid
+  refreshTokenHash         String    @unique
+  previousRefreshTokenHash String?
+  userAgent                String?
+  ipAddress                String?
+  expiresAt                DateTime  @db.Timestamptz(3)
+  lastUsedAt               DateTime  @default(now()) @db.Timestamptz(3)
+  revokedAt                DateTime? @db.Timestamptz(3)
+  revokedReason            String?
+  createdAt                DateTime  @default(now()) @db.Timestamptz(3)
+
+  user User @relation("SessionUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+  @@index([previousRefreshTokenHash])
+  @@map("sessions")
+}
+
+/// Invitation and password-reset tokens. Only the hash is stored.
+model OneTimeToken {
+  id        String              @id @default(uuid(7)) @db.Uuid
+  userId    String              @db.Uuid
+  purpose   OneTimeTokenPurpose
+  tokenHash String              @unique
+  expiresAt DateTime            @db.Timestamptz(3)
+  usedAt    DateTime?           @db.Timestamptz(3)
+  createdAt DateTime            @default(now()) @db.Timestamptz(3)
+
+  user User @relation("OneTimeTokenUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@index([expiresAt])
+  @@map("one_time_tokens")
+}
+
+// ───────────────────── Services, leads, consultations ─────────────────────
+
+model ServiceCategory {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  services Service[]
+
+  @@map("service_categories")
+}
+
+model Service {
+  id           String        @id @default(uuid(7)) @db.Uuid
+  categoryId   String        @db.Uuid
+  name         String
+  slug         String        @unique
+  summary      String
+  description  String        @db.Text
+  pricingModel PricingModel  @default(CONTACT_FOR_QUOTE)
+  priceAmount  Decimal?      @db.Decimal(12, 2)
+  currency     String        @default("NGN") @db.Char(3)
+  status       PublishStatus @default(DRAFT)
+  sortOrder    Int           @default(0)
+  highlights   Json? // optional list of bullet points / feature blocks for the frontend
+  imageId      String?       @db.Uuid
+  publishedAt  DateTime?     @db.Timestamptz(3)
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @db.Timestamptz(3)
+
+  category     ServiceCategory       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  image        FileObject?           @relation("ServiceImage", fields: [imageId], references: [id], onDelete: SetNull)
+  priceHistory ServicePriceHistory[]
+  leads        Lead[]
+
+  @@index([categoryId, status, sortOrder])
+  @@index([status, sortOrder])
+  @@map("services")
+}
+
+model ServicePriceHistory {
+  id            String       @id @default(uuid(7)) @db.Uuid
+  serviceId     String       @db.Uuid
+  pricingModel  PricingModel
+  priceAmount   Decimal?     @db.Decimal(12, 2)
+  currency      String       @db.Char(3)
+  effectiveFrom DateTime     @default(now()) @db.Timestamptz(3)
+  changedById   String?      @db.Uuid
+  reason        String?
+  createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+
+  service   Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  changedBy User?   @relation("ServicePriceChanger", fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([serviceId, effectiveFrom])
+  @@map("service_price_history")
+}
+
+model Lead {
+  id            String     @id @default(uuid(7)) @db.Uuid
+  name          String
+  email         String // stored lowercase
+  phone         String?
+  company       String?
+  message       String     @db.Text
+  source        LeadSource
+  status        LeadStatus @default(NEW)
+  serviceId     String?    @db.Uuid
+  assignedToId  String?    @db.Uuid
+  internalNotes String?    @db.Text // staff only; never returned by public endpoints
+  createdAt     DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime   @updatedAt @db.Timestamptz(3)
+
+  service       Service?       @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  assignedTo    User?          @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  consultations Consultation[]
+
+  @@index([status, createdAt])
+  @@index([assignedToId, status])
+  @@index([serviceId])
+  @@index([email])
+  @@map("leads")
+}
+
+model Consultation {
+  id          String             @id @default(uuid(7)) @db.Uuid
+  leadId      String             @db.Uuid
+  topic       String?
+  preferredAt DateTime?          @db.Timestamptz(3)
+  scheduledAt DateTime?          @db.Timestamptz(3)
+  timezone    String? // IANA name, e.g. Africa/Lagos
+  status      ConsultationStatus @default(REQUESTED)
+  notes       String?            @db.Text // staff only
+  createdAt   DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime           @updatedAt @db.Timestamptz(3)
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Restrict)
+
+  @@index([leadId])
+  @@index([status, scheduledAt])
+  @@map("consultations")
+}
+
+// ───────────────────── Training, applications, admissions ─────────────────────
+
+model Programme {
+  id                String        @id @default(uuid(7)) @db.Uuid
+  name              String
+  slug              String        @unique
+  summary           String
+  description       String        @db.Text
+  deliveryMode      DeliveryMode
+  durationLabel     String? // free text for the frontend, e.g. "12 weeks"
+  feeAmount         Decimal       @db.Decimal(12, 2)
+  currency          String        @default("NGN") @db.Char(3)
+  status            PublishStatus @default(DRAFT)
+  /// Application form definition. Eligibility and required fields are still a product-owner
+  /// decision, so they are configuration here rather than hard-coded columns.
+  applicationSchema Json?
+  sortOrder         Int           @default(0)
+  imageId           String?       @db.Uuid
+  publishedAt       DateTime?     @db.Timestamptz(3)
+  createdAt         DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
+
+  image         FileObject?    @relation("ProgrammeImage", fields: [imageId], references: [id], onDelete: SetNull)
+  cohorts       Cohort[]
+  resources     Resource[]
+  announcements Announcement[]
+
+  @@index([status, sortOrder])
+  @@map("programmes")
+}
+
+model Cohort {
+  id                 String       @id @default(uuid(7)) @db.Uuid
+  programmeId        String       @db.Uuid
+  code               String // unique within the programme, e.g. 2027-JAN
+  name               String
+  startDate          DateTime     @db.Date
+  endDate            DateTime?    @db.Date
+  applicationOpensAt  DateTime?   @db.Timestamptz(3)
+  applicationClosesAt DateTime?   @db.Timestamptz(3)
+  capacity           Int
+  /// Seats already taken. Incremented atomically (UPDATE ... WHERE seatsTaken < capacity) inside
+  /// the enrollment transaction; a CHECK constraint guarantees it can never exceed capacity.
+  seatsTaken         Int          @default(0)
+  feeAmount          Decimal?     @db.Decimal(12, 2) // overrides Programme.feeAmount when set
+  status             CohortStatus @default(DRAFT)
+  waitlistEnabled    Boolean      @default(true)
+  createdAt          DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime     @updatedAt @db.Timestamptz(3)
+
+  programme     Programme       @relation(fields: [programmeId], references: [id], onDelete: Restrict)
+  applications  Application[]
+  waitlist      WaitlistEntry[]
+  orders        Order[]
+  enrollments   Enrollment[]
+  resources     Resource[]
+  announcements Announcement[]
+
+  @@unique([programmeId, code])
+  @@index([programmeId, status])
+  @@index([status, startDate])
+  @@map("cohorts")
+}
+
+model Application {
+  id          String            @id @default(uuid(7)) @db.Uuid
+  reference   String            @unique // human-friendly, e.g. APP-2027-00042
+  cohortId    String            @db.Uuid
+  userId      String?           @db.Uuid // student account, created when the applicant is admitted
+  firstName   String
+  lastName    String
+  email       String // stored lowercase
+  phone       String
+  answers     Json              @default("{}") // programme-specific answers, validated against Programme.applicationSchema
+  status      ApplicationStatus @default(SUBMITTED)
+  submittedAt DateTime          @default(now()) @db.Timestamptz(3)
+  reviewedById String?          @db.Uuid
+  reviewedAt  DateTime?         @db.Timestamptz(3)
+  createdAt   DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime          @updatedAt @db.Timestamptz(3)
+
+  cohort        Cohort              @relation(fields: [cohortId], references: [id], onDelete: Restrict)
+  user          User?               @relation("ApplicationApplicant", fields: [userId], references: [id], onDelete: Restrict)
+  reviewedBy    User?               @relation("ApplicationReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  decisions     AdmissionDecision[]
+  waitlistEntry WaitlistEntry?
+  order         Order?
+  enrollment    Enrollment?
+
+  @@unique([cohortId, email]) // one application per person per cohort
+  @@index([cohortId, status])
+  @@index([status, submittedAt])
+  @@index([userId])
+  @@index([email])
+  @@map("applications")
+}
+
+/// Append-only history of decisions on an application. Application.status holds the current one.
+model AdmissionDecision {
+  id            String       @id @default(uuid(7)) @db.Uuid
+  applicationId String       @db.Uuid
+  decision      DecisionType
+  reason        String?      @db.Text // required for REJECT (CHECK in constraints.sql)
+  decidedById   String       @db.Uuid
+  decidedAt     DateTime     @default(now()) @db.Timestamptz(3)
+  createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  decidedBy   User        @relation("DecisionMaker", fields: [decidedById], references: [id], onDelete: Restrict)
+
+  @@index([applicationId, decidedAt])
+  @@index([decidedById])
+  @@map("admission_decisions")
+}
+
+model WaitlistEntry {
+  id            String         @id @default(uuid(7)) @db.Uuid
+  applicationId String         @unique @db.Uuid
+  cohortId      String         @db.Uuid
+  status        WaitlistStatus @default(ACTIVE)
+  addedById     String?        @db.Uuid
+  promotedAt    DateTime?      @db.Timestamptz(3)
+  removedAt     DateTime?      @db.Timestamptz(3)
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3) // queue order
+  updatedAt     DateTime       @updatedAt @db.Timestamptz(3)
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  cohort      Cohort      @relation(fields: [cohortId], references: [id], onDelete: Restrict)
+  addedBy     User?       @relation("WaitlistAdder", fields: [addedById], references: [id], onDelete: SetNull)
+
+  @@index([cohortId, status, createdAt])
+  @@map("waitlist_entries")
+}
+
+// ───────────────────── Orders, payments, enrollment ─────────────────────
+
+/// The programme fee owed by an admitted applicant (one order per application).
+model Order {
+  id                 String      @id @default(uuid(7)) @db.Uuid
+  reference          String      @unique // e.g. ORD-2027-00042
+  applicationId      String      @unique @db.Uuid
+  userId             String      @db.Uuid
+  cohortId           String      @db.Uuid
+  amount             Decimal     @db.Decimal(12, 2) // snapshot of the fee when the order was created
+  currency           String      @db.Char(3)
+  status             OrderStatus @default(PENDING_PAYMENT)
+  dueAt              DateTime?   @db.Timestamptz(3) // payment deadline (policy pending product owner)
+  paidAt             DateTime?   @db.Timestamptz(3)
+  cancelledAt        DateTime?   @db.Timestamptz(3)
+  cancellationReason String?     @db.Text
+  createdAt          DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime    @updatedAt @db.Timestamptz(3)
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  user        User        @relation("OrderUser", fields: [userId], references: [id], onDelete: Restrict)
+  cohort      Cohort      @relation(fields: [cohortId], references: [id], onDelete: Restrict)
+  payment     Payment?
+
+  @@index([userId, status])
+  @@index([cohortId, status])
+  @@index([status, dueAt])
+  @@map("orders")
+}
+
+/// Manual bank-transfer payment for an order. Submitting a proof NEVER verifies the payment.
+model Payment {
+  id                String        @id @default(uuid(7)) @db.Uuid
+  orderId           String        @unique @db.Uuid
+  method            PaymentMethod @default(BANK_TRANSFER)
+  amount            Decimal       @db.Decimal(12, 2)
+  currency          String        @db.Char(3)
+  status            PaymentStatus @default(AWAITING_PROOF)
+  payerName         String?
+  transferReference String? // reference the payer typed on the bank transfer
+  transferDate      DateTime?     @db.Date
+  verifiedById      String?       @db.Uuid
+  verifiedAt        DateTime?     @db.Timestamptz(3)
+  rejectedById      String?       @db.Uuid
+  rejectedAt        DateTime?     @db.Timestamptz(3)
+  rejectionReason   String?       @db.Text // required when REJECTED (CHECK in constraints.sql)
+  createdAt         DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
+
+  order      Order          @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  verifiedBy User?          @relation("PaymentVerifier", fields: [verifiedById], references: [id], onDelete: Restrict)
+  rejectedBy User?          @relation("PaymentRejecter", fields: [rejectedById], references: [id], onDelete: Restrict)
+  proofs     PaymentProof[]
+  enrollment Enrollment?
+
+  @@index([status, createdAt])
+  @@index([verifiedById])
+  @@map("payments")
+}
+
+model PaymentProof {
+  id              String             @id @default(uuid(7)) @db.Uuid
+  paymentId       String             @db.Uuid
+  fileId          String             @unique @db.Uuid
+  uploadedById    String             @db.Uuid
+  note            String?
+  status          PaymentProofStatus @default(PENDING_REVIEW)
+  reviewedById    String?            @db.Uuid
+  reviewedAt      DateTime?          @db.Timestamptz(3)
+  rejectionReason String?            @db.Text // required when REJECTED (CHECK in constraints.sql)
+  createdAt       DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime           @updatedAt @db.Timestamptz(3)
+
+  payment    Payment    @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  file       FileObject @relation("ProofFile", fields: [fileId], references: [id], onDelete: Restrict)
+  uploadedBy User       @relation("ProofUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
+  reviewedBy User?      @relation("ProofReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+
+  @@index([paymentId, createdAt])
+  @@index([status, createdAt])
+  @@map("payment_proofs")
+}
+
+/// Created only after payment verification. The unique keys make retries idempotent and
+/// prevent duplicate enrollment: one per application, one per payment, one per student+cohort.
+model Enrollment {
+  id            String           @id @default(uuid(7)) @db.Uuid
+  userId        String           @db.Uuid
+  cohortId      String           @db.Uuid
+  applicationId String           @unique @db.Uuid
+  paymentId     String           @unique @db.Uuid
+  status        EnrollmentStatus @default(ACTIVE)
+  enrolledAt    DateTime         @default(now()) @db.Timestamptz(3)
+  createdById   String?          @db.Uuid // staff member who triggered it (null if system)
+  createdAt     DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime         @updatedAt @db.Timestamptz(3)
+
+  user        User        @relation("EnrollmentStudent", fields: [userId], references: [id], onDelete: Restrict)
+  cohort      Cohort      @relation(fields: [cohortId], references: [id], onDelete: Restrict)
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  payment     Payment     @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  createdBy   User?       @relation("EnrollmentCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@unique([userId, cohortId])
+  @@index([cohortId, status])
+  @@map("enrollments")
+}
+
+// ───────────────────── Student experience ─────────────────────
+
+model Resource {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  programmeId String        @db.Uuid
+  cohortId    String?       @db.Uuid // null = visible to every cohort of the programme
+  title       String
+  description String?
+  kind        ResourceKind
+  fileId      String?       @db.Uuid // required when kind = FILE (CHECK in constraints.sql)
+  linkUrl     String? // required when kind = LINK
+  status      PublishStatus @default(DRAFT)
+  sortOrder   Int           @default(0)
+  publishedAt DateTime?     @db.Timestamptz(3)
+  createdById String?       @db.Uuid
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
+
+  programme Programme   @relation(fields: [programmeId], references: [id], onDelete: Restrict)
+  cohort    Cohort?     @relation(fields: [cohortId], references: [id], onDelete: Restrict)
+  file      FileObject? @relation("ResourceFile", fields: [fileId], references: [id], onDelete: Restrict)
+  createdBy User?       @relation("ResourceCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([programmeId, cohortId, status])
+  @@map("resources")
+}
+
+model Announcement {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  programmeId String?       @db.Uuid
+  cohortId    String?       @db.Uuid // both null = every enrolled student
+  title       String
+  body        String        @db.Text
+  status      PublishStatus @default(DRAFT)
+  publishedAt DateTime?     @db.Timestamptz(3)
+  expiresAt   DateTime?     @db.Timestamptz(3)
+  createdById String?       @db.Uuid
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
+
+  programme Programme? @relation(fields: [programmeId], references: [id], onDelete: Restrict)
+  cohort    Cohort?    @relation(fields: [cohortId], references: [id], onDelete: Restrict)
+  createdBy User?      @relation("AnnouncementCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([cohortId, status, publishedAt])
+  @@index([programmeId, status])
+  @@map("announcements")
+}
+
+// ───────────────────── Content, files, settings ─────────────────────
+
+model Content {
+  id             String        @id @default(uuid(7)) @db.Uuid
+  type           ContentType
+  slug           String
+  title          String
+  summary        String?
+  body           String?       @db.Text // sanitized before storage (rich-text / markdown)
+  /// Structured, per-type fields the frontend needs (sections, client name, tags...).
+  /// The exact field list is a product-owner decision, so it is flexible JSON for now.
+  fields         Json?
+  coverImageId   String?       @db.Uuid
+  status         PublishStatus @default(DRAFT)
+  publishedAt    DateTime?     @db.Timestamptz(3)
+  seoTitle       String?
+  seoDescription String?
+  authorId       String?       @db.Uuid
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @db.Timestamptz(3)
+
+  coverImage FileObject? @relation("ContentCover", fields: [coverImageId], references: [id], onDelete: SetNull)
+  author     User?       @relation("ContentAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@unique([type, slug])
+  @@index([type, status, publishedAt])
+  @@map("contents")
+}
+
+/// File metadata only. Bytes live in private object storage, never in PostgreSQL.
+model FileObject {
+  id             String         @id @default(uuid(7)) @db.Uuid
+  storageKey     String         @unique // object key inside the bucket, never a public URL
+  originalName   String
+  mimeType       String
+  sizeBytes      Int
+  checksumSha256 String?
+  purpose        FilePurpose
+  visibility     FileVisibility @default(PRIVATE)
+  status         FileStatus     @default(PENDING)
+  altText        String?
+  uploadedById   String?        @db.Uuid
+  confirmedAt    DateTime?      @db.Timestamptz(3)
+  createdAt      DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime       @updatedAt @db.Timestamptz(3)
+
+  uploadedBy     User?          @relation("FileUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+  serviceImages  Service[]      @relation("ServiceImage")
+  programmeImages Programme[]   @relation("ProgrammeImage")
+  contentCovers  Content[]      @relation("ContentCover")
+  resources      Resource[]     @relation("ResourceFile")
+  paymentProof   PaymentProof?  @relation("ProofFile")
+
+  @@index([purpose, status])
+  @@index([uploadedById])
+  @@map("file_objects")
+}
+
+model PlatformSetting {
+  key         String   @id // e.g. payment.bank_instructions, payment.deadline_days
+  value       Json
+  description String?
+  isPublic    Boolean  @default(false) // true = may be returned by the public API
+  updatedById String?  @db.Uuid
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  updatedBy User? @relation("SettingUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@map("platform_settings")
+}
+
+// ───────────────────── Audit and notifications ─────────────────────
+
+/// Append-only. A database trigger (constraints.sql) rejects UPDATE and DELETE, so it cannot be
+/// edited through AdminJS CRUD or anything else. Register it in AdminJS as read-only too.
+model AuditLog {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  actorId    String?  @db.Uuid // null = system action
+  actorLabel String? // email snapshot, so the log stays readable
+  action     String // e.g. payment.verified
+  entityType String // e.g. Payment
+  entityId   String? // string: some entities (PlatformSetting) use non-UUID keys
+  before     Json?
+  after      Json?
+  reason     String?  @db.Text
+  ipAddress  String?
+  userAgent  String?
+  requestId  String?
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@index([action, createdAt])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+/// Transactional outbox. Rows are written in the same transaction as the business change and
+/// delivered later by the worker (claimed with FOR UPDATE SKIP LOCKED, retried with backoff).
+model Notification {
+  id               String              @id @default(uuid(7)) @db.Uuid
+  type             NotificationType
+  channel          NotificationChannel @default(EMAIL)
+  recipientEmail   String
+  recipientUserId  String?             @db.Uuid
+  payload          Json // template variables; never contains secrets other than one-time links
+  status           NotificationStatus  @default(PENDING)
+  attempts         Int                 @default(0)
+  maxAttempts      Int                 @default(5)
+  nextAttemptAt    DateTime            @default(now()) @db.Timestamptz(3)
+  lockedAt         DateTime?           @db.Timestamptz(3)
+  lastError        String?             @db.Text
+  sentAt           DateTime?           @db.Timestamptz(3)
+  providerMessageId String?
+  /// Prevents duplicates, e.g. "payment-verified:<paymentId>".
+  dedupeKey        String?             @unique
+  createdAt        DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime            @updatedAt @db.Timestamptz(3)
+
+  recipientUser User? @relation("NotificationRecipient", fields: [recipientUserId], references: [id], onDelete: SetNull)
+
+  @@index([status, nextAttemptAt])
+  @@index([recipientUserId])
+  @@index([type, createdAt])
+  @@map("notifications")
+}
