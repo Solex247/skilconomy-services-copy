@@ -1,0 +1,96 @@
+# Skilconomy Backend
+
+NestJS 12 · Prisma 7 · PostgreSQL · Node 26 LTS · ESM · Vitest
+
+## Why these versions (checked 17 Nov 2026)
+
+| Piece | Version | Status |
+|---|---|---|
+| Node.js | **26.x** (LTS) | Active LTS, security support until Apr 2029. Node 24 is the fallback (`>=24.15` is the minimum). |
+| NestJS | **12.x** | Current line. v11 is out of active support. |
+| Prisma | **7.x** | Actively supported. Prisma 6 security support ends 19 Nov 2026. Prisma 8 is still a release candidate, so do not install it yet. |
+| PostgreSQL | **17** | Use the same major version on Neon. |
+| TypeScript | **6.x** | Required by `@nestjs/schematics` 12. |
+| Tests | **Vitest** | Default for NestJS 12 ESM projects. |
+
+## 1. One-time Windows setup
+
+Install these (PowerShell, or use the installers from their websites):
+
+```powershell
+winget install OpenJS.NodeJS.LTS
+winget install Docker.DockerDesktop      # enable WSL2 when asked, then restart
+winget install Git.Git
+```
+
+Open a **new** PowerShell and check `node -v` (must print `v26.x`; at minimum `v24.15`) and `docker --version`.
+
+## 2. Install dependencies
+
+Run these from this folder. Installing without version numbers lets npm pick the **latest stable patch**, and the `@12` / `@7` pins stop it from jumping to a different major version. `package-lock.json` then freezes the result.
+
+```powershell
+npm install @nestjs/common@12 @nestjs/core@12 @nestjs/platform-express@12 express@5 @nestjs/config@12 @nestjs/swagger@12 @nestjs/throttler class-validator class-transformer cookie-parser helmet reflect-metadata rxjs prisma@7 @prisma/client@7 @prisma/adapter-pg@7
+
+npm install -D @nestjs/cli@12 @nestjs/schematics@12 @nestjs/testing@12 typescript@6 @types/node @types/express@5 @types/cookie-parser @types/supertest supertest vitest unplugin-swc @swc/core @vitest/coverage-v8
+
+npm audit
+```
+
+- `npm audit` should report **0 vulnerabilities**. If it does not, send me the output.
+- If npm prints `ERESOLVE` (a peer-dependency conflict), most likely for `@nestjs/throttler`, **send me the message**. Do not use `--force` or `--legacy-peer-deps`.
+- **Commit `package-lock.json`.** The Dockerfile uses `npm ci`, which needs it.
+
+## 3. Run it locally
+
+```powershell
+Copy-Item .env.example .env
+npm run db:up               # Postgres 17 in Docker on localhost:5432
+npm run prisma:generate     # creates src/generated/prisma (git-ignored)
+npm run start:dev
+```
+
+- API: http://localhost:4000/api/v1/health/ready
+- Swagger UI: http://localhost:4000/api/docs (JSON: `/api/docs-json`)
+
+## 4. Tests
+
+```powershell
+npm test                    # unit tests, no database needed (run prisma:generate first)
+
+Copy-Item .env.test.example .env.test
+npm run db:test:up          # throwaway test Postgres on localhost:5433
+npm run db:test:migrate
+npm run test:e2e            # integration + e2e against the test database
+```
+
+## 5. Check the production Docker image locally
+
+```powershell
+docker compose --profile app up --build
+```
+
+This builds the real `Dockerfile` and runs it against the local database. It runs migrations on start and serves the API at http://localhost:4000.
+
+## 6. Deploy to Render (later)
+
+- New **Web Service** → *Docker* runtime, pointing at the `backend` folder of the repo.
+- Environment variables: copy everything from `.env.example`, then change:
+  - `NODE_ENV=production`
+  - `DATABASE_URL`: Neon **pooled** connection string
+  - `DIRECT_URL`: Neon **direct** connection string
+  - `CORS_ORIGINS`: the real frontend origins
+  - `SWAGGER_ENABLED=false` (or protect the docs)
+  - `RUN_MIGRATIONS=true`
+- Health check path: `/api/v1/health/live`.
+
+## Response format
+
+```jsonc
+// success
+{ "success": true, "data": { }, "meta": { "requestId": "…", "timestamp": "…", "pagination": { } } }
+// error
+{ "success": false, "error": { "code": "VALIDATION_ERROR", "message": "…", "details": [ ] }, "meta": { "requestId": "…", "timestamp": "…", "path": "/api/v1/…" } }
+```
+
+Validation failures return `422`. Every error has a stable `error.code` that the frontend can switch on.
