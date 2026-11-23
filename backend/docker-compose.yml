@@ -1,0 +1,61 @@
+name: skilconomy
+
+services:
+  # Development database: docker compose up -d db
+  db:
+    image: postgres:17-alpine
+    container_name: skilconomy-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: skilconomy
+      POSTGRES_PASSWORD: skilconomy_dev
+      POSTGRES_DB: skilconomy
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - skilconomy_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skilconomy -d skilconomy"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Throwaway test database (data lives in memory): docker compose --profile test up -d db-test
+  db-test:
+    image: postgres:17-alpine
+    container_name: skilconomy-db-test
+    profiles: ["test"]
+    environment:
+      POSTGRES_USER: skilconomy
+      POSTGRES_PASSWORD: skilconomy_test
+      POSTGRES_DB: skilconomy_test
+    ports:
+      - "127.0.0.1:5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skilconomy -d skilconomy_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Run the exact production image locally: docker compose --profile app up --build
+  api:
+    build: .
+    container_name: skilconomy-api
+    profiles: ["app"]
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      DATABASE_URL: postgresql://skilconomy:skilconomy_dev@db:5432/skilconomy?schema=public
+      DIRECT_URL: postgresql://skilconomy:skilconomy_dev@db:5432/skilconomy?schema=public
+      RUN_MIGRATIONS: "true"
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  skilconomy_pgdata:
