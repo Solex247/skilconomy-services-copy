@@ -1,0 +1,5 @@
+# Replace the handles with the real GitHub usernames. Owners are asked to review automatically.
+/.github/            @REPLACE-DEVOPS-HANDLE
+/backend/prisma/     @REPLACE-BACKEND-HANDLE
+/backend/Dockerfile  @REPLACE-DEVOPS-HANDLE
+/backend/src/auth/   @REPLACE-BACKEND-HANDLE
