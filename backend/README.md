@@ -30,7 +30,7 @@ Open a **new** PowerShell and check `node -v` (must print `v26.x`; at minimum `v
 Run these from this folder. Installing without version numbers lets npm pick the **latest stable patch**, and the `@12` / `@7` pins stop it from jumping to a different major version. `package-lock.json` then freezes the result.
 
 ```powershell
-npm install @nestjs/common@12 @nestjs/core@12 @nestjs/platform-express@12 express@5 @nestjs/config@12 @nestjs/swagger@12 @nestjs/throttler class-validator class-transformer cookie-parser helmet reflect-metadata rxjs prisma@7 @prisma/client@7 @prisma/adapter-pg@7
+npm install @nestjs/common@12 @nestjs/core@12 @nestjs/platform-express@12 express@5 @nestjs/config@12 @nestjs/swagger@12 @nestjs/throttler @nestjs/jwt class-validator class-transformer cookie-parser helmet reflect-metadata rxjs prisma@7 @prisma/client@7 @prisma/adapter-pg@7 argon2
 
 npm install -D @nestjs/cli@12 @nestjs/schematics@12 @nestjs/testing@12 typescript@6 @types/node @types/express@5 @types/cookie-parser @types/supertest supertest vitest unplugin-swc @swc/core @vitest/coverage-v8
 
@@ -45,7 +45,7 @@ npm audit
 
 ```powershell
 Copy-Item .env.example .env
-npm run db:up               # Postgres 17 in Docker on localhost:5432
+npm run db:up               # Postgres 17 in Docker on localhost:5442
 npm run prisma:generate     # creates src/generated/prisma (git-ignored)
 npm run start:dev
 ```
@@ -53,14 +53,29 @@ npm run start:dev
 - API: http://localhost:4000/api/v1/health/ready
 - Swagger UI: http://localhost:4000/api/docs (JSON: `/api/docs-json`)
 
+## 3b. Database tables, roles and the first admin
+
+```powershell
+npx prisma validate
+npx prisma migrate dev --create-only --name init
+# append prisma/manual/constraints.sql to prisma/migrations/<timestamp>_init/migration.sql
+npx prisma migrate dev
+npm run seed        # roles, permissions and the super admin from SEED_ADMIN_* in .env
+```
+
+Generate a real `JWT_ACCESS_SECRET` for `.env`:
+`node -p "require('crypto').randomBytes(48).toString('base64url')"`
+
+Try it in Swagger (`/api/docs`): `POST /auth/login` with the seeded admin, then `GET /auth/me`.
+
 ## 4. Tests
 
 ```powershell
 npm test                    # unit tests, no database needed (run prisma:generate first)
 
 Copy-Item .env.test.example .env.test
-npm run db:test:up          # throwaway test Postgres on localhost:5433
-npm run db:test:migrate
+npm run db:test:up          # throwaway test Postgres on localhost:5443
+npm run db:test:migrate     # the test DB also needs prisma/manual/constraints.sql applied (it is part of the init migration)
 npm run test:e2e            # integration + e2e against the test database
 ```
 
@@ -94,3 +109,11 @@ This builds the real `Dockerfile` and runs it against the local database. It run
 ```
 
 Validation failures return `422`. Every error has a stable `error.code` that the frontend can switch on.
+
+## Authentication summary (for the frontend team)
+
+- `POST /api/v1/auth/login` sets cookies `sk_access` (HttpOnly, 15 min), `sk_refresh` (HttpOnly, path `/api/v1/auth`, 7 days, rotated on every use) and `sk_csrf` (readable).
+- Fetch with `credentials: 'include'`. For every POST/PUT/PATCH/DELETE send header `X-CSRF-Token` with the value of the `sk_csrf` cookie.
+- On a 401 `UNAUTHENTICATED`, call `POST /auth/refresh` once, then retry; if that fails, send the user to sign in.
+- Frontends and API must share a registrable domain in production (`*.skilconomy.com`, `COOKIE_DOMAIN=.skilconomy.com`). Cookies will not work between `vercel.app` and `onrender.com` hostnames, so attach the custom domains before testing login on staging.
+- Staff are invited (`POST /staff/invitations`); there is no public staff sign-up.

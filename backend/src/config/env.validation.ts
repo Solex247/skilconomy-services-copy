@@ -4,9 +4,13 @@ import {
   IsEnum,
   IsInt,
   IsNotEmpty,
+  IsOptional,
   IsString,
+  IsUrl,
+  Matches,
   Max,
   Min,
+  MinLength,
   validateSync,
 } from 'class-validator';
 
@@ -51,6 +55,61 @@ export class EnvironmentVariables {
   @IsInt()
   @Min(1)
   THROTTLE_LIMIT: number = 100;
+
+  // ── Authentication ──
+  /** HS256 signing secret for access tokens. Generate: node -p "require('crypto').randomBytes(48).toString('base64url')" */
+  @IsString()
+  @MinLength(32, { message: 'JWT_ACCESS_SECRET must be at least 32 characters' })
+  JWT_ACCESS_SECRET!: string;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(60)
+  ACCESS_TOKEN_TTL_MINUTES: number = 15;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(30)
+  REFRESH_TOKEN_TTL_DAYS: number = 7;
+
+  /** Hard cap on a session's life, however often it is refreshed. */
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(90)
+  SESSION_MAX_DAYS: number = 30;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(3)
+  @Max(20)
+  LOGIN_MAX_ATTEMPTS: number = 5;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  LOGIN_LOCKOUT_MINUTES: number = 15;
+
+  /**
+   * Share cookies across subdomains, e.g. ".skilconomy.com" so services., training. and api.
+   * all see them. Leave empty locally (cookies then belong to the exact host).
+   */
+  @IsOptional()
+  @Matches(/^\.?[a-z0-9.-]+$/i, { message: 'COOKIE_DOMAIN must be a bare domain like .skilconomy.com' })
+  COOKIE_DOMAIN?: string;
+
+  /** lax works when frontend and API share a registrable domain (they will on skilconomy.com). */
+  @IsEnum(['lax', 'strict', 'none'])
+  COOKIE_SAME_SITE: 'lax' | 'strict' | 'none' = 'lax';
+
+  /** Frontend pages the e-mailed links point to; the one-time token is appended as ?token=... */
+  @IsUrl({ require_tld: false })
+  INVITATION_URL: string = 'http://localhost:3000/set-password';
+
+  @IsUrl({ require_tld: false })
+  PASSWORD_RESET_URL: string = 'http://localhost:3000/reset-password';
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {

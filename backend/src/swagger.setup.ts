@@ -13,7 +13,7 @@ export function setupSwagger(app: NestExpressApplication): void {
           'Authentication uses HttpOnly cookies set by the login endpoint.',
       )
       .setVersion('1.0')
-      .addCookieAuth('access_token')
+      .addCookieAuth('sk_access', undefined, 'access_token')
       .build(),
   );
 

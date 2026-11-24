@@ -1,12 +1,14 @@
 import { Controller, Get, HttpStatus } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
+import { Public } from '../auth/decorators/auth.decorators.js';
 import { AppException } from '../common/exceptions/app.exception.js';
 import { ApiEnvelopeResponse } from '../common/swagger/api-envelope-response.decorator.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { LivenessDto, ReadinessDto } from './dto/health.dto.js';
 
 @ApiTags('Health')
+@Public()
 @SkipThrottle()
 @Controller('health')
 export class HealthController {
