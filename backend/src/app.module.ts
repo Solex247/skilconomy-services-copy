@@ -10,6 +10,8 @@ import { PermissionsGuard } from './auth/guards/permissions.guard.js';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor.js';
 import { NodeEnv, EnvironmentVariables, validateEnv } from './config/env.validation.js';
+import { CrmModule } from './crm/crm.module.js';
+import { DigitalServicesModule } from './digital-services/digital-services.module.js';
 import { HealthModule } from './health/health.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
@@ -43,6 +45,8 @@ import { UsersModule } from './users/users.module.js';
     NotificationsModule,
     AuthModule,
     UsersModule,
+    DigitalServicesModule,
+    CrmModule,
     HealthModule,
   ],
   providers: [
