@@ -117,3 +117,14 @@ Validation failures return `422`. Every error has a stable `error.code` that the
 - On a 401 `UNAUTHENTICATED`, call `POST /auth/refresh` once, then retry; if that fails, send the user to sign in.
 - Frontends and API must share a registrable domain in production (`*.skilconomy.com`, `COOKIE_DOMAIN=.skilconomy.com`). Cookies will not work between `vercel.app` and `onrender.com` hostnames, so attach the custom domains before testing login on staging.
 - Staff are invited (`POST /staff/invitations`); there is no public staff sign-up.
+
+## Services and leads API (summary)
+
+Public (no login, rate limited, cacheable GETs):
+- `GET /api/v1/services/categories`, `GET /api/v1/services`, `GET /api/v1/services/:slug`
+- `POST /api/v1/services/enquiries`, `POST /api/v1/consultations` (CRM lead + staff alert; hidden `website` field is a spam trap, keep it empty)
+
+Staff (cookie login + permissions): `GET /leads`, `GET /leads/:id`, `PATCH /leads/:id`, `PATCH /consultations/:id`.
+
+Staff alert recipients are the platform setting `leads.notification_emails` (a JSON array of e-mail addresses).
+Set `SEED_SAMPLE_DATA=true` before `npm run seed` to add example services in development.
