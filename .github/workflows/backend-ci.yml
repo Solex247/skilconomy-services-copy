@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 name: Backend CI
 
 on:
@@ -94,3 +95,101 @@ jobs:
           cache-to: type=gha,mode=max
 =======
 =======
+=======
+name: Backend CI
+
+on:
+  pull_request:
+    branches: [main, staging]
+    paths: ['backend/**', '.github/workflows/backend-ci.yml']
+  push:
+    branches: [main, staging]
+    paths: ['backend/**', '.github/workflows/backend-ci.yml']
+# A new push to the same branch cancels the older run.
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: CI only needs to read the code.
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  test:
+    name: Typecheck, unit and e2e tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: skilconomy
+          POSTGRES_PASSWORD: skilconomy_ci
+          POSTGRES_DB: skilconomy_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U skilconomy -d skilconomy_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://skilconomy:skilconomy_ci@localhost:5442/skilconomy_test?schema=public
+      DIRECT_URL: postgresql://skilconomy:skilconomy_ci@localhost:5442/skilconomy_test?schema=public
+      CORS_ORIGINS: http://localhost:3000
+      JWT_ACCESS_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
+      SWAGGER_ENABLED: 'false'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - run: npm ci
+      - run: npx prisma validate
+      - run: npx prisma generate
+      - run: npm run typecheck
+      - run: npm test
+      # Applies the committed migrations, including the CHECK constraints and audit-log trigger.
+      - run: npx prisma migrate deploy
+      - run: npm run test:e2e
+
+  security:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --ignore-scripts
+      # Fails the build on high or critical advisories in production dependencies.
+      - run: npm audit --omit=dev --audit-level=high
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: backend
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+=======
+=======
+>>>>>>> d8a884d8baa7c6ad69e1709f30036933a9755332
