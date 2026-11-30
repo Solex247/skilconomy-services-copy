@@ -96,6 +96,7 @@ export class EnvironmentVariables {
    * Share cookies across subdomains, e.g. ".skilconomy.com" so services., training. and api.
    * all see them. Leave empty locally (cookies then belong to the exact host).
    */
+  @Transform(({ value }) => (value === '' ? undefined : value))
   @IsOptional()
   @Matches(/^\.?[a-z0-9.-]+$/i, { message: 'COOKIE_DOMAIN must be a bare domain like .skilconomy.com' })
   COOKIE_DOMAIN?: string;
