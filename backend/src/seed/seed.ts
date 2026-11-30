@@ -3,7 +3,7 @@ import { PasswordService } from '../auth/password.service.js';
 import { ROLE_KEYS } from '../auth/permissions.js';
 import { PrismaClient } from '../generated/prisma/client.js';
 import { UserStatus, UserType } from '../generated/prisma/enums.js';
-import { seedSampleCatalogue } from './sample-data.js';
+import { seedSampleCatalogue, seedSampleTraining } from './sample-data.js';
 import { syncRolesAndPermissions } from './rbac.js';
 
 /**
@@ -23,7 +23,8 @@ async function main(): Promise<void> {
     console.log('Roles and permissions are in sync.');
 
     if (process.env.SEED_SAMPLE_DATA === 'true') {
-      console.log((await seedSampleCatalogue(prisma)) ? 'Sample services created.' : 'Services already exist: no sample data added.');
+      console.log((await seedSampleCatalogue(prisma)) ? 'Sample services created.' : 'Services already exist: no sample services added.');
+      console.log((await seedSampleTraining(prisma)) ? 'Sample programme and cohort created.' : 'Programmes already exist: no sample programme added.');
     }
 
     const email = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();

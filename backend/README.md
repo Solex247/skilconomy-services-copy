@@ -128,3 +128,9 @@ Staff (cookie login + permissions): `GET /leads`, `GET /leads/:id`, `PATCH /lead
 
 Staff alert recipients are the platform setting `leads.notification_emails` (a JSON array of e-mail addresses).
 Set `SEED_SAMPLE_DATA=true` before `npm run seed` to add example services in development.
+
+## Training API (summary)
+
+Public: `GET /api/v1/training/programmes`, `GET /api/v1/training/programmes/:slug` (cohorts with `admissionStatus` OPEN / WAITLIST / CLOSED and the application form definition), `POST /api/v1/training/applications`, `POST /api/v1/training/applications/status`.
+Staff: `GET /api/v1/applications`, `GET /api/v1/applications/:id` (permission `applications:read`).
+Admissions alerts go to the platform setting `applications.notification_emails` (JSON array of e-mail addresses).
