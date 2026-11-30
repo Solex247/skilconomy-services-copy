@@ -2,8 +2,6 @@
 """Offline sanity check of prisma/schema.prisma (relations, FK types, enums, 1:1 uniqueness).
 Not a replacement for `npx prisma validate`; run that too."""
 import re, sys
-import utils.transport
-import utils.session
 src = open(sys.argv[1] if len(sys.argv) > 1 else 'prisma/schema.prisma', encoding='utf-8').read()
 enums = {m.group(1) for m in re.finditer(r'^enum (\w+) \{', src, re.M)}
 models = {}
