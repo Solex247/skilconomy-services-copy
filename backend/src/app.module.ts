@@ -15,6 +15,7 @@ import { DigitalServicesModule } from './digital-services/digital-services.modul
 import { HealthModule } from './health/health.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { TrainingModule } from './training/training.module.js';
 import { UsersModule } from './users/users.module.js';
 
 @Module({
@@ -47,6 +48,7 @@ import { UsersModule } from './users/users.module.js';
     UsersModule,
     DigitalServicesModule,
     CrmModule,
+    TrainingModule,
     HealthModule,
   ],
   providers: [
