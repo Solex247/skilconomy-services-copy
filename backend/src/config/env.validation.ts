@@ -111,6 +111,17 @@ export class EnvironmentVariables {
 
   @IsUrl({ require_tld: false })
   PASSWORD_RESET_URL: string = 'http://localhost:3000/reset-password';
+
+  /**
+   * Where private uploads (payment proofs) are kept. "local" writes to STORAGE_LOCAL_DIR: fine for
+   * development and tests. Render's disk is wiped on every deploy, so staging/production need the
+   * S3-compatible driver (added in the deployment step) before real proofs are uploaded.
+   */
+  @IsEnum(['local'])
+  STORAGE_DRIVER: 'local' = 'local';
+
+  @IsString()
+  STORAGE_LOCAL_DIR: string = './storage';
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {

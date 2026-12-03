@@ -9,7 +9,7 @@ import { PasswordService } from '../src/auth/password.service.js';
 import { ROLE_KEYS } from '../src/auth/permissions.js';
 import { CohortStatus, PublishStatus, UserStatus, UserType } from '../src/generated/prisma/enums.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
-import { PAYMENT_BANK_INSTRUCTIONS_KEY, PAYMENT_DEADLINE_DAYS_KEY } from '../src/training/admissions.service.js';
+import { PAYMENT_BANK_DETAILS_KEY, PAYMENT_DEADLINE_DAYS_KEY } from '../src/payments/payment-settings.js';
 import { syncRolesAndPermissions } from '../src/seed/rbac.js';
 
 // Needs the test database: npm run db:test:up && npm run db:test:migrate
@@ -21,7 +21,7 @@ describe('Admissions: review and decisions (e2e)', () => {
   const run = randomUUID().slice(0, 8);
   const slug = `adm-${run}`;
   const cohorts = {} as Record<'open' | 'tiny', string>;
-  const BANK = 'Skilconomy Ltd, Test Bank 0123456789';
+  const BANK = { bankName: 'Test Bank', accountName: 'Skilconomy Ltd', accountNumber: '0123456789', sortCode: null };
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
@@ -43,7 +43,7 @@ describe('Admissions: review and decisions (e2e)', () => {
     cohorts.tiny = (await prisma.cohort.create({ data: { ...base, code: 'TINY', name: 'Tiny', capacity: 1, seatsTaken: 1 } })).id;
 
     await prisma.platformSetting.upsert({
-      where: { key: PAYMENT_BANK_INSTRUCTIONS_KEY }, update: { value: BANK }, create: { key: PAYMENT_BANK_INSTRUCTIONS_KEY, value: BANK },
+      where: { key: PAYMENT_BANK_DETAILS_KEY }, update: { value: BANK }, create: { key: PAYMENT_BANK_DETAILS_KEY, value: BANK },
     });
     await prisma.platformSetting.upsert({
       where: { key: PAYMENT_DEADLINE_DAYS_KEY }, update: { value: 7 }, create: { key: PAYMENT_DEADLINE_DAYS_KEY, value: 7 },
@@ -51,7 +51,7 @@ describe('Admissions: review and decisions (e2e)', () => {
   });
 
   afterAll(async () => {
-    await prisma.platformSetting.deleteMany({ where: { key: { in: [PAYMENT_BANK_INSTRUCTIONS_KEY, PAYMENT_DEADLINE_DAYS_KEY] } } });
+    await prisma.platformSetting.deleteMany({ where: { key: { in: [PAYMENT_BANK_DETAILS_KEY, PAYMENT_DEADLINE_DAYS_KEY] } } });
     await app.close();
   });
 
@@ -112,7 +112,7 @@ describe('Admissions: review and decisions (e2e)', () => {
 
     const note = await prisma.notification.findFirstOrThrow({ where: { recipientEmail: a.email, type: 'ADMISSION_DECISION' } });
     const payload = note.payload as Record<string, unknown>;
-    expect(payload).toMatchObject({ decision: 'ADMIT', orderReference: saved.order?.reference, bankInstructions: BANK, needsPassword: true });
+    expect(payload).toMatchObject({ decision: 'ADMIT', orderReference: saved.order?.reference, bankDetails: BANK, transferNarration: saved.order?.reference, needsPassword: true });
     expect(JSON.stringify(payload)).not.toContain('Strong application');
 
     const token = new URL(payload.accountLink as string).searchParams.get('token')!;

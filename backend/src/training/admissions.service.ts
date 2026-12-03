@@ -14,6 +14,7 @@ import {
   ApplicationStatus, DecisionType, NotificationType, OneTimeTokenPurpose, PaymentMethod,
   UserStatus, UserType, WaitlistStatus,
 } from '../generated/prisma/enums.js';
+import { loadPaymentSettings } from '../payments/payment-settings.js';
 import { OutboxService } from '../notifications/outbox.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ApplicationsStaffService } from './applications-staff.service.js';
@@ -24,9 +25,6 @@ import type { ApplicationDetailDto } from './dto/applications-staff.dto.js';
 const DECIDABLE: ApplicationStatus[] = [
   ApplicationStatus.SUBMITTED, ApplicationStatus.UNDER_REVIEW, ApplicationStatus.WAITLISTED,
 ];
-
-export const PAYMENT_BANK_INSTRUCTIONS_KEY = 'payment.bank_instructions';
-export const PAYMENT_DEADLINE_DAYS_KEY = 'payment.deadline_days';
 
 type Tx = Prisma.TransactionClient;
 
@@ -161,12 +159,9 @@ export class AdmissionsService {
     });
     await tx.application.update({ where: { id: app.id }, data: { userId: user.id } });
 
-    const settings = await tx.platformSetting.findMany({
-      where: { key: { in: [PAYMENT_BANK_INSTRUCTIONS_KEY, PAYMENT_DEADLINE_DAYS_KEY] } },
-    });
-    const setting = (key: string) => settings.find((s) => s.key === key)?.value;
-    const deadlineDays = Number(setting(PAYMENT_DEADLINE_DAYS_KEY));
-    const dueAt = Number.isFinite(deadlineDays) && deadlineDays > 0 ? new Date(Date.now() + deadlineDays * 86_400_000) : null;
+    // Bank details and the payment deadline come from platform settings, never from code.
+    const settings = await loadPaymentSettings(tx);
+    const dueAt = new Date(Date.now() + settings.deadlineDays * 86_400_000);
 
     const amount = cohort.feeAmount ?? cohort.programme.feeAmount;
     const currency = cohort.programme.currency;
@@ -209,8 +204,10 @@ export class AdmissionsService {
       userId: user.id,
       notification: {
         orderReference: order.reference, amount: formatMoney(order.amount), currency,
-        dueAt: dueAt?.toISOString() ?? null,
-        bankInstructions: setting(PAYMENT_BANK_INSTRUCTIONS_KEY) ?? null,
+        dueAt: dueAt.toISOString(),
+        // Quote this as the transfer narration so Finance can match the payment.
+        transferNarration: order.reference,
+        bankDetails: settings.bank,
         accountLink, needsPassword: user.status === UserStatus.INVITED,
         invitationExpiresInHours: INVITATION_TTL_HOURS,
       },

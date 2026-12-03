@@ -148,11 +148,34 @@ Admissions alerts go to the platform setting `applications.notification_emails` 
 - **REJECT** needs a `reason`. It is stored for staff and never e-mailed.
 - A decision is final: a second one returns `409 INVALID_APPLICATION_STATE`; a full cohort returns `409 COHORT_FULL`;
   a staff e-mail returns `409 EMAIL_BELONGS_TO_STAFF`. Concurrent decisions are safe (compare-and-swap on the status).
-- Platform settings (table `platform_settings`): `payment.bank_instructions` (text) and `payment.deadline_days` (number, optional).
-  Add them in AdminJS or SQL before admitting real applicants:
+- Bank details and the deadline come from platform settings (see **Payments** below), never from code or seed files.
+
+## Payments (bank transfer)
+
+Product decisions (CTO, Dec 2026): admitted-but-unpaid applicants **do not reserve a seat** (seats are taken only when Finance
+verifies payment and the enrolment is created, so a full cohort can still return `COHORT_FULL`); unpaid offers **expire** at
+`Order.dueAt`; waitlist promotion is **manual**; a rejected proof **can be resubmitted** (max 3 proofs per order) while the order is open.
+
+Set these once per environment (Neon SQL editor, or AdminJS later). Do not commit real bank details.
 
 ```sql
 INSERT INTO platform_settings (key, value, "updatedAt") VALUES
-  ('payment.bank_instructions', '"Account name, bank, account number"', now()),
-  ('payment.deadline_days', '7', now());
+  ('payment.bank_details', '{"bankName":"...","accountName":"...","accountNumber":"...","sortCode":null}', now()),
+  ('payment.deadline_days', '7', now()),                                  -- optional, default 7
+  ('payments.notification_emails', '["finance@skilconomy.com"]', now());  -- who is told a proof arrived
 ```
+
+| Endpoint | Who | What it does |
+| --- | --- | --- |
+| `GET /api/v1/me/orders` | student | Orders with amount, deadline, bank details (while unpaid), payment status, proof history, `canSubmitProof` |
+| `POST /api/v1/me/orders/:reference/proof` | student | Multipart `file` (JPEG/PNG/PDF, max 5 MB) + optional `payerName`, `transferReference`, `transferDate`, `note`. Moves the payment to `PROOF_SUBMITTED`; it never marks it paid |
+| `GET /api/v1/payments` | `payments:read` | Finance queue, oldest first; filter `status`, `cohortId`, `q` |
+| `GET /api/v1/payments/:id` | `payments:read` | Payment detail with proof history |
+| `GET /api/v1/payments/proofs/:proofId/file` | `payments:read` | Streams the private proof file; every view is audited |
+
+Notes
+- The order `reference` (e.g. `ORD-2027-K7M2QX`) is what the student writes as the transfer narration.
+- Proof files are checked by their first bytes, not by file name or Content-Type, and are never publicly addressable.
+- Order expiry is applied whenever an order is read or a proof is uploaded; orders with a proof waiting for Finance never expire.
+- New env vars: `STORAGE_DRIVER=local`, `STORAGE_LOCAL_DIR=./storage`. **The local driver is for development and tests only.**
+  Render's disk is wiped on every deploy, so an S3-compatible driver must be added before real proofs are uploaded on staging/production.
