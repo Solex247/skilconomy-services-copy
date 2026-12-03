@@ -190,3 +190,20 @@ Notes
 - Order expiry is applied whenever an order is read or a proof is uploaded; orders with a proof waiting for Finance never expire.
 - New env vars: `STORAGE_DRIVER=local`, `STORAGE_LOCAL_DIR=./storage`. **The local driver is for development and tests only.**
   Render's disk is wiped on every deploy, so an S3-compatible driver must be added before real proofs are uploaded on staging/production.
+
+## Student dashboard
+
+All routes are for signed-in students (`STUDENT`); staff get 403.
+
+| Endpoint | What it returns |
+| --- | --- |
+| `GET /api/v1/me/dashboard` | `enrollments[]` (programme, cohort, schedule, payment status), `pendingPayments[]`, 5 newest `announcements`, `resourceCount` |
+| `GET /api/v1/me/resources` | Published resources for my programme (all cohorts, or my cohort) |
+| `GET /api/v1/me/resources/:id/file` | Private download of a FILE resource (attachment, `no-store`); 404 if it is not mine |
+| `GET /api/v1/me/announcements` | Paginated, newest first: for everyone, my programme or my cohort; drafts, expired and scheduled ones are hidden |
+
+- `enrollments` is empty until Finance verifies payment. An admitted student sees `pendingPayments` and should be sent to `GET /me/orders`.
+- Access to resources and announcements needs an `ACTIVE` or `COMPLETED` enrolment; `WITHDRAWN`/`CANCELLED` loses it.
+- **Schedule** is the cohort's start/end date, duration and delivery mode. The database has no per-session timetable yet; add one only if the product owner needs it for Phase 1.
+- Staff create resources and announcements in AdminJS (BE-04). Until then, insert rows in `resources` / `announcements`
+  with `status = 'PUBLISHED'` and `publishedAt` set.

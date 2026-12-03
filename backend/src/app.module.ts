@@ -16,6 +16,7 @@ import { HealthModule } from './health/health.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { StudentModule } from './student/student.module.js';
 import { StorageModule } from './storage/storage.module.js';
 import { TrainingModule } from './training/training.module.js';
 import { UsersModule } from './users/users.module.js';
@@ -53,6 +54,7 @@ import { UsersModule } from './users/users.module.js';
     CrmModule,
     TrainingModule,
     PaymentsModule,
+    StudentModule,
     HealthModule,
   ],
   providers: [
