@@ -13,7 +13,24 @@ class CohortInfoDto {
   @ApiProperty({ example: '2027-JAN' }) code!: string;
 }
 
+export class SessionInfoDto {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty() title!: string;
+  @ApiProperty({ nullable: true }) description!: string | null;
+  @ApiProperty() startsAt!: string;
+  @ApiProperty() endsAt!: string;
+  @ApiProperty({ nullable: true }) location!: string | null;
+  @ApiProperty({ nullable: true, description: 'Link to join an online session' }) joinUrl!: string | null;
+}
+
+export class MySessionDto extends SessionInfoDto {
+  @ApiProperty() cohort!: string;
+  @ApiProperty({ description: 'The session has finished' }) isPast!: boolean;
+}
+
 class ScheduleDto {
+  @ApiProperty({ type: SessionInfoDto, nullable: true, description: 'The next session that has not finished yet' })
+  nextSession!: SessionInfoDto | null;
   @ApiProperty({ example: '2027-01-18' }) startDate!: string;
   @ApiProperty({ nullable: true, example: '2027-04-12' }) endDate!: string | null;
   @ApiProperty({ nullable: true, example: '12 weeks' }) durationLabel!: string | null;

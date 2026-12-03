@@ -62,3 +62,7 @@ Content, PlatformSetting, AuditLog, Notification (outbox)
 | SERVICE_MANAGER | `services:*`, `leads:*`, `consultations:*` |
 
 Permission keys use `module:action`. Guards check permissions, never role names.
+
+## Added: cohort_sessions (Dec 2026)
+One row per scheduled class/live session of a cohort (`startsAt`, `endsAt`, `location`, `joinUrl`). `endsAt > startsAt` is a
+CHECK in `prisma/manual/constraints.sql`. Shown to enrolled students only (join links are never public).

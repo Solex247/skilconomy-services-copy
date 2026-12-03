@@ -204,6 +204,24 @@ All routes are for signed-in students (`STUDENT`); staff get 403.
 
 - `enrollments` is empty until Finance verifies payment. An admitted student sees `pendingPayments` and should be sent to `GET /me/orders`.
 - Access to resources and announcements needs an `ACTIVE` or `COMPLETED` enrolment; `WITHDRAWN`/`CANCELLED` loses it.
-- **Schedule** is the cohort's start/end date, duration and delivery mode. The database has no per-session timetable yet; add one only if the product owner needs it for Phase 1.
-- Staff create resources and announcements in AdminJS (BE-04). Until then, insert rows in `resources` / `announcements`
-  with `status = 'PUBLISHED'` and `publishedAt` set.
+- `GET /api/v1/me/schedule` lists every session of my cohort(s) in date order with join links and `isPast`;
+  the dashboard card carries `schedule.nextSession`.
+- Staff manage all of this through the API below (AdminJS can sit on top later).
+
+## Staff: schedule, resources and announcements
+
+| Endpoint | Permission | What it does |
+| --- | --- | --- |
+| `GET/POST /api/v1/cohorts/:cohortId/sessions` | `cohorts:write` | List / add a class or live session (`title`, `startsAt`, `endsAt`, `location?`, `joinUrl?` https) |
+| `PATCH/DELETE /api/v1/sessions/:id` | `cohorts:write` | Edit (null clears optional fields) / remove |
+| `GET /api/v1/resources` | `resources:write` | List incl. drafts; filter `programmeId`, `cohortId`, `status`, `q` |
+| `POST /api/v1/resources` | `resources:write` | Multipart: `kind=FILE` + `file`, or `kind=LINK` + `linkUrl`; `programmeId`, optional `cohortId`, `title`, `status` (DRAFT default) |
+| `PATCH/DELETE /api/v1/resources/:id` | `resources:write` | Edit, publish/unpublish/archive / delete with its file |
+| `GET /api/v1/resources/:id/file` | `resources:write` | Download to check an upload |
+| `GET/POST /api/v1/announcements` | `announcements:write` | List / write. Audience: nobody set = every enrolled student, `programmeId`, or `cohortId`. `status`, `publishAt` (schedule), `expiresAt` |
+| `PATCH/DELETE /api/v1/announcements/:id` | `announcements:write` | Edit, change audience, publish/unpublish / delete |
+
+- Files: PDF, PNG, JPEG, DOCX, PPTX, XLSX, ZIP up to 25 MB, checked by content. **Use a LINK for videos** (YouTube, Vimeo, Drive).
+- Students see a resource or announcement only when it is `PUBLISHED`, live, and matches their programme/cohort.
+- Roles: Content Manager and Operations Admin have these permissions.
+- Every change is audited. The local storage driver has the same Render caveat as payment proofs.

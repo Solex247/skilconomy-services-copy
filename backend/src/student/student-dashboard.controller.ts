@@ -7,7 +7,7 @@ import { Paginated } from '../common/dto/paginated.js';
 import { PaginationQueryDto } from '../common/dto/pagination-query.dto.js';
 import { ApiEnvelopeResponse } from '../common/swagger/api-envelope-response.decorator.js';
 import { UserType } from '../generated/prisma/enums.js';
-import { AnnouncementDto, DashboardDto, ResourceDto } from './dto/dashboard.dto.js';
+import { AnnouncementDto, DashboardDto, MySessionDto, ResourceDto } from './dto/dashboard.dto.js';
 import { StudentDashboardService } from './student-dashboard.service.js';
 
 @ApiTags('Student dashboard')
@@ -27,6 +27,13 @@ export class StudentDashboardController {
   @ApiEnvelopeResponse(DashboardDto)
   home(@CurrentUser() user: AuthenticatedUser): Promise<DashboardDto> {
     return this.dashboard.dashboard(user);
+  }
+
+  @Get('schedule')
+  @ApiOperation({ summary: 'All sessions of my cohort(s), in date order, with join links' })
+  @ApiEnvelopeResponse(MySessionDto, { isArray: true })
+  schedule(@CurrentUser() user: AuthenticatedUser): Promise<MySessionDto[]> {
+    return this.dashboard.schedule(user);
   }
 
   @Get('resources')

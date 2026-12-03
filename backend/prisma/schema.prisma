@@ -282,6 +282,7 @@ model User {
   enrollmentsCreated    Enrollment[]   @relation("EnrollmentCreator")
   createdResources      Resource[]     @relation("ResourceCreator")
   createdAnnouncements  Announcement[] @relation("AnnouncementCreator")
+  createdSessions       CohortSession[] @relation("SessionCreator")
   authoredContent       Content[]      @relation("ContentAuthor")
   updatedSettings       PlatformSetting[] @relation("SettingUpdater")
   auditLogs             AuditLog[]     @relation("AuditActor")
@@ -552,6 +553,7 @@ model Cohort {
   enrollments   Enrollment[]
   resources     Resource[]
   announcements Announcement[]
+  sessions      CohortSession[]
 
   @@unique([programmeId, code])
   @@index([programmeId, status])
@@ -784,6 +786,28 @@ model Announcement {
   @@index([cohortId, status, publishedAt])
   @@index([programmeId, status])
   @@map("announcements")
+}
+
+/// One scheduled class, workshop or live session of a cohort. Shown to enrolled students only,
+/// including the join link for online sessions.
+model CohortSession {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  cohortId    String    @db.Uuid
+  title       String
+  description String?
+  startsAt    DateTime  @db.Timestamptz(3)
+  endsAt      DateTime  @db.Timestamptz(3) // after startsAt (CHECK in constraints.sql)
+  location    String? // venue or "Online"
+  joinUrl     String? // https link for online sessions
+  createdById String?   @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(3)
+
+  cohort    Cohort @relation(fields: [cohortId], references: [id], onDelete: Restrict)
+  createdBy User?  @relation("SessionCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([cohortId, startsAt])
+  @@map("cohort_sessions")
 }
 
 // ───────────────────── Content, files, settings ─────────────────────

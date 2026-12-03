@@ -13,6 +13,7 @@ import { NodeEnv, EnvironmentVariables, validateEnv } from './config/env.validat
 import { CrmModule } from './crm/crm.module.js';
 import { DigitalServicesModule } from './digital-services/digital-services.module.js';
 import { HealthModule } from './health/health.module.js';
+import { LearningModule } from './learning/learning.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
@@ -55,6 +56,7 @@ import { UsersModule } from './users/users.module.js';
     TrainingModule,
     PaymentsModule,
     StudentModule,
+    LearningModule,
     HealthModule,
   ],
   providers: [
