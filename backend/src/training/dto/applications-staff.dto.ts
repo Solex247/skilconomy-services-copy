@@ -39,7 +39,17 @@ class DecisionDto {
   @ApiProperty() decidedAt!: string;
 }
 
+class OrderSummaryDto {
+  @ApiProperty({ example: 'ORD-2027-9HT4WD' }) reference!: string;
+  @ApiProperty({ example: '250000.00' }) amount!: string;
+  @ApiProperty() currency!: string;
+  @ApiProperty({ enum: ['PENDING_PAYMENT', 'PAID', 'CANCELLED', 'EXPIRED'] }) status!: string;
+  @ApiProperty({ nullable: true }) dueAt!: string | null;
+}
+
 export class ApplicationDetailDto extends ApplicationSummaryDto {
+  @ApiProperty({ type: OrderSummaryDto, nullable: true, description: 'Created when the applicant is admitted' })
+  order!: OrderSummaryDto | null;
   @ApiProperty({ description: 'The applicant\'s answers to the programme form' }) answers!: unknown;
   @ApiProperty({ type: [DecisionDto] }) decisions!: DecisionDto[];
 }

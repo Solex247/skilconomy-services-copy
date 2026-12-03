@@ -134,3 +134,25 @@ Set `SEED_SAMPLE_DATA=true` before `npm run seed` to add example services in dev
 Public: `GET /api/v1/training/programmes`, `GET /api/v1/training/programmes/:slug` (cohorts with `admissionStatus` OPEN / WAITLIST / CLOSED and the application form definition), `POST /api/v1/training/applications`, `POST /api/v1/training/applications/status`.
 Staff: `GET /api/v1/applications`, `GET /api/v1/applications/:id` (permission `applications:read`).
 Admissions alerts go to the platform setting `applications.notification_emails` (JSON array of e-mail addresses).
+
+## Admissions (staff)
+
+| Endpoint | Permission | What it does |
+| --- | --- | --- |
+| `POST /api/v1/applications/:id/review` | `applications:review` | SUBMITTED to UNDER_REVIEW (repeat is harmless) |
+| `POST /api/v1/applications/:id/decision` | `admissions:decide` | `{ "decision": "ADMIT" \| "REJECT" \| "WAITLIST", "reason"? }` |
+
+- **ADMIT** creates (or reuses) the STUDENT account, an `Order` (`ORD-<year>-XXXXXX`, cohort fee or programme fee) with a
+  `Payment` awaiting proof, a 72 h invitation token, and queues the `ADMISSION_DECISION` e-mail (order reference, amount,
+  due date, bank instructions, set-password link). Seats are only taken at enrolment.
+- **REJECT** needs a `reason`. It is stored for staff and never e-mailed.
+- A decision is final: a second one returns `409 INVALID_APPLICATION_STATE`; a full cohort returns `409 COHORT_FULL`;
+  a staff e-mail returns `409 EMAIL_BELONGS_TO_STAFF`. Concurrent decisions are safe (compare-and-swap on the status).
+- Platform settings (table `platform_settings`): `payment.bank_instructions` (text) and `payment.deadline_days` (number, optional).
+  Add them in AdminJS or SQL before admitting real applicants:
+
+```sql
+INSERT INTO platform_settings (key, value, "updatedAt") VALUES
+  ('payment.bank_instructions', '"Account name, bank, account number"', now()),
+  ('payment.deadline_days', '7', now());
+```

@@ -1,6 +1,7 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { Paginated } from '../common/dto/paginated.js';
 import { AppException } from '../common/exceptions/app.exception.js';
+import { formatMoney } from '../common/transformers/text.transformers.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { ApplicationDetailDto, ApplicationListQueryDto, ApplicationSummaryDto } from './dto/applications-staff.dto.js';
@@ -53,6 +54,7 @@ export class ApplicationsStaffService {
       where: { id },
       select: {
         ...summarySelect, answers: true,
+        order: { select: { reference: true, amount: true, currency: true, status: true, dueAt: true } },
         decisions: {
           orderBy: { decidedAt: 'desc' },
           select: { decision: true, reason: true, decidedAt: true, decidedBy: { select: { firstName: true, lastName: true } } },
@@ -60,10 +62,13 @@ export class ApplicationsStaffService {
       },
     });
     if (!row) throw new AppException(HttpStatus.NOT_FOUND, 'APPLICATION_NOT_FOUND', 'Application not found');
-    const { answers, decisions, ...summary } = row;
+    const { answers, decisions, order, ...summary } = row;
     return {
       ...toSummary(summary),
       answers,
+      order: order
+        ? { reference: order.reference, amount: formatMoney(order.amount)!, currency: order.currency, status: order.status, dueAt: order.dueAt?.toISOString() ?? null }
+        : null,
       decisions: decisions.map((d) => ({
         decision: d.decision, reason: d.reason, decidedAt: d.decidedAt.toISOString(),
         decidedBy: `${d.decidedBy.firstName} ${d.decidedBy.lastName}`,

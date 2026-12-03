@@ -1,8 +1,8 @@
-import { randomInt } from 'node:crypto';
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { AuditService } from '../audit/audit.service.js';
 import type { RequestContext } from '../auth/decorators/auth.decorators.js';
 import { AppException, ValidationException } from '../common/exceptions/app.exception.js';
+import { generateReference } from '../common/utils/reference.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { ApplicationStatus, NotificationType, PublishStatus, WaitlistStatus } from '../generated/prisma/enums.js';
 import { OutboxService } from '../notifications/outbox.service.js';
@@ -14,10 +14,7 @@ import type {
 } from './dto/training.dto.js';
 
 export const APPLICATION_ALERT_RECIPIENTS_KEY = 'applications.notification_emails';
-const REFERENCE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O/1/I, easy to read out over the phone
-
-const randomReference = (year: number) =>
-  `APP-${year}-${Array.from({ length: 6 }, () => REFERENCE_ALPHABET[randomInt(REFERENCE_ALPHABET.length)]).join('')}`;
+const randomReference = (year: number) => generateReference('APP', year);
 
 @Injectable()
 export class ApplicationsService {
