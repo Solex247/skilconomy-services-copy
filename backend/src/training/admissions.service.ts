@@ -1,17 +1,15 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { AuditService } from '../audit/audit.service.js';
 import { INVITATION_TTL_HOURS } from '../auth/auth.constants.js';
 import type { AuthenticatedUser } from '../auth/auth.types.js';
 import type { RequestContext } from '../auth/decorators/auth.decorators.js';
-import { TokenService } from '../auth/token.service.js';
+import { AccountLinkService } from '../auth/account-link.service.js';
 import { AppException, ValidationException } from '../common/exceptions/app.exception.js';
 import { formatMoney } from '../common/transformers/text.transformers.js';
 import { generateReference } from '../common/utils/reference.js';
-import type { EnvironmentVariables } from '../config/env.validation.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import {
-  ApplicationStatus, DecisionType, NotificationType, OneTimeTokenPurpose, PaymentMethod,
+  ApplicationStatus, DecisionType, NotificationType, PaymentMethod,
   UserStatus, UserType, WaitlistStatus,
 } from '../generated/prisma/enums.js';
 import { loadPaymentSettings } from '../payments/payment-settings.js';
@@ -38,9 +36,8 @@ export class AdmissionsService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly outbox: OutboxService,
-    private readonly tokens: TokenService,
+    private readonly accountLinks: AccountLinkService,
     private readonly staffApplications: ApplicationsStaffService,
-    private readonly config: ConfigService<EnvironmentVariables, true>,
   ) {}
 
   /** SUBMITTED -> UNDER_REVIEW. Calling it again is harmless. */
@@ -181,24 +178,7 @@ export class AdmissionsService {
     }
 
     // New (or never-activated) students set their password from an invitation link.
-    let accountLink: string;
-    if (user.status === UserStatus.INVITED) {
-      const raw = this.tokens.randomToken();
-      await tx.oneTimeToken.updateMany({
-        where: { userId: user.id, purpose: OneTimeTokenPurpose.INVITATION, usedAt: null }, data: { usedAt: new Date() },
-      });
-      await tx.oneTimeToken.create({
-        data: {
-          userId: user.id, purpose: OneTimeTokenPurpose.INVITATION, tokenHash: this.tokens.hash(raw),
-          expiresAt: new Date(Date.now() + INVITATION_TTL_HOURS * 3_600_000),
-        },
-      });
-      const link = new URL(this.config.get('INVITATION_URL', { infer: true }));
-      link.searchParams.set('token', raw);
-      accountLink = link.toString();
-    } else {
-      accountLink = new URL(this.config.get('INVITATION_URL', { infer: true })).origin; // returning student: just sign in
-    }
+    const account = await this.accountLinks.forStudent(tx, user);
 
     return {
       userId: user.id,
@@ -208,7 +188,7 @@ export class AdmissionsService {
         // Quote this as the transfer narration so Finance can match the payment.
         transferNarration: order.reference,
         bankDetails: settings.bank,
-        accountLink, needsPassword: user.status === UserStatus.INVITED,
+        accountLink: account.link, needsPassword: account.needsPassword,
         invitationExpiresInHours: INVITATION_TTL_HOURS,
       },
       audit: { orderReference: order.reference, studentId: user.id, actorId: actor.id },

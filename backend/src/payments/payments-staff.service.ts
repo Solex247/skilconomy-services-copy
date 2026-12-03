@@ -15,7 +15,7 @@ const summarySelect = {
   id: true, status: true, amount: true, currency: true,
   order: {
     select: {
-      reference: true, status: true, dueAt: true,
+      id: true, reference: true, status: true, dueAt: true,
       user: { select: { firstName: true, lastName: true, email: true } },
       cohort: { select: { name: true } },
     },
@@ -26,7 +26,7 @@ const summarySelect = {
 type Row = Prisma.PaymentGetPayload<{ select: typeof summarySelect }>;
 
 const toSummary = (r: Row): PaymentSummaryDto => ({
-  id: r.id, orderReference: r.order.reference, status: r.status, amount: formatMoney(r.amount)!, currency: r.currency,
+  id: r.id, orderId: r.order.id, orderReference: r.order.reference, status: r.status, amount: formatMoney(r.amount)!, currency: r.currency,
   studentName: `${r.order.user.firstName} ${r.order.user.lastName}`.trim(), studentEmail: r.order.user.email,
   cohort: r.order.cohort.name, orderStatus: r.order.status, dueAt: r.order.dueAt?.toISOString() ?? null,
   lastProofAt: r.proofs[0]?.createdAt.toISOString() ?? null,

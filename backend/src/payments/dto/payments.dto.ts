@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsDateString, IsEnum, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { IsDateString, IsEnum, IsInt, IsNotEmpty, IsOptional, IsString, IsUUID, Max, MaxLength, Min } from 'class-validator';
+import { Type } from 'class-transformer';
 import { PaginationQueryDto } from '../../common/dto/pagination-query.dto.js';
 import { CleanMultiline, CleanText } from '../../common/transformers/text.transformers.js';
 import { OrderStatus, PaymentProofStatus, PaymentStatus } from '../../generated/prisma/enums.js';
@@ -78,6 +79,7 @@ export class StaffProofDto extends ProofSummaryDto {
 
 export class PaymentSummaryDto {
   @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ format: 'uuid' }) orderId!: string;
   @ApiProperty() orderReference!: string;
   @ApiProperty({ enum: PaymentStatus }) status!: string;
   @ApiProperty({ example: '300000.00' }) amount!: string;
@@ -95,4 +97,37 @@ export class PaymentDetailDto extends PaymentSummaryDto {
   @ApiProperty({ nullable: true }) transferReference!: string | null;
   @ApiProperty({ nullable: true, example: '2027-01-05' }) transferDate!: string | null;
   @ApiProperty({ type: [StaffProofDto] }) proofs!: StaffProofDto[];
+}
+
+// ── Finance and Admissions decisions ──
+
+export class VerifyPaymentDto {
+  @ApiPropertyOptional({ description: 'Internal note for the audit trail', maxLength: 500 })
+  @IsOptional() @CleanMultiline() @IsString() @MaxLength(500)
+  note?: string;
+}
+
+export class RejectPaymentDto {
+  @ApiProperty({
+    description: 'Shown to the student so they can send a better proof (e.g. "Amount does not match", "Receipt is unreadable")',
+    maxLength: 1000,
+  })
+  @CleanMultiline() @IsString() @IsNotEmpty() @MaxLength(1000)
+  reason!: string;
+}
+
+export class ExtendOrderDto {
+  @ApiProperty({ minimum: 1, maximum: 30, description: 'New deadline = now + this many days' })
+  @Type(() => Number) @IsInt() @Min(1) @Max(30)
+  days!: number;
+
+  @ApiProperty({ maxLength: 500, description: 'Why the deadline is being extended or the offer reopened (audited)' })
+  @CleanMultiline() @IsString() @IsNotEmpty() @MaxLength(500)
+  reason!: string;
+}
+
+export class ExtendedOrderDto {
+  @ApiProperty() reference!: string;
+  @ApiProperty({ enum: OrderStatus }) status!: string;
+  @ApiProperty() dueAt!: string;
 }

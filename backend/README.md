@@ -173,6 +173,17 @@ INSERT INTO platform_settings (key, value, "updatedAt") VALUES
 | `GET /api/v1/payments/:id` | `payments:read` | Payment detail with proof history |
 | `GET /api/v1/payments/proofs/:proofId/file` | `payments:read` | Streams the private proof file; every view is audited |
 
+| `POST /api/v1/payments/:id/verify` | `payments:verify` | Confirms the payment **and enrols the student** in one transaction (see below) |
+| `POST /api/v1/payments/:id/reject` | `payments:reject` | `{ "reason" }` (required, shown to the student); the student may upload a new proof |
+| `POST /api/v1/orders/:id/extend` | `admissions:decide` | `{ "days": 1-30, "reason" }`: new deadline, or reopen an expired offer |
+
+**Verify** runs as one transaction: payment `VERIFIED`, proof `ACCEPTED`, order `PAID`, one seat taken
+(`UPDATE ... WHERE seatsTaken < capacity`, backed by a CHECK), `Enrollment` created, application `ENROLLED`,
+`ENROLLMENT_CONFIRMED` e-mail queued (with a fresh set-password link if the student never activated the account).
+If the cohort filled up meanwhile it returns `409 COHORT_FULL` and changes nothing, so the payment stays in the Finance queue
+for Admissions to move the student or refund. Other conflicts: `409 INVALID_PAYMENT_STATE` (already reviewed),
+`409 ORDER_NOT_PAYABLE`, `409 INVALID_APPLICATION_STATE` (e.g. the applicant withdrew).
+
 Notes
 - The order `reference` (e.g. `ORD-2027-K7M2QX`) is what the student writes as the transfer narration.
 - Proof files are checked by their first bytes, not by file name or Content-Type, and are never publicly addressable.
