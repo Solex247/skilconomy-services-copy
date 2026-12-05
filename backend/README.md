@@ -246,6 +246,7 @@ transaction as the change, and a background worker (`src/mail/outbox.worker.ts`)
 - **Handling DEAD e-mails:** find them with `SELECT id, type, "recipientEmail", "lastError" FROM notifications WHERE status = 'DEAD';`.
   After fixing the cause, requeue: `UPDATE notifications SET status='PENDING', attempts=0, "nextAttemptAt"=now(), "lastError"=NULL WHERE id='<id>';`
 - `MAIL_WORKER_ENABLED=false` turns the worker off (it is always off when `NODE_ENV=test`).
+<<<<<<< HEAD
 
 ## File storage (Cloudflare R2)
 
@@ -259,3 +260,5 @@ Setup with Cloudflare R2 (free tier: 10 GB storage; check current pricing):
 4. Files are never public: the API streams them to authenticated users only.
 
 New dependency: `npm install @aws-sdk/client-s3` (the official AWS SDK v3; actively maintained). Any S3-compatible service works by changing the endpoint.
+=======
+>>>>>>> 9e958740aec9456d7569e17768a00c20cab27c7c
