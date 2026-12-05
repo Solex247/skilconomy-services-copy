@@ -11,6 +11,7 @@ import {
   Max,
   Min,
   MinLength,
+  ValidateIf,
   validateSync,
 } from 'class-validator';
 
@@ -113,15 +114,42 @@ export class EnvironmentVariables {
   PASSWORD_RESET_URL: string = 'http://localhost:3000/reset-password';
 
   /**
-   * Where private uploads (payment proofs) are kept. "local" writes to STORAGE_LOCAL_DIR: fine for
-   * development and tests. Render's disk is wiped on every deploy, so staging/production need the
-   * S3-compatible driver (added in the deployment step) before real proofs are uploaded.
+   * Where private uploads (payment proofs, course files) are kept. "local" writes to STORAGE_LOCAL_DIR:
+   * development and tests only, and refused in production because Render's disk is wiped on every deploy.
+   * "s3" uses any S3-compatible bucket (Cloudflare R2 recommended) through the S3_* settings below.
    */
-  @IsEnum(['local'])
-  STORAGE_DRIVER: 'local' = 'local';
+  @IsEnum(['local', 's3'])
+  STORAGE_DRIVER: 'local' | 's3' = 'local';
 
   @IsString()
   STORAGE_LOCAL_DIR: string = './storage';
+
+  /** R2: https://<account-id>.r2.cloudflarestorage.com */
+  @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
+  @IsUrl({ require_tld: false })
+  S3_ENDPOINT?: string;
+
+  /** R2 uses "auto". */
+  @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
+  @IsString()
+  @IsNotEmpty()
+  S3_REGION: string = 'auto';
+
+  @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
+  @IsString()
+  @IsNotEmpty()
+  S3_BUCKET?: string;
+
+  @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
+  @IsString()
+  @IsNotEmpty()
+  S3_ACCESS_KEY_ID?: string;
+
+  /** A secret: set it as a Render environment variable, never commit it. */
+  @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
+  @IsString()
+  @IsNotEmpty()
+  S3_SECRET_ACCESS_KEY?: string;
 
   // ── E-mail ──
   /** "console" prints e-mails to the log (development only; refused in production). "resend" sends through Resend. */

@@ -246,3 +246,16 @@ transaction as the change, and a background worker (`src/mail/outbox.worker.ts`)
 - **Handling DEAD e-mails:** find them with `SELECT id, type, "recipientEmail", "lastError" FROM notifications WHERE status = 'DEAD';`.
   After fixing the cause, requeue: `UPDATE notifications SET status='PENDING', attempts=0, "nextAttemptAt"=now(), "lastError"=NULL WHERE id='<id>';`
 - `MAIL_WORKER_ENABLED=false` turns the worker off (it is always off when `NODE_ENV=test`).
+
+## File storage (Cloudflare R2)
+
+Payment proofs and course files go through `StorageService`. `STORAGE_DRIVER=local` (development/tests) writes to `./storage`;
+**it is refused when `NODE_ENV=production`** because Render's disk is wiped on every deploy. Staging and production use `STORAGE_DRIVER=s3`.
+
+Setup with Cloudflare R2 (free tier: 10 GB storage; check current pricing):
+1. Cloudflare dashboard → R2 → create a **private** bucket (e.g. `skilconomy-private`, one per environment, e.g. `-staging`). Do not enable public access or a public domain.
+2. R2 → Manage API tokens → create a token with **Object Read & Write** limited to that bucket. Copy the Access Key ID and Secret.
+3. Set on Render: `STORAGE_DRIVER=s3`, `S3_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com`, `S3_REGION=auto`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`. The secret is never committed.
+4. Files are never public: the API streams them to authenticated users only.
+
+New dependency: `npm install @aws-sdk/client-s3` (the official AWS SDK v3; actively maintained). Any S3-compatible service works by changing the endpoint.
