@@ -225,3 +225,24 @@ All routes are for signed-in students (`STUDENT`); staff get 403.
 - Students see a resource or announcement only when it is `PUBLISHED`, live, and matches their programme/cohort.
 - Roles: Content Manager and Operations Admin have these permissions.
 - Every change is audited. The local storage driver has the same Render caveat as payment proofs.
+
+## E-mail (outbox worker + Resend)
+
+Business code never sends e-mail directly. It writes a row to `notifications` (the outbox) inside the same database
+transaction as the change, and a background worker (`src/mail/outbox.worker.ts`) delivers it.
+
+- **Local development:** `MAIL_DRIVER=console` prints each e-mail (including set-password links) in the `start:dev` terminal.
+- **Staging/production:** `MAIL_DRIVER=resend`, `RESEND_API_KEY`, `MAIL_FROM`, optional `MAIL_REPLY_TO`. Set these as Render
+  environment variables. The API key is a secret: never commit it. The console driver is refused when `NODE_ENV=production`.
+- **Resend setup:** create an account, add and verify the sending domain (add the SPF and DKIM DNS records Resend shows; the CTO controls DNS),
+  create an API key with "sending access", and use a `MAIL_FROM` on the verified domain.
+- **Staging safety:** set `MAIL_REDIRECT_TO=you@yourdomain.com` and every e-mail goes to that address with the intended
+  recipient in the subject, so test data never e-mails real people. Leave it empty in production.
+- **Limits:** the free Resend plan allows 100 e-mails/day (3,000/month). Move to Pro before the January admissions push.
+  When Resend answers 429 the worker backs off and retries; nothing is lost.
+- **Reliability:** rows are claimed with `FOR UPDATE SKIP LOCKED` (safe with several instances); a crashed worker's lock expires after
+  5 minutes; the notification id is sent as Resend's `Idempotency-Key` so a retry cannot double-send. Temporary errors retry at
+  1 min, 5 min, 30 min, 2 h and 6 h, then the row becomes `DEAD`. Unusable payloads and permanent provider errors go `DEAD` at once.
+- **Handling DEAD e-mails:** find them with `SELECT id, type, "recipientEmail", "lastError" FROM notifications WHERE status = 'DEAD';`.
+  After fixing the cause, requeue: `UPDATE notifications SET status='PENDING', attempts=0, "nextAttemptAt"=now(), "lastError"=NULL WHERE id='<id>';`
+- `MAIL_WORKER_ENABLED=false` turns the worker off (it is always off when `NODE_ENV=test`).

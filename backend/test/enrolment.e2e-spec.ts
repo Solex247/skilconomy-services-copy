@@ -232,6 +232,24 @@ describe('Finance verification, rejection and enrolment (e2e)', () => {
       expect(await prisma.enrollment.count({ where: { applicationId: s.application.id } })).toBe(1);
     });
 
+    it('gives the student at least 48 hours after a rejection close to the deadline, but never shortens a longer one', async () => {
+      const finance = await getFinance();
+
+      const near = await paid();
+      await prisma.order.update({ where: { id: near.order.id }, data: { dueAt: new Date(Date.now() + 3_600_000) } });
+      await post(finance, `payments/${near.paymentId}/reject`, { reason: 'Blurry' }).expect(200);
+      const extended = (await prisma.order.findUniqueOrThrow({ where: { id: near.order.id } })).dueAt!;
+      expect(extended.getTime()).toBeGreaterThan(Date.now() + 47 * 3_600_000);
+      const note = await prisma.notification.findFirstOrThrow({ where: { recipientEmail: near.user.email, type: 'PAYMENT_REJECTED' } });
+      expect((note.payload as { dueAt: string }).dueAt).toBe(extended.toISOString());
+
+      const far = await paid();
+      const farDue = new Date(Date.now() + 5 * 86_400_000);
+      await prisma.order.update({ where: { id: far.order.id }, data: { dueAt: farDue } });
+      await post(finance, `payments/${far.paymentId}/reject`, { reason: 'Blurry' }).expect(200);
+      expect((await prisma.order.findUniqueOrThrow({ where: { id: far.order.id } })).dueAt!.getTime()).toBe(farDue.getTime());
+    });
+
     it('cannot reject a payment twice or one without a proof', async () => {
       const s = await paid();
       const finance = await getFinance();

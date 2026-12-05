@@ -14,7 +14,7 @@ import type {
   ExtendedOrderDto, ExtendOrderDto, PaymentDetailDto, RejectPaymentDto, VerifyPaymentDto,
 } from './dto/payments.dto.js';
 import { PaymentsStaffService } from './payments-staff.service.js';
-import { MAX_PROOF_ATTEMPTS } from './payment-settings.js';
+import { MAX_PROOF_ATTEMPTS, REJECTION_GRACE_HOURS } from './payment-settings.js';
 
 const notReviewable = (status: string) =>
   new AppException(HttpStatus.CONFLICT, 'INVALID_PAYMENT_STATE',
@@ -157,18 +157,27 @@ export class PaymentsReviewService {
       });
 
       const attemptsLeft = Math.max(0, MAX_PROOF_ATTEMPTS - payment.proofs.length);
+
+      // Grace period: a rejection close to the deadline must not leave the student with no time to fix it.
+      let dueAt = order.dueAt;
+      const graceEnd = new Date(now.getTime() + REJECTION_GRACE_HOURS * 3_600_000);
+      if (attemptsLeft > 0 && dueAt && dueAt < graceEnd) {
+        await tx.order.updateMany({ where: { id: order.id, status: OrderStatus.PENDING_PAYMENT }, data: { dueAt: graceEnd } });
+        dueAt = graceEnd;
+      }
+
       await this.outbox.enqueue({
         type: NotificationType.PAYMENT_REJECTED, recipientEmail: order.user.email, recipientUserId: order.userId,
         payload: {
           firstName: order.user.firstName, orderReference: order.reference, reason,
-          dueAt: order.dueAt?.toISOString() ?? null, attemptsRemaining: attemptsLeft,
+          dueAt: dueAt?.toISOString() ?? null, attemptsRemaining: attemptsLeft,
         },
         dedupeKey: `payment-rejected:${id}:${payment.proofs.length}`,
       }, tx);
 
       await this.audit.record({
         action: 'payment.rejected', entityType: 'Payment', entityId: id, actorId: actor.id, actorLabel: actor.email, reason,
-        before: { status: PaymentStatus.PROOF_SUBMITTED }, after: { status: PaymentStatus.REJECTED, orderReference: order.reference },
+        before: { status: PaymentStatus.PROOF_SUBMITTED }, after: { status: PaymentStatus.REJECTED, orderReference: order.reference, dueAt: dueAt?.toISOString() ?? null },
         ...ctx,
       }, tx);
     });

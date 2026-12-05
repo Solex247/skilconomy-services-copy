@@ -6,6 +6,8 @@ export const PAYMENT_ALERT_RECIPIENTS_KEY = 'payments.notification_emails';
 /** Used until the product owner confirms 5 or 7 days; change it with the platform setting, no deploy needed. */
 export const DEFAULT_DEADLINE_DAYS = 7;
 /** A student may upload at most this many proofs per order (rejected ones included). */
+/** When Finance rejects a proof, the student gets at least this long to send a new one. */
+export const REJECTION_GRACE_HOURS = 48;
 export const MAX_PROOF_ATTEMPTS = 3;
 
 export interface BankDetails {
