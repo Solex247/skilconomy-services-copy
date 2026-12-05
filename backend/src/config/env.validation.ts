@@ -122,6 +122,45 @@ export class EnvironmentVariables {
 
   @IsString()
   STORAGE_LOCAL_DIR: string = './storage';
+
+  // ── E-mail ──
+  /** "console" prints e-mails to the log (development only; refused in production). "resend" sends through Resend. */
+  @IsEnum(['console', 'resend'])
+  MAIL_DRIVER: 'console' | 'resend' = 'console';
+
+  /** Must be on a domain verified in Resend, e.g. "Skilconomy <no-reply@skilconomy.com>". */
+  @IsString()
+  @IsNotEmpty()
+  MAIL_FROM: string = 'Skilconomy <no-reply@skilconomy.local>';
+
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsString()
+  MAIL_REPLY_TO?: string;
+
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsString()
+  RESEND_API_KEY?: string;
+
+  /** Turn the background sender off (it is always off in tests). Useful to run API-only instances. */
+  @Transform(({ value }) => value === true || value === 'true')
+  @IsBoolean()
+  MAIL_WORKER_ENABLED: boolean = true;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1000)
+  MAIL_POLL_INTERVAL_MS: number = 5000;
+
+  /**
+   * Staging safety net: when set, EVERY e-mail goes to this one address instead of the real recipient
+   * (the subject shows who it was meant for), so test data can never e-mail a real person.
+   */
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsString()
+  MAIL_REDIRECT_TO?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {
