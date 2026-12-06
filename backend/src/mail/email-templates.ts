@@ -147,11 +147,6 @@ export function renderEmail(type: string, payload: unknown, ctx: RenderContext):
         { rows: [['Order', str(p.orderReference)], ['Student', str(p.studentName)]] },
         { note: 'Open the admin panel to verify or reject it.' },
       ]);
-    case 'PAYMENT_VERIFIED':
-      return layout(ctx, 'Your payment has been verified', hello(p), [
-        { p: 'We have verified your payment. Thank you.' },
-        { rows: [['Order', str(p.orderReference)]] },
-      ]);
     case 'PAYMENT_REJECTED': {
       const left = Number(p.attemptsRemaining);
       return layout(ctx, `Action needed: payment proof for ${str(p.orderReference)}`, hello(p), [

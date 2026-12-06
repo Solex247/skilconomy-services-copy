@@ -62,10 +62,13 @@ describe('renderEmail', () => {
     expect(() => renderEmail('NOPE', {}, ctx)).toThrow(TemplateError);
   });
 
+  it('has no template for the retired PAYMENT_VERIFIED type (enrolment sends ENROLLMENT_CONFIRMED instead)', () => {
+    expect(() => renderEmail('PAYMENT_VERIFIED', { orderReference: 'O' }, ctx)).toThrow(TemplateError);
+  });
+
   it('renders every other type', () => {
     expect(renderEmail('ENROLLMENT_CONFIRMED', { programme: 'P', cohort: 'C', startDate: '2027-01-11', orderReference: 'O', accountLink: 'https://x.test/a', needsPassword: false }, ctx).text).toContain('dashboard');
     expect(renderEmail('PAYMENT_PROOF_RECEIVED', { orderReference: 'O', studentName: 'Ada' }, ctx).text).toContain('Ada');
-    expect(renderEmail('PAYMENT_VERIFIED', { orderReference: 'O' }, ctx).subject).toContain('verified');
     expect(renderEmail('ADMIN_ALERT', { kind: 'lead.created', leadId: 'L1', name: 'Bob' }, ctx).text).toContain('Bob');
     expect(renderEmail('ADMIN_ALERT', { kind: 'application.submitted', reference: 'APP-1', programme: 'P', cohort: 'C' }, ctx).subject).toContain('APP-1');
     expect(renderEmail('ADMIN_ALERT', { kind: 'other' }, ctx).subject).toBe('Notification');

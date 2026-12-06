@@ -124,7 +124,7 @@ export class EnvironmentVariables {
   @IsString()
   STORAGE_LOCAL_DIR: string = './storage';
 
-<<<<<<< HEAD
+
   /** R2: https://<account-id>.r2.cloudflarestorage.com */
   @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
   @IsUrl({ require_tld: false })
@@ -152,8 +152,7 @@ export class EnvironmentVariables {
   @IsNotEmpty()
   S3_SECRET_ACCESS_KEY?: string;
 
-=======
->>>>>>> 9e958740aec9456d7569e17768a00c20cab27c7c
+
   // ── E-mail ──
   /** "console" prints e-mails to the log (development only; refused in production). "resend" sends through Resend. */
   @IsEnum(['console', 'resend'])
