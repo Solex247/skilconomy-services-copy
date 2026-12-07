@@ -296,3 +296,26 @@ Launching the January 2027 cohort: create and publish the programme, create the 
 - `LEAD_RECEIVED`: confirmation to a visitor who sent a service request or consultation request. Limited to **one per address per day** (the dedupe key contains the date), so the public form cannot be used to flood an inbox or use up the Resend daily quota.
 - `ORDER_EXTENDED`: sent to the student when Admissions extends a deadline or reopens an expired offer, with the new deadline and a sign-in (or set-password) link.
 - Both need a database migration (`20261206210000_notification_types`): `npm run prisma:generate`, then `npm run prisma:deploy` (dev database) and `npm run db:test:migrate` (test database).
+
+## Labs, content and media
+
+**Model.** Labs content lives in the existing `contents` table. The six states from the website flow are split into three independent things:
+
+| Idea | Values | Where |
+|---|---|---|
+| Visibility | `DRAFT` (private), `PUBLISHED` (public), `ARCHIVED` (hidden) | `status` |
+| Project stage | `COMING_SOON`, `IN_RESEARCH`, `LIVE`, `COMPLETED` | `fields.stage` (projects) |
+| Insight kind | `ARTICLE`, `RESEARCH_NOTE`, `MEDIA_COVERAGE` | `fields.kind` (insights) |
+
+Types: `PROJECT`, `INSIGHT`, `PAGE` (`LABS_ENTRY` is unused). `fields` is validated per type on save and unknown keys are dropped:
+- Project: `{ stage, tags?, links?: [{label, url (https)}], highlights? }`
+- Insight: `{ kind, tags?, projectSlug?, readingMinutes?, source?: {name, url (https)} }` (`source` is required for `MEDIA_COVERAGE`; `projectSlug` must match an existing project)
+
+Bodies are Markdown; HTML tags and `javascript:`/`data:` link targets are removed on save. The frontend must still render Markdown with raw HTML switched off.
+
+**Public API** (only `PUBLISHED`; drafts and archived items return 404): `GET /labs/projects` (`stage`, `tag`), `GET /labs/projects/:slug` (with related insights and media coverage), `GET /labs/insights` (`kind`, `tag`, `project`), `GET /labs/insights/:slug`, `GET /content/pages/:slug`, `GET /media/:id`.
+
+**Staff API** (`content:write` / `files:write`): `GET/POST /staff/content`, `GET/PATCH /staff/content/:id`, `POST/GET /staff/media`.
+Upload a JPEG, PNG or WebP (max 5 MB, checked by signature, with `altText`), then send the returned `id` as `coverImageId`. Images stay in the private bucket and are streamed by `GET /media/:id` (cacheable for a day, with `Cross-Origin-Resource-Policy: cross-site` so the other subdomains can show them).
+
+A project's slug cannot change while insights point to it (409 `PROJECT_REFERENCED`). Services and programmes already have an optional image column; wiring them to this upload is a small follow-up.

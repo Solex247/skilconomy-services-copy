@@ -14,6 +14,7 @@ import { CrmModule } from './crm/crm.module.js';
 import { DigitalServicesModule } from './digital-services/digital-services.module.js';
 import { HealthModule } from './health/health.module.js';
 import { CatalogueAdminModule } from './catalogue-admin/catalogue-admin.module.js';
+import { ContentModule } from './content/content.module.js';
 import { LearningModule } from './learning/learning.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
@@ -61,6 +62,7 @@ import { UsersModule } from './users/users.module.js';
     StudentModule,
     LearningModule,
     CatalogueAdminModule,
+    ContentModule,
     HealthModule,
   ],
   providers: [
