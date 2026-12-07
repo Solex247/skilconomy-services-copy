@@ -124,7 +124,6 @@ export class EnvironmentVariables {
   @IsString()
   STORAGE_LOCAL_DIR: string = './storage';
 
-
   /** R2: https://<account-id>.r2.cloudflarestorage.com */
   @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
   @IsUrl({ require_tld: false })
@@ -151,7 +150,6 @@ export class EnvironmentVariables {
   @IsString()
   @IsNotEmpty()
   S3_SECRET_ACCESS_KEY?: string;
-
 
   // ── E-mail ──
   /** "console" prints e-mails to the log (development only; refused in production). "resend" sends through Resend. */
@@ -191,6 +189,24 @@ export class EnvironmentVariables {
   @IsOptional()
   @IsString()
   MAIL_REDIRECT_TO?: string;
+
+  // ── Error monitoring (Sentry). Leave SENTRY_DSN empty to switch it off. ──
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsUrl({ require_tld: false })
+  SENTRY_DSN?: string;
+
+  /** Defaults to NODE_ENV; set "staging" on the staging service so the two are separated in Sentry. */
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsString()
+  SENTRY_ENVIRONMENT?: string;
+
+  /** Defaults to Render's RENDER_GIT_COMMIT. */
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsString()
+  SENTRY_RELEASE?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {

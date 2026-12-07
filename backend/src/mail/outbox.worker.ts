@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import type { EnvironmentVariables } from '../config/env.validation.js';
 import { NotificationStatus } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { captureBackgroundProblem } from '../monitoring/sentry.js';
 import { renderEmail, TemplateError } from './email-templates.js';
 import { MailProvider, MailSendError } from './mail.provider.js';
 
@@ -116,6 +117,7 @@ export class OutboxWorker implements OnApplicationBootstrap, OnApplicationShutdo
     const permanent = error instanceof TemplateError || (error instanceof MailSendError && !error.retryable);
     if (permanent || row.attempts >= row.maxAttempts) {
       this.logger.error(`Notification ${row.id} (${row.type}) is DEAD: ${message}`);
+      captureBackgroundProblem(`E-mail could not be delivered: ${row.type}`, { notificationId: row.id, notificationType: row.type });
       await this.finish(row.id, { status: NotificationStatus.DEAD, lastError: message, lockedAt: null });
       return 'dead';
     }

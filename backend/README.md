@@ -247,7 +247,6 @@ transaction as the change, and a background worker (`src/mail/outbox.worker.ts`)
   After fixing the cause, requeue: `UPDATE notifications SET status='PENDING', attempts=0, "nextAttemptAt"=now(), "lastError"=NULL WHERE id='<id>';`
 - `MAIL_WORKER_ENABLED=false` turns the worker off (it is always off when `NODE_ENV=test`).
 
-
 ## File storage (Cloudflare R2)
 
 Payment proofs and course files go through `StorageService`. `STORAGE_DRIVER=local` (development/tests) writes to `./storage`;
@@ -261,3 +260,14 @@ Setup with Cloudflare R2 (free tier: 10 GB storage; check current pricing):
 
 New dependency: `npm install @aws-sdk/client-s3` (the official AWS SDK v3; actively maintained). Any S3-compatible service works by changing the endpoint.
 
+## Error monitoring (Sentry)
+
+Off unless `SENTRY_DSN` is set. When on, the API reports **server errors only** (5xx responses, crashes, and e-mails that ran out of retries).
+It never sends request bodies, cookies, tokens, query strings or user details (`src/monitoring/sentry.ts` strips them).
+
+- Create a Sentry project (platform: Node.js), copy its DSN into the Render variable `SENTRY_DSN`, and set `SENTRY_ENVIRONMENT=staging` (or `production`).
+- Releases are tied to Render's `RENDER_GIT_COMMIT` automatically.
+- Every error response carries a `requestId`; when a user reports a problem, search Sentry for the tag `requestId:<id>`.
+- Free Developer plan: 1 user, 5,000 errors, 30-day retention, e-mail alerts. In Sentry, add an alert rule to e-mail you on new issues.
+- Expected 4xx errors (validation, 401, 403, 404, 409) are deliberately not sent.
+- Dependency: `npm install @sentry/node`.

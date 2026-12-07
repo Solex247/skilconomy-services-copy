@@ -3,6 +3,7 @@ import { Prisma } from '../../generated/prisma/client.js';
 import type { Request, Response } from 'express';
 import { AppException } from '../exceptions/app.exception.js';
 import type { ErrorResponse } from '../interfaces/api-response.interface.js';
+import { captureServerError } from '../../monitoring/sentry.js';
 import { getRequestId } from '../request-id.js';
 
 interface NormalizedError {
@@ -55,6 +56,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
         `${req.method} ${path} -> ${status} ${code} [${requestId}]`,
         exception instanceof Error ? exception.stack : String(exception),
       );
+      captureServerError(exception, { requestId, method: req.method, path, status, code });
     } else {
       this.logger.debug(`${req.method} ${path} -> ${status} ${code} [${requestId}]`);
     }
