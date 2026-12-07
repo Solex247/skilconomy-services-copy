@@ -104,6 +104,10 @@ export class IntakeService {
         },
       });
 
+      await this.queueVisitorConfirmation(tx, {
+        leadId: created.id, name: dto.name, email: dto.email, source, serviceName: service?.name ?? null,
+        topic: consultation?.topic ?? null,
+      });
       await this.queueStaffAlerts(tx, created.id, {
         source, name: dto.name, email: dto.email, company: dto.company ?? null,
         serviceName: service?.name ?? null, excerpt: message.slice(0, 300),
@@ -116,6 +120,22 @@ export class IntakeService {
     });
 
     return { reference: lead.id, ...received };
+  }
+
+  /**
+   * "We received your request" e-mail to the visitor. At most one per address per day, so nobody can use the
+   * public form to flood an inbox (or burn our daily sending quota).
+   */
+  private async queueVisitorConfirmation(
+    tx: Prisma.TransactionClient,
+    v: { leadId: string; name: string; email: string; source: LeadSource; serviceName: string | null; topic: string | null },
+  ): Promise<void> {
+    await this.outbox.enqueue({
+      type: NotificationType.LEAD_RECEIVED,
+      recipientEmail: v.email,
+      payload: { name: v.name, source: v.source, serviceName: v.serviceName, topic: v.topic },
+      dedupeKey: `lead-received:${v.email}:${new Date().toISOString().slice(0, 10)}`,
+    }, tx);
   }
 
   /** "Staff Notification" step of the flow. Recipients are a platform setting, editable without a deploy. */

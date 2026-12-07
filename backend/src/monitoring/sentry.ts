@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/node';
+import * as Sentry from "@sentry/node";
 
 /**
  * Error monitoring. Does nothing unless SENTRY_DSN is set, so local development and tests are unaffected.
@@ -10,17 +10,23 @@ export function initSentry(env: NodeJS.ProcessEnv): boolean {
   if (!dsn) return false;
   Sentry.init({
     dsn,
-    environment: env.SENTRY_ENVIRONMENT?.trim() || env.NODE_ENV || 'development',
-    // Render sets RENDER_GIT_COMMIT on every deploy, so errors are tied to the exact release.
+    environment:
+      env.SENTRY_ENVIRONMENT?.trim() || env.NODE_ENV || "development",
     release: env.SENTRY_RELEASE?.trim() || env.RENDER_GIT_COMMIT || undefined,
-    sendDefaultPii: false,
     tracesSampleRate: 0,
     beforeSend: scrubEvent,
   });
   return true;
 }
 
-const SENSITIVE_HEADERS = ['authorization', 'cookie', 'set-cookie', 'x-csrf-token', 'x-forwarded-for', 'x-real-ip'];
+const SENSITIVE_HEADERS = [
+  "authorization",
+  "cookie",
+  "set-cookie",
+  "x-csrf-token",
+  "x-forwarded-for",
+  "x-real-ip",
+];
 
 /** Last line of defence: strips anything personal or secret from an event before it is sent. */
 export function scrubEvent<T extends Sentry.ErrorEvent>(event: T): T {
@@ -30,7 +36,8 @@ export function scrubEvent<T extends Sentry.ErrorEvent>(event: T): T {
     delete event.request.query_string;
     if (event.request.headers) {
       for (const name of Object.keys(event.request.headers)) {
-        if (SENSITIVE_HEADERS.includes(name.toLowerCase())) delete event.request.headers[name];
+        if (SENSITIVE_HEADERS.includes(name.toLowerCase()))
+          delete event.request.headers[name];
       }
     }
   }
@@ -47,21 +54,27 @@ export interface ServerErrorContext {
 }
 
 /** Called by the exception filter for 5xx responses. Search Sentry by the requestId a user reports. */
-export function captureServerError(exception: unknown, ctx: ServerErrorContext): void {
+export function captureServerError(
+  exception: unknown,
+  ctx: ServerErrorContext,
+): void {
   Sentry.withScope((scope) => {
-    scope.setTag('requestId', ctx.requestId);
-    scope.setTag('errorCode', ctx.code);
-    scope.setTag('httpStatus', String(ctx.status));
-    scope.setContext('request', { method: ctx.method, path: ctx.path });
+    scope.setTag("requestId", ctx.requestId);
+    scope.setTag("errorCode", ctx.code);
+    scope.setTag("httpStatus", String(ctx.status));
+    scope.setContext("request", { method: ctx.method, path: ctx.path });
     Sentry.captureException(exception);
   });
 }
 
 /** For background work that fails without an HTTP request, e.g. an e-mail that ran out of retries. */
-export function captureBackgroundProblem(message: string, tags: Record<string, string>): void {
+export function captureBackgroundProblem(
+  message: string,
+  tags: Record<string, string>,
+): void {
   Sentry.withScope((scope) => {
     for (const [key, value] of Object.entries(tags)) scope.setTag(key, value);
-    Sentry.captureMessage(message, 'error');
+    Sentry.captureMessage(message, "error");
   });
 }
 

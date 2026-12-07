@@ -271,3 +271,28 @@ It never sends request bodies, cookies, tokens, query strings or user details (`
 - Free Developer plan: 1 user, 5,000 errors, 30-day retention, e-mail alerts. In Sentry, add an alert rule to e-mail you on new issues.
 - Expected 4xx errors (validation, 401, 403, 404, 409) are deliberately not sent.
 - Dependency: `npm install @sentry/node`.
+
+## Staff: managing services, programmes and cohorts
+
+All under `/api/v1/staff/...` (staff sign-in, CSRF header on writes, every change audited). Full detail in Swagger (`/api/docs`).
+
+| Area | Endpoints | Permission |
+|---|---|---|
+| Service categories | `GET/POST /staff/service-categories`, `PATCH/DELETE /staff/service-categories/:id` | `services:read` / `services:write` |
+| Services | `GET/POST /staff/services`, `GET/PATCH /staff/services/:id`, `GET /staff/services/:id/price-history` | `services:read` / `services:write` |
+| Programmes | `GET/POST /staff/programmes`, `GET/PATCH /staff/programmes/:id` | `programmes:write` |
+| Cohorts | `GET/POST /staff/cohorts`, `GET/PATCH/DELETE /staff/cohorts/:id` | `cohorts:write` |
+
+Rules worth knowing:
+- Money is sent as a string (`"150000.00"`), never a number. Services priced `FIXED` or `STARTING_FROM` need a price; `CONTACT_FOR_QUOTE` must not have one. Every price or model change is recorded in the price history (with an optional `priceChangeReason`).
+- New services and programmes are drafts. Set `status` to `PUBLISHED` to show them on the website, `ARCHIVED` to hide them. Nothing is hard-deleted except empty categories and unused cohorts.
+- A programme's fee change applies to new orders only; existing orders keep their amount. A cohort can override the fee (`feeAmount`; `null` removes the override).
+- A cohort can only be set to `OPEN` when its programme is published. `COMPLETED` and `CANCELLED` are final. Capacity can never be set below the seats already taken.
+- The application form is data: `applicationSchema` = `{ "fields": [{ "key", "label", "type", "required?", "options?", "maxLength?", "min?", "max?" }] }` with types `text`, `textarea`, `select`, `number`, `boolean`, `email`, `phone`. It is validated on save.
+
+Launching the January 2027 cohort: create and publish the programme, create the cohort (`code` `2027-JAN`, capacity, dates, optional application window), then `PATCH` it to `status: "OPEN"`.
+
+### Visitor and student e-mails added later
+- `LEAD_RECEIVED`: confirmation to a visitor who sent a service request or consultation request. Limited to **one per address per day** (the dedupe key contains the date), so the public form cannot be used to flood an inbox or use up the Resend daily quota.
+- `ORDER_EXTENDED`: sent to the student when Admissions extends a deadline or reopens an expired offer, with the new deadline and a sign-in (or set-password) link.
+- Both need a database migration (`20261206210000_notification_types`): `npm run prisma:generate`, then `npm run prisma:deploy` (dev database) and `npm run db:test:migrate` (test database).

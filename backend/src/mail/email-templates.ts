@@ -161,6 +161,25 @@ export function renderEmail(type: string, payload: unknown, ctx: RenderContext):
         { rows: [['Order', str(p.orderReference)], ['Amount paid', `${str(p.currency)} ${str(p.amount)}`.trim()]] },
         { button: { label: p.needsPassword ? 'Set your password' : 'Go to your dashboard', url: link(p.accountLink, 'Account') } },
       ]);
+    case 'LEAD_RECEIVED': {
+      const consultation = str(p.source) === 'CONSULTATION_REQUEST';
+      const rows: Array<[string, string]> = [
+        ...(str(p.serviceName) ? [['Service', str(p.serviceName)] as [string, string]] : []),
+        ...(str(p.topic) ? [['Topic', str(p.topic)] as [string, string]] : []),
+      ];
+      return layout(ctx, consultation ? 'We received your consultation request' : 'We received your request', str(p.name) ? `Hello ${str(p.name)},` : 'Hello,', [
+        { p: consultation ? 'Thank you for requesting a consultation. Our team will get back to you to confirm a time.' : 'Thank you for contacting us. Our team will review your request and get back to you.' },
+        ...(rows.length ? [{ rows }] : []),
+        { note: 'If you did not send this request, you can ignore this e-mail.' },
+      ]);
+    }
+    case 'ORDER_EXTENDED':
+      return layout(ctx, `More time to pay for ${str(p.programme)}`, hello(p), [
+        { p: `We have given you more time to complete your payment for ${str(p.programme)} (${str(p.cohort)}).` },
+        { rows: [['Order reference', str(p.orderReference)], ['New deadline', formatDate(p.dueAt, true)]] },
+        { p: 'Sign in to your account to see the bank details and upload your proof of payment before the new deadline.' },
+        { button: { label: p.needsPassword ? 'Set your password' : 'Open your account', url: link(p.accountLink, 'Account') } },
+      ]);
     case 'ADMIN_ALERT': return renderAlert(p, ctx);
     default: throw new TemplateError(`No template for notification type ${type}`);
   }

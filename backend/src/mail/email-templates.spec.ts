@@ -66,6 +66,27 @@ describe('renderEmail', () => {
     expect(() => renderEmail('PAYMENT_VERIFIED', { orderReference: 'O' }, ctx)).toThrow(TemplateError);
   });
 
+  it('LEAD_RECEIVED confirms a service request or a consultation, with escaped values', () => {
+    const svc = renderEmail('LEAD_RECEIVED', { name: 'Ada <b>', source: 'SERVICE_ENQUIRY', serviceName: 'Web App', topic: null }, ctx);
+    expect(svc.subject).toBe('We received your request');
+    expect(svc.text).toContain('Web App');
+    expect(svc.html).not.toContain('<b>');
+    const con = renderEmail('LEAD_RECEIVED', { name: 'Ada', source: 'CONSULTATION_REQUEST', serviceName: null, topic: 'Branding' }, ctx);
+    expect(con.subject).toContain('consultation');
+    expect(con.text).toContain('Branding');
+  });
+
+  it('ORDER_EXTENDED shows the new deadline and the account link', () => {
+    const mail = renderEmail('ORDER_EXTENDED', {
+      firstName: 'Ada', orderReference: 'ORD-9', dueAt: '2026-12-20T10:00:00.000Z', programme: 'Backend', cohort: 'Jan 2027',
+      accountLink: 'https://training.example.com/set-password?token=t', needsPassword: true,
+    }, ctx);
+    expect(mail.text).toContain('ORD-9');
+    expect(mail.text).toContain('20 December 2026');
+    expect(mail.text).toContain('token=t');
+    expect(() => renderEmail('ORDER_EXTENDED', { programme: 'P' }, ctx)).toThrow(TemplateError);
+  });
+
   it('renders every other type', () => {
     expect(renderEmail('ENROLLMENT_CONFIRMED', { programme: 'P', cohort: 'C', startDate: '2027-01-11', orderReference: 'O', accountLink: 'https://x.test/a', needsPassword: false }, ctx).text).toContain('dashboard');
     expect(renderEmail('PAYMENT_PROOF_RECEIVED', { orderReference: 'O', studentName: 'Ada' }, ctx).text).toContain('Ada');

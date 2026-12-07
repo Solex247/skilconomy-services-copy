@@ -187,7 +187,13 @@ export class PaymentsReviewService {
 
   /** Admissions gives an applicant more time, or reopens an expired offer. Seats are still only taken at verification. */
   async extendOrder(orderId: string, dto: ExtendOrderDto, actor: AuthenticatedUser, ctx: RequestContext): Promise<ExtendedOrderDto> {
-    const order = await this.prisma.order.findUnique({ where: { id: orderId }, select: { id: true, reference: true, status: true, dueAt: true } });
+    const order = await this.prisma.order.findUnique({
+      where: { id: orderId },
+      select: {
+        id: true, reference: true, status: true, dueAt: true, userId: true,
+        user: true, cohort: { select: { name: true, programme: { select: { name: true } } } },
+      },
+    });
     if (!order) throw new AppException(HttpStatus.NOT_FOUND, 'ORDER_NOT_FOUND', 'Order not found');
 
     const dueAt = new Date(Date.now() + dto.days * 86_400_000);
@@ -200,6 +206,16 @@ export class PaymentsReviewService {
         const current = await tx.order.findUniqueOrThrow({ where: { id: orderId }, select: { status: true } });
         throw new AppException(HttpStatus.CONFLICT, 'ORDER_NOT_EXTENDABLE', `A ${current.status.toLowerCase()} order cannot be extended`, { status: current.status });
       }
+      const account = await this.accountLinks.forStudent(tx, order.user);
+      await this.outbox.enqueue({
+        type: NotificationType.ORDER_EXTENDED, recipientEmail: order.user.email, recipientUserId: order.userId,
+        payload: {
+          firstName: order.user.firstName, orderReference: order.reference, dueAt: dueAt.toISOString(),
+          programme: order.cohort.programme.name, cohort: order.cohort.name,
+          accountLink: account.link, needsPassword: account.needsPassword,
+        },
+        dedupeKey: `order-extended:${orderId}:${dueAt.getTime()}`,
+      }, tx);
       await this.audit.record({
         action: 'order.extended', entityType: 'Order', entityId: orderId, actorId: actor.id, actorLabel: actor.email,
         reason: dto.reason, before: { status: order.status, dueAt: order.dueAt?.toISOString() ?? null },

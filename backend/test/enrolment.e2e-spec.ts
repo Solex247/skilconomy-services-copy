@@ -271,6 +271,8 @@ describe('Finance verification, rejection and enrolment (e2e)', () => {
       const left = new Date(res.body.data.dueAt).getTime() - Date.now();
       expect(left).toBeGreaterThan(4.9 * 86_400_000);
       expect(await prisma.auditLog.count({ where: { action: 'order.extended', entityId: s.order.id } })).toBe(1);
+      const note = await prisma.notification.findFirstOrThrow({ where: { recipientEmail: s.user.email, type: 'ORDER_EXTENDED' } });
+      expect(note.payload).toMatchObject({ orderReference: s.reference, dueAt: res.body.data.dueAt });
       await upload(s).expect(201);
     });
 

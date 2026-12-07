@@ -223,6 +223,8 @@ enum NotificationType {
   PAYMENT_REJECTED
   ENROLLMENT_CONFIRMED
   ADMIN_ALERT
+  LEAD_RECEIVED // confirmation to a visitor who sent a service request or consultation request
+  ORDER_EXTENDED // the payment deadline was extended or an expired offer was reopened
 
   @@map("notification_type")
 }
