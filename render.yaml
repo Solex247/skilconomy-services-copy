@@ -1,0 +1,42 @@
+# Render Blueprint for the Skilconomy API (staging). Create it in Render: New → Blueprint → pick this repo.
+# Secrets marked `sync: false` are asked for in the dashboard and are never stored in Git.
+# For production, copy the service, change name/branch/URLs, and use production database and bucket values.
+services:
+  - type: web
+    name: skilconomy-api-staging
+    runtime: docker
+    repo: https://github.com/OWNER/skilconomy-services   # replace OWNER with the real GitHub account or org
+    branch: staging
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter            # a free web service sleeps when idle, which pauses the e-mail worker; check current plans
+    region: frankfurt        # choose the region closest to your users and to the Neon database
+    healthCheckPath: /api/v1/health/ready
+    autoDeploy: true
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: RUN_MIGRATIONS, value: 'true' }       # prisma migrate deploy on every start
+      - { key: SWAGGER_ENABLED, value: 'true' }      # staging only; set false in production unless protected
+      - { key: DATABASE_URL, sync: false }           # Neon pooled connection string
+      - { key: DIRECT_URL, sync: false }             # Neon direct connection string (used by migrations)
+      - { key: CORS_ORIGINS, sync: false }           # e.g. https://staging-training.skilconomy.com,https://staging-services.skilconomy.com
+      - { key: COOKIE_DOMAIN, sync: false }          # e.g. .skilconomy.com (frontends and API must share it)
+      - { key: COOKIE_SAME_SITE, value: lax }
+      - { key: JWT_ACCESS_SECRET, generateValue: true }
+      - { key: INVITATION_URL, sync: false }         # https://<training frontend>/set-password
+      - { key: PASSWORD_RESET_URL, sync: false }     # https://<training frontend>/reset-password
+      - { key: SEED_ADMIN_EMAIL, sync: false }
+      - { key: SEED_ADMIN_PASSWORD, sync: false }
+      - { key: MAIL_DRIVER, value: resend }
+      - { key: MAIL_FROM, sync: false }              # e.g. Skilconomy <no-reply@skilconomy.com> (verified domain)
+      - { key: RESEND_API_KEY, sync: false }
+      - { key: MAIL_REDIRECT_TO, sync: false }       # staging safety: all e-mail goes to this address
+      - { key: SENTRY_DSN, sync: false }             # from the Sentry project settings; leave empty to disable
+      - { key: SENTRY_ENVIRONMENT, value: staging }
+      - { key: STORAGE_DRIVER, value: s3 }
+      - { key: S3_ENDPOINT, sync: false }
+      - { key: S3_REGION, value: auto }
+      - { key: S3_BUCKET, sync: false }
+      - { key: S3_ACCESS_KEY_ID, sync: false }
+      - { key: S3_SECRET_ACCESS_KEY, sync: false }
