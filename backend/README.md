@@ -128,6 +128,7 @@ Staff (cookie login + permissions): `GET /leads`, `GET /leads/:id`, `PATCH /lead
 
 Staff alert recipients are the platform setting `leads.notification_emails` (a JSON array of e-mail addresses).
 Set `SEED_SAMPLE_DATA=true` before `npm run seed` to add example services in development.
+On Render, `RUN_SEED=true` runs the same idempotent seed on every start (staging: also `SEED_SAMPLE_DATA=true`; production: `false`).
 
 ## Training API (summary)
 

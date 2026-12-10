@@ -17,6 +17,8 @@ services:
     envVars:
       - { key: NODE_ENV, value: production }
       - { key: RUN_MIGRATIONS, value: 'true' }       # prisma migrate deploy on every start
+      - { key: RUN_SEED, value: 'true' }             # idempotent seed on every start (see SEED_* below)
+      - { key: SEED_SAMPLE_DATA, value: 'true' }     # STAGING ONLY: demo services/programme for the frontend team. Never true in production
       - { key: SWAGGER_ENABLED, value: 'true' }      # staging only; set false in production unless protected
       - { key: DATABASE_URL, sync: false }           # Neon pooled connection string
       - { key: DIRECT_URL, sync: false }             # Neon direct connection string (used by migrations)
@@ -27,6 +29,8 @@ services:
       - { key: INVITATION_URL, sync: false }         # https://<training frontend>/set-password
       - { key: PASSWORD_RESET_URL, sync: false }     # https://<training frontend>/reset-password
       - { key: SEED_ADMIN_EMAIL, sync: false }
+      - { key: SEED_ADMIN_FIRST_NAME, value: Super }
+      - { key: SEED_ADMIN_LAST_NAME, value: Admin }
       - { key: SEED_ADMIN_PASSWORD, sync: false }
       - { key: MAIL_DRIVER, value: resend }
       - { key: MAIL_FROM, sync: false }              # e.g. Skilconomy <no-reply@skilconomy.com> (verified domain)

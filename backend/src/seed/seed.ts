@@ -9,8 +9,7 @@ import { syncRolesAndPermissions } from './rbac.js';
 /**
  * Standalone script (no Nest): roles, permissions and the first super admin.
  *   Local:      npm run seed
- *   Production: run once from your laptop with DATABASE_URL pointing at Neon, or as a Render job:
- *               node dist/seed/seed.js
+ *   Render:     set RUN_SEED=true and the entrypoint runs `node dist/seed/seed.js` on every start.
  * Re-running is safe. An existing admin's password is never overwritten.
  */
 async function main(): Promise<void> {
@@ -23,6 +22,10 @@ async function main(): Promise<void> {
     console.log('Roles and permissions are in sync.');
 
     if (process.env.SEED_SAMPLE_DATA === 'true') {
+      // Real e-mail goes out only where MAIL_REDIRECT_TO is empty, so that is the "real environment" marker.
+      if (process.env.NODE_ENV === 'production' && !process.env.MAIL_REDIRECT_TO?.trim()) {
+        throw new Error('Refusing to add sample data: MAIL_REDIRECT_TO is empty, so this looks like production. Set SEED_SAMPLE_DATA=false.');
+      }
       console.log((await seedSampleCatalogue(prisma)) ? 'Sample services created.' : 'Services already exist: no sample services added.');
       console.log((await seedSampleTraining(prisma)) ? 'Sample programme and cohort created.' : 'Programmes already exist: no sample programme added.');
     }
