@@ -39,6 +39,16 @@ export class EnvironmentVariables {
   @IsNotEmpty()
   DIRECT_URL!: string;
 
+  /** PEM text of the database CA (Supabase: Database > Settings > SSL Configuration). Optional. */
+  @IsOptional()
+  @IsString()
+  DATABASE_SSL_CA?: string;
+
+  /** "false" = encrypt without verifying the server certificate. Staging fallback only. */
+  @IsOptional()
+  @IsString()
+  DATABASE_SSL_VERIFY?: string;
+
   @IsString()
   @IsNotEmpty()
   CORS_ORIGINS: string = 'http://localhost:3000';
@@ -112,6 +122,20 @@ export class EnvironmentVariables {
 
   @IsUrl({ require_tld: false })
   PASSWORD_RESET_URL: string = 'http://localhost:3000/reset-password';
+
+  /** How long the e-mailed "set your password" (activation) link works. Default 72 h. Keep it generous: a student may read the e-mail days later. */
+  @Type(() => Number)
+  @IsInt()
+  @Min(5)
+  @Max(10_080)
+  INVITATION_TTL_MINUTES: number = 4320;
+
+  /** How long a "reset your password" link works. Default 60 min. */
+  @Type(() => Number)
+  @IsInt()
+  @Min(5)
+  @Max(1_440)
+  PASSWORD_RESET_TTL_MINUTES: number = 60;
 
   /**
    * Where private uploads (payment proofs, course files) are kept. "local" writes to STORAGE_LOCAL_DIR:

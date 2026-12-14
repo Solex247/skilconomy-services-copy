@@ -322,6 +322,26 @@ describe('Auth, RBAC and sessions (e2e)', () => {
       expect(await prisma.notification.count({ where: { recipientEmail: user.email, type: 'PASSWORD_RESET' } })).toBe(1);
     });
 
+    it('forgot-password re-sends a fresh activation link to an account that was never activated, and only the newest link works', async () => {
+      const user = await createUser({ status: UserStatus.INVITED });
+      const raw1 = tokens.randomToken();
+      await prisma.oneTimeToken.create({
+        data: { userId: user.id, purpose: 'INVITATION', tokenHash: tokens.hash(raw1), expiresAt: new Date(Date.now() - 1000) },
+      });
+
+      await request(server()).post('/api/v1/auth/forgot-password').send({ email: user.email }).expect(200);
+      const queued = await prisma.notification.findFirstOrThrow({ where: { recipientEmail: user.email, type: 'INVITATION' } });
+      expect(await prisma.notification.count({ where: { recipientEmail: user.email, type: 'PASSWORD_RESET' } })).toBe(0);
+      const payload = queued.payload as { link: string; expiresInMinutes: number };
+      expect(payload.expiresInMinutes).toBeGreaterThan(0);
+      const raw2 = new URL(payload.link).searchParams.get('token')!;
+
+      const stale = await request(server()).post('/api/v1/auth/accept-invitation').send({ token: raw1, password: 'brand-new-password-9' });
+      expect(stale.body.error.code).toBe('INVALID_OR_EXPIRED_TOKEN');
+      await request(server()).post('/api/v1/auth/accept-invitation').send({ token: raw2, password: 'brand-new-password-9' }).expect(200);
+      expect((await signIn(user.email, 'brand-new-password-9')).res.status).toBe(200);
+    });
+
     it('reset-password sets the new password and signs out every device', async () => {
       const user = await createUser();
       const { agent } = await signIn(user.email);

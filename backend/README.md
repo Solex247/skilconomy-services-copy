@@ -9,7 +9,7 @@ NestJS 12 · Prisma 7 · PostgreSQL · Node 26 LTS · ESM · Vitest
 | Node.js | **26.x** (LTS) | Active LTS, security support until Apr 2029. Node 24 is the fallback (`>=24.15` is the minimum). |
 | NestJS | **12.x** | Current line. v11 is out of active support. |
 | Prisma | **7.x** | Actively supported. Prisma 6 security support ends 19 Nov 2026. Prisma 8 is still a release candidate, so do not install it yet. |
-| PostgreSQL | **17** | Use the same major version on Neon. |
+| PostgreSQL | **17** | Use the same major version on Supabase (check the project's Postgres version). |
 | TypeScript | **6.x** | Required by `@nestjs/schematics` 12. |
 | Tests | **Vitest** | Default for NestJS 12 ESM projects. |
 
@@ -92,8 +92,10 @@ This builds the real `Dockerfile` and runs it against the local database. It run
 - New **Web Service** → *Docker* runtime, pointing at the `backend` folder of the repo.
 - Environment variables: copy everything from `.env.example`, then change:
   - `NODE_ENV=production`
-  - `DATABASE_URL`: Neon **pooled** connection string
-  - `DIRECT_URL`: Neon **direct** connection string
+  - `DATABASE_URL`: Supabase **transaction pooler** connection string (port 6543)
+  - `DIRECT_URL`: Supabase **session pooler** connection string (port 5432), used by migrations
+  - If the app logs `self-signed certificate in certificate chain`: set `DATABASE_SSL_CA` (preferred) or `DATABASE_SSL_VERIFY=false` (staging)
+  - Full walkthrough: `docs/SUPABASE_SETUP.md`
   - `CORS_ORIGINS`: the real frontend origins
   - `SWAGGER_ENABLED=false` (or protect the docs)
   - `RUN_MIGRATIONS=true`
@@ -157,7 +159,7 @@ Product decisions (CTO, Dec 2026): admitted-but-unpaid applicants **do not reser
 verifies payment and the enrolment is created, so a full cohort can still return `COHORT_FULL`); unpaid offers **expire** at
 `Order.dueAt`; waitlist promotion is **manual**; a rejected proof **can be resubmitted** (max 3 proofs per order) while the order is open.
 
-Set these once per environment (Neon SQL editor, or AdminJS later). Do not commit real bank details.
+Set these once per environment (Supabase SQL Editor). Do not commit real bank details.
 
 ```sql
 INSERT INTO platform_settings (key, value, "updatedAt") VALUES
@@ -248,15 +250,23 @@ transaction as the change, and a background worker (`src/mail/outbox.worker.ts`)
   After fixing the cause, requeue: `UPDATE notifications SET status='PENDING', attempts=0, "nextAttemptAt"=now(), "lastError"=NULL WHERE id='<id>';`
 - `MAIL_WORKER_ENABLED=false` turns the worker off (it is always off when `NODE_ENV=test`).
 
-## File storage (Cloudflare R2)
+## Activation and reset links
+
+Accounts are never self-registered: a student is admitted (or staff invited) and receives an e-mail with a **set-your-password link**. The link
+lifetime is `INVITATION_TTL_MINUTES` (default 4320 = 72 h) and the password-reset lifetime is `PASSWORD_RESET_TTL_MINUTES` (default 60).
+An account that was never activated can use **forgot password** to get a fresh activation link (older links stop working); the endpoint
+answers identically whether or not the e-mail exists. There is deliberately no switch to skip activation: sending is controlled by the e-mail
+settings instead (`MAIL_DRIVER=console` prints links in the log locally; `MAIL_REDIRECT_TO` sends everything to one address on staging).
+
+## File storage (Supabase Storage, or any S3-compatible service)
 
 Payment proofs and course files go through `StorageService`. `STORAGE_DRIVER=local` (development/tests) writes to `./storage`;
 **it is refused when `NODE_ENV=production`** because Render's disk is wiped on every deploy. Staging and production use `STORAGE_DRIVER=s3`.
 
-Setup with Cloudflare R2 (free tier: 10 GB storage; check current pricing):
-1. Cloudflare dashboard → R2 → create a **private** bucket (e.g. `skilconomy-private`, one per environment, e.g. `-staging`). Do not enable public access or a public domain.
-2. R2 → Manage API tokens → create a token with **Object Read & Write** limited to that bucket. Copy the Access Key ID and Secret.
-3. Set on Render: `STORAGE_DRIVER=s3`, `S3_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com`, `S3_REGION=auto`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`. The secret is never committed.
+Setup with Supabase Storage (see `docs/SUPABASE_SETUP.md` for the click-by-click version; Cloudflare R2 works too by changing the endpoint and region):
+1. Supabase → Storage → create a **private** bucket (e.g. `skilconomy-staging`, one per environment). Do not make it public.
+2. Storage → Settings → enable the **S3 connection** and create an access key. Copy the Access Key ID and Secret (shown once).
+3. Set on Render: `STORAGE_DRIVER=s3`, `S3_ENDPOINT=https://<project-ref>.storage.supabase.co/storage/v1/s3`, `S3_REGION=<project region>`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`. The secret is never committed.
 4. Files are never public: the API streams them to authenticated users only.
 
 New dependency: `npm install @aws-sdk/client-s3` (the official AWS SDK v3; actively maintained). Any S3-compatible service works by changing the endpoint.

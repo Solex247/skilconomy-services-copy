@@ -65,6 +65,16 @@ function layout(ctx: RenderContext, subject: string, greeting: string, blocks: B
   };
 }
 
+/** "10 minutes", "1 hour", "72 hours": minutes win; the older hours field is still understood. */
+export function lifetime(minutes: unknown, legacyHours?: unknown, fallbackHours = 72): string {
+  let m = Number(minutes);
+  if (!Number.isFinite(m) || m <= 0) m = (Number(legacyHours) > 0 ? Number(legacyHours) : fallbackHours) * 60;
+  if (m % 60 === 0) {
+    const h = m / 60;
+    return `${h} hour${h === 1 ? '' : 's'}`;
+  }
+  return `${m} minute${m === 1 ? '' : 's'}`;
+}
 const hello = (p: Payload): string => (str(p.firstName) ? `Hello ${str(p.firstName)},` : 'Hello,');
 
 function renderAdmission(p: Payload, ctx: RenderContext): RenderedEmail {
@@ -83,7 +93,7 @@ function renderAdmission(p: Payload, ctx: RenderContext): RenderedEmail {
       bankRows.length ? { p: 'Transfer to:', rows: bankRows } : { p: 'Our team will send you the bank details separately.' },
       { p: 'Please use the transfer narration exactly as shown so we can match your payment. Seats are confirmed when your payment is verified.' },
       { button: { label: p.needsPassword ? 'Set your password' : 'Open your account', url: link(p.accountLink, 'Account') } },
-      ...(p.needsPassword ? [{ note: `This set-password link expires in ${str(p.invitationExpiresInHours) || '72'} hours.` }] : []),
+      ...(p.needsPassword ? [{ note: `This set-password link expires in ${lifetime(p.invitationExpiresInMinutes, p.invitationExpiresInHours)}.` }] : []),
     ]);
   }
   if (decision === 'WAITLIST') {
@@ -124,13 +134,13 @@ export function renderEmail(type: string, payload: unknown, ctx: RenderContext):
       return layout(ctx, `You have been invited to ${ctx.brand}`, hello(p), [
         { p: `An account has been created for you on ${ctx.brand}. Set your password to get started.` },
         { button: { label: 'Set your password', url: link(p.link, 'Invitation') } },
-        { note: `This link expires in ${str(p.expiresInHours) || '72'} hours.` },
+        { note: `This link expires in ${lifetime(p.expiresInMinutes, p.expiresInHours)}.` },
       ]);
     case 'PASSWORD_RESET':
       return layout(ctx, 'Reset your password', hello(p), [
         { p: 'We received a request to reset your password.' },
         { button: { label: 'Choose a new password', url: link(p.link, 'Password reset') } },
-        { note: `This link expires in ${str(p.expiresInMinutes) || '60'} minutes. If you did not ask for this, you can ignore this e-mail; your password will not change.` },
+        { note: `This link expires in ${lifetime(p.expiresInMinutes, undefined, 60)}. If you did not ask for this, you can ignore this e-mail; your password will not change.` },
       ]);
     case 'APPLICATION_RECEIVED': {
       const wait = p.waitlisted === true;

@@ -1,7 +1,6 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AuditService } from '../audit/audit.service.js';
-import { INVITATION_TTL_HOURS } from '../auth/auth.constants.js';
 import type { AuthenticatedUser } from '../auth/auth.types.js';
 import type { RequestContext } from '../auth/decorators/auth.decorators.js';
 import { TokenService } from '../auth/token.service.js';
@@ -43,6 +42,7 @@ export class StaffService {
     }
 
     const rawToken = this.tokens.randomToken();
+    const ttl = this.config.get('INVITATION_TTL_MINUTES', { infer: true });
     const link = new URL(this.config.get('INVITATION_URL', { infer: true }));
     link.searchParams.set('token', rawToken);
 
@@ -63,14 +63,14 @@ export class StaffService {
           userId: created.id,
           purpose: OneTimeTokenPurpose.INVITATION,
           tokenHash: this.tokens.hash(rawToken),
-          expiresAt: new Date(Date.now() + INVITATION_TTL_HOURS * 3_600_000),
+          expiresAt: new Date(Date.now() + ttl * 60_000),
         },
       });
       await this.outbox.enqueue({
         type: NotificationType.INVITATION,
         recipientEmail: created.email,
         recipientUserId: created.id,
-        payload: { firstName: created.firstName, link: link.toString(), expiresInHours: INVITATION_TTL_HOURS },
+        payload: { firstName: created.firstName, link: link.toString(), expiresInMinutes: ttl },
       }, tx);
       await this.audit.record({
         action: 'staff.invited', entityType: 'User', entityId: created.id,
