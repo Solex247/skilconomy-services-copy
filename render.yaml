@@ -5,46 +5,46 @@ services:
   - type: web
     name: skilconomy-api-staging
     runtime: docker
-    repo: https://github.com/OWNER/skilconomy-services   # replace OWNER with the real GitHub account or org
+    repo: https://github.com/Solex247/skilconomy-services-copy # replace OWNER with the real GitHub account or org
     branch: staging
     rootDir: backend
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: starter            # a free web service sleeps when idle, which pauses the e-mail worker; check current plans
-    region: frankfurt        # choose the region closest to your users and to the Supabase project
+    plan: starter # a free web service sleeps when idle, which pauses the e-mail worker; check current plans
+    region: frankfurt # choose the region closest to your users and to the Supabase project
     healthCheckPath: /api/v1/health/ready
     autoDeploy: true
     envVars:
       - { key: NODE_ENV, value: production }
-      - { key: RUN_MIGRATIONS, value: 'true' }       # prisma migrate deploy on every start
-      - { key: RUN_SEED, value: 'true' }             # idempotent seed on every start (see SEED_* below)
-      - { key: SEED_SAMPLE_DATA, value: 'true' }     # STAGING ONLY: demo services/programme for the frontend team. Never true in production
-      - { key: SWAGGER_ENABLED, value: 'true' }      # staging only; set false in production unless protected
-      - { key: DATABASE_URL, sync: false }           # Supabase TRANSACTION pooler string (port 6543)
-      - { key: DIRECT_URL, sync: false }             # Supabase SESSION pooler string (port 5432), used by migrations
+      - { key: RUN_MIGRATIONS, value: "true" } # prisma migrate deploy on every start
+      - { key: RUN_SEED, value: "true" } # idempotent seed on every start (see SEED_* below)
+      - { key: SEED_SAMPLE_DATA, value: "true" } # STAGING ONLY: demo services/programme for the frontend team. Never true in production
+      - { key: SWAGGER_ENABLED, value: "true" } # staging only; set false in production unless protected
+      - { key: DATABASE_URL, sync: false } # Supabase TRANSACTION pooler string (port 6543)
+      - { key: DIRECT_URL, sync: false } # Supabase SESSION pooler string (port 5432), used by migrations
       # Only if the app logs "self-signed certificate in certificate chain" (see docs/SUPABASE_SETUP.md). Add in the dashboard, not here.
       # DATABASE_SSL_CA (PEM text, preferred) or DATABASE_SSL_VERIFY=false (staging fallback)
-      - { key: CORS_ORIGINS, sync: false }           # e.g. https://staging-training.skilconomy.com,https://staging-services.skilconomy.com
-      - { key: COOKIE_DOMAIN, sync: false }          # e.g. .skilconomy.com (frontends and API must share it)
+      - { key: CORS_ORIGINS, sync: false } # e.g. https://staging-training.skilconomy.com,https://staging-services.skilconomy.com
+      - { key: COOKIE_DOMAIN, sync: false } # e.g. .skilconomy.com (frontends and API must share it)
       - { key: COOKIE_SAME_SITE, value: lax }
       - { key: JWT_ACCESS_SECRET, generateValue: true }
-      - { key: INVITATION_TTL_MINUTES, value: '4320' }   # activation link lifetime (72 h)
-      - { key: PASSWORD_RESET_TTL_MINUTES, value: '60' }
-      - { key: INVITATION_URL, sync: false }         # https://<training frontend>/set-password
-      - { key: PASSWORD_RESET_URL, sync: false }     # https://<training frontend>/reset-password
+      - { key: INVITATION_TTL_MINUTES, value: "4320" } # activation link lifetime (72 h)
+      - { key: PASSWORD_RESET_TTL_MINUTES, value: "60" }
+      - { key: INVITATION_URL, sync: false } # https://<training frontend>/set-password
+      - { key: PASSWORD_RESET_URL, sync: false } # https://<training frontend>/reset-password
       - { key: SEED_ADMIN_EMAIL, sync: false }
       - { key: SEED_ADMIN_FIRST_NAME, value: Super }
       - { key: SEED_ADMIN_LAST_NAME, value: Admin }
       - { key: SEED_ADMIN_PASSWORD, sync: false }
       - { key: MAIL_DRIVER, value: resend }
-      - { key: MAIL_FROM, sync: false }              # e.g. Skilconomy <no-reply@skilconomy.com> (verified domain)
+      - { key: MAIL_FROM, sync: false } # e.g. Skilconomy <no-reply@skilconomy.com> (verified domain)
       - { key: RESEND_API_KEY, sync: false }
-      - { key: MAIL_REDIRECT_TO, sync: false }       # staging safety: all e-mail goes to this address
-      - { key: SENTRY_DSN, sync: false }             # from the Sentry project settings; leave empty to disable
+      - { key: MAIL_REDIRECT_TO, sync: false } # staging safety: all e-mail goes to this address
+      - { key: SENTRY_DSN, sync: false } # from the Sentry project settings; leave empty to disable
       - { key: SENTRY_ENVIRONMENT, value: staging }
       - { key: STORAGE_DRIVER, value: s3 }
-      - { key: S3_ENDPOINT, sync: false }            # https://<project-ref>.storage.supabase.co/storage/v1/s3
-      - { key: S3_REGION, sync: false }              # the project's region from Supabase Storage > Settings, e.g. eu-central-1 (NOT auto)
+      - { key: S3_ENDPOINT, sync: false } # https://<project-ref>.storage.supabase.co/storage/v1/s3
+      - { key: S3_REGION, sync: false } # the project's region from Supabase Storage > Settings, e.g. eu-central-1 (NOT auto)
       - { key: S3_BUCKET, sync: false }
       - { key: S3_ACCESS_KEY_ID, sync: false }
       - { key: S3_SECRET_ACCESS_KEY, sync: false }
