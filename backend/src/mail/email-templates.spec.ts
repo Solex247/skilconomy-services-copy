@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { escapeHtml, renderEmail, TemplateError } from './email-templates.js';
+import { escapeHtml, lifetime, renderEmail, TemplateError } from './email-templates.js';
 
 const ctx = { brand: 'Skilconomy' };
 
@@ -28,6 +28,22 @@ describe('renderEmail', () => {
       expect(mail.text).toContain(part);
     }
     expect(mail.html).toContain('href="https://training.example.com/set-password?token=abc"');
+  });
+
+  it('states the link lifetime in the unit that reads best, from minutes or the older hours field', () => {
+    expect(lifetime(10)).toBe('10 minutes');
+    expect(lifetime(60)).toBe('1 hour');
+    expect(lifetime(4320)).toBe('72 hours');
+    expect(lifetime(90)).toBe('90 minutes');
+    expect(lifetime(undefined, 24)).toBe('24 hours');
+    expect(lifetime('nonsense')).toBe('72 hours');
+    expect(lifetime(undefined, undefined, 1)).toBe('1 hour');
+    const mail = renderEmail('ADMISSION_DECISION', { ...admit, invitationExpiresInHours: undefined, invitationExpiresInMinutes: 90 }, ctx);
+    expect(mail.text).toContain('expires in 90 minutes');
+    const invite = renderEmail('INVITATION', { firstName: 'Ada', link: 'https://x.test/set?token=1', expiresInMinutes: 10 }, ctx);
+    expect(invite.text).toContain('expires in 10 minutes');
+    const reset = renderEmail('PASSWORD_RESET', { firstName: 'Ada', link: 'https://x.test/r?token=1', expiresInMinutes: 15 }, ctx);
+    expect(reset.text).toContain('expires in 15 minutes');
   });
 
   it('ADMIT mail without bank details still renders', () => {

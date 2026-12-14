@@ -1,6 +1,5 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { AuditService } from '../audit/audit.service.js';
-import { INVITATION_TTL_HOURS } from '../auth/auth.constants.js';
 import type { AuthenticatedUser } from '../auth/auth.types.js';
 import type { RequestContext } from '../auth/decorators/auth.decorators.js';
 import { AccountLinkService } from '../auth/account-link.service.js';
@@ -189,7 +188,7 @@ export class AdmissionsService {
         transferNarration: order.reference,
         bankDetails: settings.bank,
         accountLink: account.link, needsPassword: account.needsPassword,
-        invitationExpiresInHours: INVITATION_TTL_HOURS,
+        invitationExpiresInMinutes: account.expiresInMinutes,
       },
       audit: { orderReference: order.reference, studentId: user.id, actorId: actor.id },
     };
