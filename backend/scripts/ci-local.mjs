@@ -33,6 +33,18 @@ if (untracked) {
   console.error(`\x1b[31m✖ These files are not committed, so GitHub will not have them:\x1b[0m\n${untracked}\n\nRun git add / git commit for them first.`);
   process.exit(1);
 }
+<<<<<<< HEAD
+=======
+// 1b. Source files hidden by .gitignore never show up above, yet CI cannot build without them
+// (a bare "storage" rule once hid the whole src/storage folder). Generated code is expected to be ignored.
+const ignored = spawnSync('git ls-files --others --ignored --exclude-standard -- src test prisma scripts', {
+  shell: true, encoding: 'utf8',
+}).stdout.split('\n').map((f) => f.trim()).filter((f) => f && !f.startsWith('src/generated/') && !f.endsWith('.log'));
+if (ignored.length) {
+  console.error(`\x1b[31m✖ These source files are ignored by .gitignore, so GitHub will not have them:\x1b[0m\n${ignored.join('\n')}\n\nFix the .gitignore rule that matches them (see: git check-ignore -v <file>), then git add them.`);
+  process.exit(1);
+}
+>>>>>>> 479ab172eb8bd641e47d9a0d6fd1474df7799dbb
 results.push({ label: 'All source files are committed', ok: true, seconds: '0.0' });
 
 run('package-lock.json matches package.json (what npm ci needs)', 'npm ci --dry-run --ignore-scripts');
@@ -48,4 +60,8 @@ run('Dependency audit (production, high+)', 'npm audit --omit=dev --audit-level=
 if (withDocker) run('Docker image builds', 'docker build -t skilconomy-backend:ci .');
 
 summary();
+<<<<<<< HEAD
 console.log('\n\x1b[32mAll checks passed. Safe to push.\x1b[0m');
+=======
+console.log('\n\x1b[32mAll checks passed. Safe to push.\x1b[0m');
+>>>>>>> 479ab172eb8bd641e47d9a0d6fd1474df7799dbb

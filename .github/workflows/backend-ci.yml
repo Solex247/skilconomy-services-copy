@@ -1,11 +1,21 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 479ab172eb8bd641e47d9a0d6fd1474df7799dbb
 name: Backend CI
 
 on:
   pull_request:
+<<<<<<< HEAD
     paths: ['backend/**', '.github/workflows/backend-ci.yml']
   push:
     branches: [main]
+=======
+    branches: [main, staging]
+    paths: ['backend/**', '.github/workflows/backend-ci.yml']
+  push:
+    branches: [main, staging]
+>>>>>>> 479ab172eb8bd641e47d9a0d6fd1474df7799dbb
     paths: ['backend/**', '.github/workflows/backend-ci.yml']
 
 # A new push to the same branch cancels the older run.
@@ -41,8 +51,13 @@ jobs:
 
     env:
       NODE_ENV: test
+<<<<<<< HEAD
       DATABASE_URL: postgresql://skilconomy:skilconomy_ci@localhost:5442/skilconomy_test?schema=public
       DIRECT_URL: postgresql://skilconomy:skilconomy_ci@localhost:5442/skilconomy_test?schema=public
+=======
+      DATABASE_URL: postgresql://skilconomy:skilconomy_ci@localhost:5432/skilconomy_test?schema=public
+      DIRECT_URL: postgresql://skilconomy:skilconomy_ci@localhost:5432/skilconomy_test?schema=public
+>>>>>>> 479ab172eb8bd641e47d9a0d6fd1474df7799dbb
       CORS_ORIGINS: http://localhost:3000
       JWT_ACCESS_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
       SWAGGER_ENABLED: 'false'
@@ -93,6 +108,7 @@ jobs:
           push: false
           cache-from: type=gha
           cache-to: type=gha,mode=max
+<<<<<<< HEAD
 =======
 name: Backend CI
 
@@ -189,3 +205,5 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 >>>>>>> b5a3a73e10549c0a87ed1434be57a510a8515478
+=======
+>>>>>>> 479ab172eb8bd641e47d9a0d6fd1474df7799dbb

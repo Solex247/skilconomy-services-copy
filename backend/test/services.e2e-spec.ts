@@ -137,6 +137,8 @@ describe('Services catalogue, lead intake and staff CRM (e2e)', () => {
 
       const alert = await prisma.notification.findFirst({ where: { dedupeKey: `lead-alert:${lead.id}:${alertEmail}` } });
       expect(alert?.type).toBe('ADMIN_ALERT');
+      const confirmation = await prisma.notification.findFirst({ where: { recipientEmail: body.email, type: 'LEAD_RECEIVED' } });
+      expect(confirmation?.payload).toMatchObject({ name: 'Ada Obi', source: 'SERVICE_ENQUIRY' });
       expect(await prisma.auditLog.count({ where: { action: 'lead.created', entityId: lead.id } })).toBe(1);
     });
 

@@ -11,6 +11,7 @@ import {
   Max,
   Min,
   MinLength,
+  ValidateIf,
   validateSync,
 } from 'class-validator';
 
@@ -37,6 +38,16 @@ export class EnvironmentVariables {
   @IsString()
   @IsNotEmpty()
   DIRECT_URL!: string;
+
+  /** PEM text of the database CA (Supabase: Database > Settings > SSL Configuration). Optional. */
+  @IsOptional()
+  @IsString()
+  DATABASE_SSL_CA?: string;
+
+  /** "false" = encrypt without verifying the server certificate. Staging fallback only. */
+  @IsOptional()
+  @IsString()
+  DATABASE_SSL_VERIFY?: string;
 
   @IsString()
   @IsNotEmpty()
@@ -96,6 +107,7 @@ export class EnvironmentVariables {
    * Share cookies across subdomains, e.g. ".skilconomy.com" so services., training. and api.
    * all see them. Leave empty locally (cookies then belong to the exact host).
    */
+  @Transform(({ value }) => (value === '' ? undefined : value))
   @IsOptional()
   @Matches(/^\.?[a-z0-9.-]+$/i, { message: 'COOKIE_DOMAIN must be a bare domain like .skilconomy.com' })
   COOKIE_DOMAIN?: string;
@@ -110,6 +122,115 @@ export class EnvironmentVariables {
 
   @IsUrl({ require_tld: false })
   PASSWORD_RESET_URL: string = 'http://localhost:3000/reset-password';
+
+  /** How long the e-mailed "set your password" (activation) link works. Default 72 h. Keep it generous: a student may read the e-mail days later. */
+  @Type(() => Number)
+  @IsInt()
+  @Min(5)
+  @Max(10_080)
+  INVITATION_TTL_MINUTES: number = 4320;
+
+  /** How long a "reset your password" link works. Default 60 min. */
+  @Type(() => Number)
+  @IsInt()
+  @Min(5)
+  @Max(1_440)
+  PASSWORD_RESET_TTL_MINUTES: number = 60;
+
+  /**
+   * Where private uploads (payment proofs, course files) are kept. "local" writes to STORAGE_LOCAL_DIR:
+   * development and tests only, and refused in production because Render's disk is wiped on every deploy.
+   * "s3" uses any S3-compatible bucket (Cloudflare R2 recommended) through the S3_* settings below.
+   */
+  @IsEnum(['local', 's3'])
+  STORAGE_DRIVER: 'local' | 's3' = 'local';
+
+  @IsString()
+  STORAGE_LOCAL_DIR: string = './storage';
+
+  /** R2: https://<account-id>.r2.cloudflarestorage.com */
+  @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
+  @IsUrl({ require_tld: false })
+  S3_ENDPOINT?: string;
+
+  /** R2 uses "auto". */
+  @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
+  @IsString()
+  @IsNotEmpty()
+  S3_REGION: string = 'auto';
+
+  @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
+  @IsString()
+  @IsNotEmpty()
+  S3_BUCKET?: string;
+
+  @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
+  @IsString()
+  @IsNotEmpty()
+  S3_ACCESS_KEY_ID?: string;
+
+  /** A secret: set it as a Render environment variable, never commit it. */
+  @ValidateIf((o: EnvironmentVariables) => o.STORAGE_DRIVER === 's3')
+  @IsString()
+  @IsNotEmpty()
+  S3_SECRET_ACCESS_KEY?: string;
+
+  // ── E-mail ──
+  /** "console" prints e-mails to the log (development only; refused in production). "resend" sends through Resend. */
+  @IsEnum(['console', 'resend'])
+  MAIL_DRIVER: 'console' | 'resend' = 'console';
+
+  /** Must be on a domain verified in Resend, e.g. "Skilconomy <no-reply@skilconomy.com>". */
+  @IsString()
+  @IsNotEmpty()
+  MAIL_FROM: string = 'Skilconomy <no-reply@skilconomy.local>';
+
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsString()
+  MAIL_REPLY_TO?: string;
+
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsString()
+  RESEND_API_KEY?: string;
+
+  /** Turn the background sender off (it is always off in tests). Useful to run API-only instances. */
+  @Transform(({ value }) => value === true || value === 'true')
+  @IsBoolean()
+  MAIL_WORKER_ENABLED: boolean = true;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1000)
+  MAIL_POLL_INTERVAL_MS: number = 5000;
+
+  /**
+   * Staging safety net: when set, EVERY e-mail goes to this one address instead of the real recipient
+   * (the subject shows who it was meant for), so test data can never e-mail a real person.
+   */
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsString()
+  MAIL_REDIRECT_TO?: string;
+
+  // ── Error monitoring (Sentry). Leave SENTRY_DSN empty to switch it off. ──
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsUrl({ require_tld: false })
+  SENTRY_DSN?: string;
+
+  /** Defaults to NODE_ENV; set "staging" on the staging service so the two are separated in Sentry. */
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsString()
+  SENTRY_ENVIRONMENT?: string;
+
+  /** Defaults to Render's RENDER_GIT_COMMIT. */
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsOptional()
+  @IsString()
+  SENTRY_RELEASE?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {

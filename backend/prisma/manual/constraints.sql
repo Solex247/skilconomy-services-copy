@@ -64,3 +64,6 @@ CREATE TRIGGER audit_logs_no_update_delete
 CREATE TRIGGER audit_logs_no_truncate
   BEFORE TRUNCATE ON "audit_logs"
   FOR EACH STATEMENT EXECUTE FUNCTION audit_logs_block_mutation();
+
+-- ── Cohort sessions: a session must end after it starts ──
+ALTER TABLE "cohort_sessions" ADD CONSTRAINT cohort_sessions_ends_after_start CHECK ("endsAt" > "startsAt");

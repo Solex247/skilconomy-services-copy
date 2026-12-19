@@ -13,8 +13,16 @@ import { NodeEnv, EnvironmentVariables, validateEnv } from './config/env.validat
 import { CrmModule } from './crm/crm.module.js';
 import { DigitalServicesModule } from './digital-services/digital-services.module.js';
 import { HealthModule } from './health/health.module.js';
+import { CatalogueAdminModule } from './catalogue-admin/catalogue-admin.module.js';
+import { ContentModule } from './content/content.module.js';
+import { LearningModule } from './learning/learning.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
+import { PaymentsModule } from './payments/payments.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { StudentModule } from './student/student.module.js';
+import { MailModule } from './mail/mail.module.js';
+import { StorageModule } from './storage/storage.module.js';
+import { TrainingModule } from './training/training.module.js';
 import { UsersModule } from './users/users.module.js';
 
 @Module({
@@ -43,10 +51,18 @@ import { UsersModule } from './users/users.module.js';
     PrismaModule,
     AuditModule,
     NotificationsModule,
+    StorageModule,
+    MailModule,
     AuthModule,
     UsersModule,
     DigitalServicesModule,
     CrmModule,
+    TrainingModule,
+    PaymentsModule,
+    StudentModule,
+    LearningModule,
+    CatalogueAdminModule,
+    ContentModule,
     HealthModule,
   ],
   providers: [

@@ -17,3 +17,4 @@ docker-compose.yml
 vitest.config*.ts
 .vscode
 .idea
+storage

@@ -46,3 +46,38 @@ export async function seedSampleCatalogue(prisma: PrismaClient): Promise<boolean
   });
   return true;
 }
+
+/** Development convenience: one programme with the January 2027 cohort and an application form. */
+export async function seedSampleTraining(prisma: PrismaClient): Promise<boolean> {
+  if ((await prisma.programme.count()) > 0) return false;
+  const programme = await prisma.programme.create({
+    data: {
+      name: 'Full-Stack Web Development',
+      slug: 'fullstack-web-development',
+      summary: 'Become job-ready in 12 weeks.',
+      description: 'Hands-on training in modern web development with real projects and mentorship.',
+      deliveryMode: 'HYBRID',
+      durationLabel: '12 weeks',
+      feeAmount: '250000.00',
+      status: PublishStatus.PUBLISHED,
+      publishedAt: new Date(),
+      applicationSchema: {
+        fields: [
+          { key: 'highestQualification', label: 'Highest qualification', type: 'select', required: true,
+            options: ['Secondary school', 'OND/NCE', 'HND/BSc', 'Postgraduate'] },
+          { key: 'experience', label: 'Programming experience', type: 'select', options: ['None', 'Some', 'Experienced'] },
+          { key: 'hasLaptop', label: 'Do you have a laptop?', type: 'boolean', required: true },
+          { key: 'motivation', label: 'Why do you want to join?', type: 'textarea', required: true, maxLength: 1000 },
+        ],
+      },
+    },
+  });
+  await prisma.cohort.create({
+    data: {
+      programmeId: programme.id, code: '2027-JAN', name: 'January 2027 Cohort',
+      startDate: new Date('2027-01-18'), endDate: new Date('2027-04-09'),
+      capacity: 30, status: 'OPEN', waitlistEnabled: true,
+    },
+  });
+  return true;
+}

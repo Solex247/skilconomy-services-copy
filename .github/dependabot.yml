@@ -2,6 +2,7 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /backend
+<<<<<<< HEAD
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 5
     groups:
@@ -9,14 +10,33 @@ updates:
       prisma: { patterns: ['prisma', '@prisma/*'] }
       dev-tooling: { dependency-type: development, update-types: [minor, patch] }
     commit-message: { prefix: 'chore(deps)' }
+=======
+    target-branch: staging
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    groups:
+      nestjs: { patterns: ["@nestjs/*"] }
+      prisma: { patterns: ["prisma", "@prisma/*"] }
+      dev-tooling:
+        { dependency-type: development, update-types: [minor, patch] }
+    commit-message: { prefix: "chore(deps)" }
+>>>>>>> 479ab172eb8bd641e47d9a0d6fd1474df7799dbb
 
   - package-ecosystem: docker
     directory: /backend
     schedule: { interval: weekly }
+<<<<<<< HEAD
     commit-message: { prefix: 'chore(deps)' }
+=======
+    commit-message: { prefix: "chore(deps)" }
+>>>>>>> 479ab172eb8bd641e47d9a0d6fd1474df7799dbb
 
   # Keeps the action versions in the workflows up to date.
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+<<<<<<< HEAD
     commit-message: { prefix: 'ci(deps)' }
+=======
+    commit-message: { prefix: "ci(deps)" }
+>>>>>>> 479ab172eb8bd641e47d9a0d6fd1474df7799dbb

@@ -6,7 +6,7 @@ import type { EnvironmentVariables } from '../config/env.validation.js';
 import { NotificationType, OneTimeTokenPurpose, UserStatus } from '../generated/prisma/enums.js';
 import { OutboxService } from '../notifications/outbox.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { PASSWORD_RESET_TTL_MINUTES, REFRESH_REUSE_GRACE_MS } from './auth.constants.js';
+import { REFRESH_REUSE_GRACE_MS } from './auth.constants.js';
 import type { AuthenticatedUser } from './auth.types.js';
 import type { RequestContext } from './decorators/auth.decorators.js';
 import type { AuthUserDto } from './dto/auth.dto.js';
@@ -330,8 +330,12 @@ export class AuthService {
   /** Always succeeds from the caller's point of view, so it cannot be used to discover accounts. */
   async forgotPassword(email: string, ctx: RequestContext): Promise<void> {
     const user = await this.prisma.user.findUnique({ where: { email } });
-    if (!user || user.status !== UserStatus.ACTIVE) return;
+    if (!user) return;
+    // Never activated (or the invitation expired): send a fresh activation link instead of doing nothing.
+    if (user.status === UserStatus.INVITED) return this.resendInvitation(user, ctx);
+    if (user.status !== UserStatus.ACTIVE) return;
 
+    const resetMinutes = this.cfg('PASSWORD_RESET_TTL_MINUTES');
     const rawToken = this.tokens.randomToken();
     await this.prisma.$transaction(async (tx) => {
       await tx.oneTimeToken.updateMany({
@@ -343,7 +347,7 @@ export class AuthService {
           userId: user.id,
           purpose: OneTimeTokenPurpose.PASSWORD_RESET,
           tokenHash: this.tokens.hash(rawToken),
-          expiresAt: new Date(Date.now() + minutes(PASSWORD_RESET_TTL_MINUTES)),
+          expiresAt: new Date(Date.now() + minutes(resetMinutes)),
         },
       });
       await this.outbox.enqueue({
@@ -353,11 +357,39 @@ export class AuthService {
         payload: {
           firstName: user.firstName,
           link: this.buildLink(this.cfg('PASSWORD_RESET_URL'), rawToken),
-          expiresInMinutes: PASSWORD_RESET_TTL_MINUTES,
+          expiresInMinutes: resetMinutes,
         },
       }, tx);
       await this.audit.record({
         action: 'auth.password_reset_requested', entityType: 'User', entityId: user.id,
+        actorId: user.id, actorLabel: user.email, ...ctx,
+      }, tx);
+    });
+  }
+
+  /** Same activation link as the original invitation, with a new token; older unused ones stop working. */
+  private async resendInvitation(user: { id: string; email: string; firstName: string }, ctx: RequestContext): Promise<void> {
+    const ttl = this.cfg('INVITATION_TTL_MINUTES');
+    const rawToken = this.tokens.randomToken();
+    await this.prisma.$transaction(async (tx) => {
+      await tx.oneTimeToken.updateMany({
+        where: { userId: user.id, purpose: OneTimeTokenPurpose.INVITATION, usedAt: null },
+        data: { usedAt: new Date() },
+      });
+      await tx.oneTimeToken.create({
+        data: {
+          userId: user.id, purpose: OneTimeTokenPurpose.INVITATION, tokenHash: this.tokens.hash(rawToken),
+          expiresAt: new Date(Date.now() + minutes(ttl)),
+        },
+      });
+      await this.outbox.enqueue({
+        type: NotificationType.INVITATION,
+        recipientEmail: user.email,
+        recipientUserId: user.id,
+        payload: { firstName: user.firstName, link: this.buildLink(this.cfg('INVITATION_URL'), rawToken), expiresInMinutes: ttl },
+      }, tx);
+      await this.audit.record({
+        action: 'auth.invitation_resent', entityType: 'User', entityId: user.id,
         actorId: user.id, actorLabel: user.email, ...ctx,
       }, tx);
     });
