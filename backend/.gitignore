@@ -11,4 +11,5 @@ src/generated
 .DS_Store
 .idea
 .vscode
-storage
+# Local uploads folder at the backend root only. A bare "storage" would also hide src/storage (source code).
+/storage/
